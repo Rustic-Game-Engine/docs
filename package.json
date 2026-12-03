@@ -44,7 +44,7 @@
     "tsx": "^4.23.15",
     "typescript": "^5.7.0",
     "typescript-eslint": "^8.71.1",
-    "minimatch": "11.0.3"
+    "minimatch": "11.0.10"
   },
   "overrides": {
     "minimatch": "$minimatch"
