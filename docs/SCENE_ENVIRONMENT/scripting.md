@@ -86,6 +86,18 @@ restart Play to restore the editor's settings.
 | `haze_color` | Three finite, non-negative RGB numbers. |
 | `haze_density` | Finite, non-negative density; zero disables haze. |
 | `haze_start` | Finite, non-negative starting distance in world units. |
+| `time` | Optional partial object when updating. Fields are `enabled` (default false), `start_hour` (0–24, default 12), `cycle_seconds` (1–86,400, default 120), `sky_turns_per_day` (integer from -8 to 8, default 1) and project-relative `night_image`, `sunrise_image` and `sunset_image` paths. Use an empty string to clear a phase image. |
+
+Script adapters that accept settings objects can change the cycle using a partial `time` object. For example, from JavaScript:
+
+```js
+Game.scene.setEnvironment({
+  enabled: true,
+  time: { enabled: true, start_hour: 18, cycle_seconds: 24 }
+});
+```
+
+`getEnvironment().time` returns the configured values. The rendered clock adds elapsed gameplay time to `start_hour`, so a change mid-session uses the time already elapsed. The C field API uses scalar values. Configure the cycle in the editor for C projects.
 
 Colors may exceed 1 for HDR lighting. Values must fit the engine's 32-bit float
 representation. Sky rotation does not rotate the sun. The sky remains a background,
