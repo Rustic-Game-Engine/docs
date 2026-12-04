@@ -14,6 +14,8 @@ Both use your project's `scripts/install` directory, but their manifest formats
 are separate. Follow one approach's setup and examples. For the general export
 workflow, see [Build and distribute a project](/docs/guides/editor/build-project).
 
+For a matching removal interface, see the [custom uninstaller UI](/docs/guides/editor/build-project#custom-uninstaller-ui-windows).
+
 ## C# and web installer UI
 
 You can replace the setup front end with your own **C# Windows Forms** UI or
