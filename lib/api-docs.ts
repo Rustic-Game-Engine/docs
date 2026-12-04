@@ -139,7 +139,7 @@ const docs: Record<string, ApiDoc> = {
   "scene-lifecycle": {
     "title": "Scene lifecycle API",
     "summary": "Load, unload and switch scenes explicitly from every supported scripting language. Only loaded scene worlds stay resident.",
-    "when": "Save Menu and Level as distinct scene documents, with Level at scene/level.scene. Put one example inside a generated Start/on_start callback, preferably a Global Startup Script, open Menu, then press Play. Keep the language template imports and callback registration. See [Load, unload and switch scenes](/docs/guides/scene-lifecycle) for exact setup, memory lifetime and errors.",
+    "when": "Save Menu and Level as distinct scene documents, with Level at scene/level.scene. Put one example inside a generated Start/on_start callback, preferably a Global Startup Script, set Menu as the start scene, then press Play. Keep the language template imports and callback registration. See [Load, unload and switch scenes](/docs/guides/scene-lifecycle) for exact setup, memory lifetime and errors.",
     "calls": [
         "game.scene.load(path)",
         "game.scene.unload(scene)",
@@ -179,9 +179,33 @@ const docs: Record<string, ApiDoc> = {
         "Loading creates a world without selecting it. Scene/object startup scripts run on first activation. Explicitly loaded inactive scenes retain state and do not tick or render. Switching back to those scenes does not rerun Start. switchTo automatically loads missing destinations by name or path, and switching away releases scenes loaded this way. Switching to the same scene preserves it.",
         "Unloading discards unsaved runtime state, destroys scene/object script instances and releases world, physics, audio and capture state. No unloaded scene cache is retained. Global scripts survive and can load/select a scene when none is active. Shared renderer/asset caches have their own lifetime.",
         "A missing or ambiguous saved destination, duplicate loads, unknown unloads, invalid or incompatible files and checksum failures raise errors. Failed load/switch operations preserve the selection. Loading never silently recovers a backup. Lifecycle mutations are unavailable during final Play teardown.",
-        "The example requires Menu to be the initially open document name. Save Level before starting Play; scene files are staged from scene/ and scenes/. C uses Game.scene; PHP uses $game->scene. CSS is styling only; HTML uses inline JavaScript."
+        "The example requires Menu to be the initially open document name. Save Level before starting Play. Scene files are staged from the configured scenes folder and from scene/ and scenes/. C uses Game.scene; PHP uses $game->scene. CSS is styling only; HTML uses inline JavaScript."
     ]
 },
+  "startup-loading": {
+    title: "Startup loading API",
+    summary: "Preload scenes, script source and assets, then signal the engine to open the start scene.",
+    when: "Assign a loading scene in the project settings and attach a Scene Startup Script. The examples request a half-second countdown. See the [scene lifecycle guide](/docs/guides/scene-lifecycle#startup-loading-screen) for setup and troubleshooting.",
+    calls: ["Game.loading.timeLeft()", "Game.loading.loadScene(path)", "Game.loading.loadScript(path)", "Game.loading.loadAsset(path)", "Game.loading.finish(delay)"],
+    parameters: [
+      p("path", "project-relative string", true, "A saved scene, a registered script, or an importable file under assets/."),
+      p("delay", "finite nonnegative seconds", false, "Defaults to zero. Pass 0.0 explicitly in C.")
+    ],
+    returns: "timeLeft returns the scheduled delay remaining, or nil/null/None before it is scheduled. C returns a nullable RusticValue. loadScene returns the scene name. loadScript and loadAsset return true on success. finish returns true when it first schedules the handoff.",
+    examples: {
+      "Lua 5.4": "return { Start = function() Game.loading.finish(0.5) end }",
+      JavaScript: "globalThis.behavior = { Start() { Game.loading.finish(0.5); } };",
+      Python: "from rustic import Game, run\ndef on_start():\n    Game.loading.finish(0.5)\nrun(globals())",
+      "C++": "void start() { Game.loading.finish(0.5); }",
+      "C#": "// In on_start, with using static Rustic:\nGame.loading.finish(0.5);",
+      Luau: "return { Start = function() Game.loading.finish(0.5) end }",
+      C: "void start(void) { Game.loading.finish(0.5); }",
+      Java: "// In on_start in a Rustic subclass:\nGame.loading.finish(0.5);",
+      PHP: "function on_start() { global $Game; $Game->loading->finish(0.5); }",
+      "HTML / inline JS": "globalThis.behavior = { Start() { Game.loading.finish(0.5); } };",
+    },
+    notes: ["Preloads run synchronously. The countdown measures the requested delay in game frame time. The start scene is loaded by the engine at handoff.", "The loading scene is unloaded before global and start-scene callbacks run. A loaded secondary scene remains inactive until switched to.", protocolNote],
+  },
   environment: {
     title: "Scene environment API", summary: "Read and update the loaded scene’s sky, volumetric clouds, ambient light, sun light and haze settings in every scripting language.",
     when: "Call during Start or a later gameplay callback. Attach a scene startup or object component script, and enable clouds with clouds_enabled. To use a panorama, copy it into the project before Play and enable the custom environment. See [Sky & atmosphere](/docs/guides/scene-environment) for setup and accepted values.",
