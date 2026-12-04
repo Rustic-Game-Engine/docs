@@ -26,6 +26,8 @@ on disk. File tools cannot create explorer folders by making asset directories.
 This guide concerns scene hierarchy layout; editor dock/tab placement is a
 separate preference.
 
+In **Scene Explorer**, **Workspace** contains the scene objects. Pass `parent:null` to create or move an object at the root of Workspace. Select **Environment** or one of its children to edit scene-wide settings in **Properties**. Through the plugin, call `environment_update`. For example, `clouds_enabled: true` enables the cloud layer and adds the **Clouds** entry in Scene Explorer. Pass `wind: {enabled: true, strength: [5, 12], direction: [350, 10]}` to add Wind. Set `part_attributes.wind_drag` through `object_update` to let an unanchored primitive respond.
+
 ## Lay out useful groups
 
 Use a small, shallow structure that matches the game. For example, World might
