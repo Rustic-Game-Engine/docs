@@ -10,4 +10,4 @@ syntax; file existence, containment within the snapshot, supported format, 2:1
 aspect ratio and image limits are checked by the renderer on the next frame.
 Missing or invalid images show a renderer error. Clear `sky_image` or choose a
 valid snapshot image, and restart Play after adding or changing image files.
-If the sky is visible but objects are dark, increase ambient or sun intensity; the panorama itself does not illuminate objects. If haze is invisible, increase density or reduce the start distance. Scenes saved before environment settings were added open with the environment disabled. The corrected display encoding and highlight compression also apply to those scenes, so their lighting can look different from older builds. Damaged environment settings open read-only with a scene diagnostic.
+If the sky is visible but objects are dark, increase ambient or sun intensity; the panorama itself does not illuminate objects. If haze is invisible, increase density or reduce the start distance. Older 3D scenes without a custom environment use the built-in daylight sky. Damaged environment settings open read-only with a scene diagnostic.

@@ -57,17 +57,25 @@ updates, including earlier updates from other scripts. Nine adapters return all
 settings from setters too; C setters return void.
 
 `setSkyTexture` changes only `sky_image`; it does not enable a disabled environment
-or change lighting. Use an empty string to clear the panorama and show `sky_color`.
-Use `setEnvironment({enabled=false})` in Lua (or `{enabled:false}` in JavaScript)
-to disable the environment while keeping its settings. These runtime changes do
+or change lighting. Use an empty string to clear the panorama and show the
+configured solid or daylight sky. Set `enabled=false` to return to the built-in
+3D sky and default lighting. Set `sky_hidden=true` to hide the sky and clouds. These runtime changes do
 not save back to the editor scene or appear in Apply Runtime Changes. Stop and
 restart Play to restore the editor's settings.
 
 | Setting | Type and accepted values |
 | --- | --- |
-| `enabled` | Boolean; enables the sky, scene ambient/sun and haze. |
+| `enabled` | Boolean. Enables the custom sky, scene ambient light, sun light and haze. |
+| `sky_hidden` | Boolean, false by default. True hides the sky and clouds. |
+| `sky_procedural` | Boolean, false by default. In a custom environment with an empty `sky_image`, true uses daylight and false uses `sky_color`. |
+| `clouds_enabled` | Boolean, false by default. Enables the volumetric layer independently of `enabled`. |
+| `cloud_coverage` | Number from 0 to 1, defaults to 0.55. Zero gives a clear sky. |
+| `cloud_density` | Number from 0 to 4, defaults to 1. Controls opacity. Zero gives a clear sky. |
+| `cloud_altitude` | Number from -100,000 to 100,000, defaults to 180. Layer base along world Y. |
+| `cloud_thickness` | Number from 1 to 20,000, defaults to 90. Layer depth in world units. |
+| `cloud_scale` | Number from 1 to 20,000, defaults to 240. Size of cloud features in world units. |
 | `sky_image` | Project-relative HDR, PNG, JPEG or TGA path with `/` separators; empty clears it. Absolute paths, backslashes, drive prefixes, empty path segments, `.` and `..` are rejected. |
-| `sky_color` | Three finite, non-negative RGB numbers; used without an image. |
+| `sky_color` | Three finite, non-negative RGB numbers. Used for a solid custom sky. |
 | `rotation_degrees` | Finite panorama rotation in degrees. |
 | `exposure` | Finite sky-image exposure in stops, from -20 to 20. |
 | `ambient_color` | Three finite, non-negative RGB numbers. |
