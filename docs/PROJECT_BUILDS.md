@@ -23,6 +23,9 @@ Setup installs per user into `%LOCALAPPDATA%\Programs\<Application name>`, adds 
 
 The game opens its own window and isolated simulation, forwards keyboard, primary mouse and touch input, and stops the simulation when the window closes. Logs are written under `%LOCALAPPDATA%\RusticGames\<Application name>\logs` on Windows. Lua 5.4, JavaScript and HTML/CSS script support are bundled. Available sibling DLLs and `rustic-luau-host.exe` are copied. Other external script languages still require their supported toolchains on the player's machine; test the result on a clean machine.
 
+The camera follows the game window's aspect ratio. Resize the game to a tall or
+wide window to check framing and pointer alignment.
+
 ### Custom UI in `scripts/install` (Windows)
 
 See [Custom installer UI](/docs/guides/custom-installer) for C# Windows Forms and
@@ -66,10 +69,10 @@ loopback. To bind a server interface pass `--website-address 0.0.0.0:8080`.
 Static hosting alone cannot run this mode. No player-side language installation
 is needed.
 
-Keyboard, primary mouse, touch, native game UI (including PHP pages), and game
-audio use the native simulation. Click/tap or press a key on the canvas to enable
-sound. The host streams PNG-compressed 640 × 360 frames at up to 30 fps and
-stereo 48 kHz audio. Bandwidth varies with scene complexity; network latency
+Keyboard, mouse buttons and wheel, touch, native game UI (including PHP pages),
+and game audio use the native simulation. Click, tap, or press a key on the
+canvas to enable sound. The host streams PNG-compressed frames at up to 30 fps
+with a 640-pixel maximum edge, along with stereo 48 kHz audio. Bandwidth varies with scene complexity; network latency
 adds input delay. Up to eight connections are accepted; inactive connections time
 out after 30 seconds. Saves are connection-local and not persistent. Browser
 microphone forwarding and player-side audio-device selection are unavailable;
@@ -91,7 +94,14 @@ The output's `website/` directory contains `index.html`, `player.js`, `rustic-br
 python -m http.server 8080 --directory <output>/website
 ```
 
-Open `http://localhost:8080`. The game starts automatically with no engine-added menu, Play button, or loading overlay; only startup failures display an error. The browser runs the shared Rustic game simulation, physics, scene loading, renderer, Lua/JavaScript behaviors and audio locally. Keyboard input goes to the focused game canvas; mouse and touch input are mapped to the letterboxed game image. Click, tap, or press a key in the game to enable audio; browsers require a player interaction before sound can start. Opening `index.html` directly through `file://` does not work because browsers restrict file fetches.
+Open `http://localhost:8080`. The game starts automatically with no engine-added menu, Play button, or loading overlay; only startup failures display an error. The browser runs the shared Rustic game simulation, physics, scene loading, renderer, Lua/JavaScript behaviors and audio locally. Keyboard input goes to the focused game canvas. Mouse and touch input are mapped to the displayed game image. Click, tap, or press a key in the game to enable audio; browsers require a player interaction before sound can start. Opening `index.html` directly through `file://` does not work because browsers restrict file fetches.
+
+The static and hosted players render at the browser game area's aspect ratio.
+Resize the browser or the embedded frame to check wide and portrait layouts.
+Static rendering caps the longest edge at 1,280 pixels. Hosted streaming caps
+it at 640 pixels. Both scale the render dimensions proportionally.
+
+Both website modes forward mouse buttons and wheel scrolling to `Input.mouseButton(button)` and `Input.mouseWheel()` during `Update`. For a scene-object click, use the primary button or touch and subscribe with `Input.onClick`. Press and release in the game image to register a mouse click. Wheel input is captured over the image, and changing tabs or losing focus releases held buttons. Re-export existing website builds with the updated editor to get this input support.
 
 Use a recent browser with WebAssembly exception handling and WebGL 2. The generated player reports missing/corrupted files, unsupported graphics and runtime initialization failures. Game files are verified before scripts execute. Browser file writes use the runtime's in-memory filesystem and disappear on reload. Native microphone capture and native audio-device selection are unavailable; ordinary game audio uses Web Audio.
 
@@ -101,15 +111,28 @@ Installed engine distributions bundle `browser-runtime/` beside the editor. Game
 
 ## Android APK and AAB
 
-This target builds an **existing compatible Android app template**; the desktop engine currently does not supply an Android runtime or automatically turn scenes into a mobile game. Your template must implement the runtime that consumes the staged snapshot. Installing the Android SDK alone is insufficient.
+Select **Android APK (debug)** or **Android App Bundle (release)**. The editor **generates the Android project itself** and packages the same compiled game as local app assets. Do not create an `android/` folder or supply an Android app template. The generated app plays locally in Android System WebView, without a game server or an Internet permission. Touch, mouse and hardware-keyboard input use the shared browser player.
 
-1. Place the compatible Gradle project in `android/` (or select another project-relative folder). It must contain an `app/` module, the Gradle wrapper script (`gradlew` on Unix or `gradlew.bat` on Windows), `gradle/wrapper/gradle-wrapper.jar`, and its wrapper properties. Keep the usual `settings.gradle[.kts]` and build scripts.
-2. Install a JDK compatible with the template's Android Gradle plugin. Set `JAVA_HOME` to that JDK. Install the Android SDK, accept its licenses, and set `ANDROID_HOME` or `ANDROID_SDK_ROOT` to its directory. Install the platform/build-tools/NDK versions required by your template; Gradle reports any remaining missing resources.
-3. Leave `app/src/main/assets/rustic` absent in the template: the build reserves it for the snapshot. The template's runtime must read its manifest and game files from that assets path.
-4. Select **Android APK (debug)** to run `assembleDebug`, or **Android App Bundle (release)** to run `bundleRelease`. Configure package ID, SDK levels, version codes, ABIs, and release signing in your Android template. Configure signing with environment variables or a local credential provider; keep credentials and keystores outside game assets.
-5. Build. The template is copied into the new output folder and built there, leaving the original unchanged. The snapshot is added to the copied app's assets. Completed `.apk` or `.aab` files appear under `artifacts/`. The temporary copied Android project is removed after success. Release signing follows the template; an AAB is not guaranteed store-ready or signed by this dialog.
+The Android player follows the available screen aspect ratio. Rotate the device
+or resize the app window to test portrait and landscape framing.
 
-An APK can be installed on a compatible device with `adb install <output>/artifacts/app-0.apk`. An AAB is a publishing artifact, not directly installable with adb. Test with your template's supported device/ABI and store tooling before distribution.
+1. Install JDK 17 or newer and Android SDK **platform 36** plus **build-tools 36.0.0**. Accept SDK licenses with `sdkmanager --licenses`. `JAVA_HOME` can point to the JDK, or `java` can be on PATH. Set `ANDROID_HOME`/`ANDROID_SDK_ROOT` if the SDK is not in the standard Android Studio SDK directory.
+2. Enter your own **Android package ID**, for example `com.mystudio.mygame`, a positive **version code**, and a numeric **version name** such as `1.0.0`. Increase the version code for each store update.
+3. Build. The bundled Gradle 8.13 wrapper downloads its checksum-verified distribution and Android build dependencies on first use, so that first build requires network access unless those tools are already cached. No user Gradle template, Gradle installation or Android NDK is required.
+4. Completed `.apk` or `.aab` files appear under `artifacts/`. The generated temporary Android project is removed after success. APK uses `assembleDebug` and Android's debug signing key. AAB uses `bundleRelease`.
+
+For signed release bundles, set these environment variables before launching the editor:
+
+```text
+RUSTIC_ANDROID_KEYSTORE=<absolute path to your keystore>
+RUSTIC_ANDROID_STORE_PASSWORD=<store password>
+RUSTIC_ANDROID_KEY_ALIAS=<key alias>
+RUSTIC_ANDROID_KEY_PASSWORD=<key password>
+```
+
+The generated build reads signing credentials from the environment rather than writing them into the project. Keep the keystore outside game assets. Without release signing configuration, an AAB can be produced unsigned; store publication still requires the appropriate signing and testing steps.
+
+Install an APK with `adb install <output>/artifacts/app-0.apk`. An AAB is a publishing artifact, not directly installable with adb. The app requires Android 8.0/API 26 or newer and an updated Android System WebView supporting WebGL 2 and WebAssembly exception handling. The same script/API compatibility limits as static website builds apply.
 
 ## Troubleshooting
 
