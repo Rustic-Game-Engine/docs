@@ -2,7 +2,7 @@
 
 Prerequisites: open a writable project, stop Play, and switch the **Scene Explorer** tab.
 
-The globe-icon **Workspace** group contains the active scene’s objects, including lights and particle emitters. Select the sun-icon **Environment** row to edit scene-wide lighting and time settings in **Properties**. **Sky** and **Fog** appear under **Environment** by default. Choose **+ Add → Clouds** to add **Clouds** there.
+The globe-icon **Workspace** group contains the active scene’s objects, including lights and particle emitters. Select the sun-icon **Environment** row to edit scene-wide lighting and time settings in **Properties**. **Sky** and **Fog** appear under **Environment** by default. Use **+ Add → Clouds** or **+ Add → Wind** to add either entry under **Environment**.
 
 ## Change scenes
 

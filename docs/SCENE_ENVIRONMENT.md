@@ -1,6 +1,6 @@
 # Scene sky and atmosphere
 
-3D scenes use a built-in daylight sky by default. Each scene can save a custom sky, a day/night cycle, ambient light, sun light, haze and volumetric clouds. The settings affect the 3D editor viewport and the game renderer in Play, Play Solo and Run. Select the sun-icon **Environment** row in **Scene Explorer** to edit ambient light, sun and time settings in **Properties**. **Sky** and **Fog** are separate entries under **Environment**. Add **Clouds** from the **+ Add** menu. Inserted scene instances use the containing scene's environment.
+3D scenes use a built-in daylight sky by default. Each scene can save a custom sky, a day/night cycle, ambient light, sun light, haze and volumetric clouds. The settings affect the 3D editor viewport and the game renderer in Play, Play Solo and Run. Select the sun-icon **Environment** row in **Scene Explorer** to edit ambient light, sun and time settings in **Properties**. **Sky** and **Fog** are separate entries under **Environment**. Add **Clouds** or **Wind** from the **+ Add** menu. Inserted scene instances use the containing scene's environment.
 
 Use **Project → settings gear → Change scene** to load another scene together with its objects and saved environment. See [Change scenes](/docs/guides/editor/scene-hierarchy#change-scenes) for file setup, saving behavior and troubleshooting.
 

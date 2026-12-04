@@ -37,7 +37,7 @@ return {
 
 Use `Game.scene.getEnvironment()` to read the live settings. To make the sky clear during a later callback, call `Game.scene.setEnvironment({clouds_enabled = false})`. Runtime changes last for the play session. Save changes from the Inspector if you want them to persist.
 
-The renderer samples a static, world-space cloud volume in the sky pass. Moving the camera changes the view through the volume. Scene geometry renders in front of the layer, and the clouds cast no shadows on objects. If you cannot see them, check **Show sky**, **Enable clouds**, and that both coverage and density are above zero. Aim toward the altitude of the layer or choose **Reset environment**, then add **Clouds** again.
+The renderer samples a world-space cloud volume with regional coverage, eroded edges, and sunlight filtered through the layer. Add scene wind to move the layer during Play. [Configure scene wind](/docs/guides/scene-environment/wind) Moving the camera changes the view through the volume. Scene geometry renders in front of the layer, and the clouds cast no shadows on objects. If you cannot see them, check **Show sky**, **Enable clouds**, and that both coverage and density are above zero. Aim toward the altitude of the layer or choose **Reset environment**, then add **Clouds** again.
 
 ## Set up a day/night cycle
 

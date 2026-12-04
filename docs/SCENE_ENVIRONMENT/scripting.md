@@ -86,6 +86,7 @@ restart Play to restore the editor's settings.
 | `haze_color` | Three finite, non-negative RGB numbers. |
 | `haze_density` | Finite, non-negative density; zero disables haze. |
 | `haze_start` | Finite, non-negative starting distance in world units. |
+| `wind` | A partial object with `enabled`, `strength` (two speeds from 0 to 100 m/s), and `direction` (two clockwise bearings from 0° to 360°). Null removes Wind. Read live world-space velocity with `getEnvironment("wind_velocity")`. |
 | `time` | Optional partial object when updating. Fields are `enabled` (default false), `start_hour` (0–24, default 12), `cycle_seconds` (1–86,400, default 120), `sky_turns_per_day` (integer from -8 to 8, default 1) and project-relative `night_image`, `sunrise_image` and `sunset_image` paths. Use an empty string to clear a phase image. |
 
 Script adapters that accept settings objects can change the cycle using a partial `time` object. For example, from JavaScript:
