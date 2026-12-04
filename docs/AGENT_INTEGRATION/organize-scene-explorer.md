@@ -26,6 +26,8 @@ on disk. File tools cannot create explorer folders by making asset directories.
 This guide concerns scene hierarchy layout; editor dock/tab placement is a
 separate preference.
 
+In **Scene Explorer**, **Workspace** contains the scene objects. Pass `parent:null` to create or move an object at the root of Workspace. Select **Environment** to edit scene-wide settings in **Properties**, or call `environment_update` through the plugin.
+
 ## Lay out useful groups
 
 Use a small, shallow structure that matches the game. For example, World might

@@ -35,7 +35,7 @@ Expected result: geometry responds to the light configuration. Intensity 0 turns
 
 ## Set sky and atmosphere
 
-1. Expand **Scene sky & atmosphere** in Inspector and enable the scene environment.
+1. Select **Environment** in **Scene Explorer** and turn on **Enable custom environment** in **Properties**.
 2. For an image sky, first copy a 2:1 panorama into the project. Use **Choose image…** for HDR, PNG, JPEG or TGA; external files are rejected.
 3. Adjust sky rotation/exposure, ambient color/intensity, sun color/intensity/direction and haze color/density/start.
 4. Use **Clear image** for a solid sky or **Reset environment** to restore defaults, then save.
