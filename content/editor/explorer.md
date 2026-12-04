@@ -7,7 +7,7 @@ Prerequisites: a writable project and an existing asset file. Stop Play before r
 ## Import a model
 
 1. Copy the model and its companion files into the project with your operating system's file manager. Keep glTF buffers/textures and OBJ dependencies in their required relative locations.
-2. Find the model in Explorer. The viewport accepts `.obj`, `.gltf`, `.glb` and `.fbx` model drops.
+2. Find the stacked-box model icon in Explorer. The viewport accepts `.obj`, `.gltf`, `.glb` and `.fbx` model drops.
 3. Click the file once to highlight it, then press and hold on its highlighted name and drag it into the authoring viewport. The editor imports it, creates/reads its `.rmeta` sidecar and uses its Asset ID for scene instances.
 4. Inspect the created object, save the scene and check Console for import errors.
 
