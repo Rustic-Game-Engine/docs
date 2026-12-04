@@ -44,7 +44,8 @@ paths are relative to the project's configured **scenes folder**:
 | --- | --- | --- |
 | `scene_create` | `{"path":"levels/forest.scene","name":"Forest"}` | Saves an empty scene; refuses overwrite; keeps the current scene active. |
 | `scene_switch` | `{"path":"levels/forest.scene"}` | Saves current edits and opens Forest in the editor. |
-| `scene_set_start` | `{"path":"levels/forest.scene"}` | Sets the launch scene without changing the active editor scene. |
+| `scene_set_start` | `{"path":"levels/forest.scene"}` | Sets the start scene without changing the open editor scene. |
+| `scene_set_loading` | `{"path":"loading.scene"}` | Assigns the startup loading scene. Use `{"path":null}` to clear the role. |
 | `scene_save` | `{}` | Saves all active authored scene data. |
 
 Stop play and resolve any runtime-change review before editing or switching.
