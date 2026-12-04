@@ -20,6 +20,9 @@ Every gameplay language uses engine-owned built-in functions. Scripts define
 callbacks and call the API; no user-written JSON request/response loop is needed.
 CSS styling for rendered HTML game UI is planned. Today CSS-only assets are validated no-op behaviors; use inline JavaScript in HTML for gameplay API calls.
 
+Attach PHP, HTML/CSS, and scripts under `ui/` through **Programming** →
+**Scene Startup Script** in the scene that uses them.
+
 ## Missing scripts during Play
 
 Press **Play** after creating or attaching scripts through **Programming > New

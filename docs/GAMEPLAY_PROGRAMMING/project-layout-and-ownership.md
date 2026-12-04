@@ -33,9 +33,10 @@
 [![User-owned source is registered with a stable Asset ID, attached by scope, validated and instantiated in Play.](/images/engine/script-asset-lifecycle.svg "Conceptual script lifecycle. Source belongs to you; the registry and attachment identities are managed by the editor.")](/images/engine/script-asset-lifecycle.svg)
 
 Use **Programming** to create a Global Startup, Scene Startup, or Object Component
-script in any supported language. Use **+ Add Component** in the Inspector or drag a
-script from Explorer onto the viewport to attach an existing script to the selected
-object. Use **Open Project in Code Editor**
+script. PHP, HTML/CSS, and other scripts stored under `ui/` require **Scene
+Startup Script**. Open the scene that uses the UI before creating or attaching it.
+Use **+ Add Component** in the Inspector or drag a gameplay script from Explorer
+onto the viewport to attach it to the selected object. Use **Open Project in Code Editor**
 or click a console source/frame to open the exact file, line, and column. Custom
 editor argument templates are arrays of native arguments and support `{file}`,
 `{line}`, `{column}`, `{project}`, and
