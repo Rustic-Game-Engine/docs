@@ -5,11 +5,12 @@ Use `game.window` to change a desktop game's presentation. Use `game.scene.openI
 ## Open a scene in its own window
 
 1. Save your main scene as `Main`. Save a separate scene named `HUD` at `scene/hud.scene`, with an active camera and some visible objects.
-2. Create a Lua 5.4 script and add it to **Main** as a **Scene Startup Script**. Keep the `on_start` callback name. Save the script and both scenes.
+2. Create a Lua 5.4 script and add it to **Main** as a **Scene Startup Script**. Return a behavior table with a `Start` callback. Save the script and both scenes.
 3. Open **Main** and launch **New Window** play. The main window should display the Main scene at 16:10. A second, undecorated window titled **HUD** should display its own scene at 4:3.
 
 ```lua
-function on_start()
+return {
+  Start = function()
     if not game.window.isSupported() then return end
 
     game.window.configure({
@@ -26,7 +27,8 @@ function on_start()
         maxSize = {800, 600}
     })
     print("HUD window ID", hud)
-end
+  end
+}
 ```
 
 Each displayed scene runs its own scene and object scripts and receives input from its own focused window. Global startup scripts remain tied to the main scene. `game.scene.getActive()` reports the scene in the main window. Choose a scene that is currently undisplayed when opening a second window. To move a secondary scene into the main window, close its secondary window before calling `game.scene.switchTo`.
