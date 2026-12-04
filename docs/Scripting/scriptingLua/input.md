@@ -26,8 +26,9 @@ New Window has no keyboard bridge.
 
 ### Mouse buttons and wheel
 
-Attach this Lua object component to any object, start embedded Play or run the
-packaged desktop executable, and click or scroll over the game image.
+Attach this Lua object component to any object and start embedded Play, run the
+packaged desktop executable, or open a static or hosted website build. Right-click
+or scroll over the game image. The script logs the click or scroll direction.
 
 ```lua
 return {
@@ -50,6 +51,9 @@ object picking. `Input.mouseWheel()` returns the frame's signed `x` and `y`
 scroll deltas in line units. Positive values mean right and up, respectively.
 Negative values mean left and down. Pixel-based scrolling uses 40 logical pixels
 per line. Both methods report the same snapshot to each script during `Update`.
+In website builds, the browser may reserve some hardware buttons for navigation.
+Re-export with the updated editor if an older website build fails to report
+button or wheel input.
 
 ### Copyable top-down controller
 
