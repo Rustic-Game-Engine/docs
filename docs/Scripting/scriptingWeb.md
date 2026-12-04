@@ -1,25 +1,15 @@
 # Scripting Rustic UI assets with HTML and CSS
 
-Web assets are `.html`, `.htm`, or `.css` files under `ui/`. The directory rule is
-enforced: they are not accepted as gameplay assets elsewhere. Rustic structurally
-validates HTML documents and executes inline `<script>` content or standalone
-`ui/*.js` / `ui/*.mjs` behaviors in the same bundled,
-sandboxed JavaScript behavior runtime used by `.js` scripts. The current implementation has no rendered HTML layout or DOM and does not replace
-the editor shell.
+Save HTML and CSS under `ui/`. Open the scene that should display the UI and use
+**Programming** → **Scene Startup Script** → **HTML/CSS/JavaScript** to create a linked HTML
+file. To attach an existing HTML or CSS file, right-click it in **Explorer** and
+choose **Set As** → **Scene Startup Script**. Save the scene and press **Play**.
 
-## Current implementation and planned direction
-
-HTML-based game UI, with CSS styling, is the intended direction for Rustic. The
-current Web adapter validates structure and executes inline JavaScript behavior;
-CSS-only assets have no lifecycle callbacks and do not produce rendered layout.
-An HTML/CSS renderer is **planned**, not implemented in this revision. These
-current limits do not mean HTML/CSS game UI is permanently unsupported. A full
-browser DOM or arbitrary browser compatibility is not an established contract.
-
-Create/register the asset through **Programming** so it has a Script ID and scope.
-Attach it as a global, scene, or object component through the editor; never insert a
-path or source string into scene metadata.
-
+The viewport draws basic text and control shapes from HTML linked to the active
+scene. Link any stylesheet separately to apply basic background and text colors.
+Inline and linked JavaScript runs through the sandboxed Script API for the scene
+lifecycle. CSS-only assets have no callbacks. Repeat the attachment for each
+scene that should display the same UI.
 
 ## Topics
 
@@ -96,8 +86,7 @@ attachments. Moving a registered script into or out of `ui/` updates its categor
 
 The folder selects the category, not when the script runs. In the Project Files
 panel, right-click `ui/hud.js`, choose **Set As**, then **Scene Startup Script**
-for a scene HUD. Save the scene and press Play. Use **Object Component Script**
-for object-owned UI behavior or **Global Startup Script** for session services.
+for a scene HUD. Save the scene and press Play.
 A helper included with `<script src="hud.js"></script>` in an attached HTML
 entry runs within that entry; attach it separately only if you want another instance.
 

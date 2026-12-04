@@ -12,6 +12,7 @@
     </style>
   </head>
   <body>
+    <p>Ready</p>
     <script>
       globalThis.behavior = {
         Start() {
@@ -39,8 +40,9 @@ Canonical callbacks are `OnCreate`, `Start`, `FixedUpdate`, `Update`, `OnEnable`
 currently bound by the embedded Web/JavaScript adapter. Only methods actually present
 on `globalThis.behavior` run.
 
-HTML layout and CSS styling for game UI are planned. The sample above exercises
-JavaScript callbacks only; it does not currently display a rendered HTML body.
+Link the sample to the active scene as a scene startup script. The viewport
+displays **Ready** and the Console logs **web behavior started** when the scene
+loads. Restart Play to refresh displayed HTML or CSS after saving source edits.
 
 A missing linked script is skipped with a runtime warning for that play session.
 Remaining linked and inline scripts continue running. Restore the file, stop Play,
