@@ -35,6 +35,8 @@ Expected result: the tree reflects the new name and hierarchy, Inspector tracks 
 
 ## Objects and components
 
+Imported meshes use the same stacked-box icon as model files in **Explorer**. Built-in primitives use their own shape icons, including the 2D shapes. Folders, cameras, light types, Texture children, effect groups, individual effects and empty objects have their own icons. The **+ Add** menu shows the corresponding icons for the objects it creates.
+
 An entity combines a transform with the components appropriate to its role: primitive or imported mesh, camera, light, folder, and/or gameplay scripts. A script attachment refers to a registered Script ID, not copied source text. Entity IDs and asset IDs identify different things; names are the human-readable scene lookup convention.
 
 ## Known limitations
