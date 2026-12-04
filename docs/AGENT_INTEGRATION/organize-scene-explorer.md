@@ -26,7 +26,7 @@ on disk. File tools cannot create explorer folders by making asset directories.
 This guide concerns scene hierarchy layout; editor dock/tab placement is a
 separate preference.
 
-In **Scene Explorer**, **Workspace** contains the scene objects. Pass `parent:null` to create or move an object at the root of Workspace. Select **Environment** to edit scene-wide settings in **Properties**, or call `environment_update` through the plugin.
+In **Scene Explorer**, **Workspace** contains the scene objects. Pass `parent:null` to create or move an object at the root of Workspace. Select **Environment** or one of its children to edit scene-wide settings in **Properties**. Through the plugin, call `environment_update`. For example, `clouds_enabled: true` enables the cloud layer and adds the **Clouds** entry in Scene Explorer.
 
 ## Lay out useful groups
 

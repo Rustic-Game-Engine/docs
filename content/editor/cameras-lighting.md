@@ -36,9 +36,9 @@ Expected result: geometry responds to the light configuration. Intensity 0 turns
 ## Set sky and atmosphere
 
 1. Select **Environment** in **Scene Explorer** and turn on **Enable custom environment** in **Properties**.
-2. For an image sky, first copy a 2:1 panorama into the project. Use **Choose image…** for HDR, PNG, JPEG or TGA; external files are rejected.
-3. Adjust sky rotation/exposure, ambient color/intensity, sun color/intensity/direction and haze color/density/start.
-4. Use **Clear image** for a solid sky or **Reset environment** to restore defaults, then save.
+2. For an image sky, first copy a 2:1 panorama into the project. Select **Sky** under **Environment** and use **Choose image…** for HDR, PNG, JPEG or TGA.
+3. Adjust rotation and exposure in **Sky**, ambient light and sun in **Environment**, and color, density and start distance in **Fog**.
+4. Use **Clear image** for a solid sky or **Reset environment** in **Environment** to restore defaults, then save.
 
 Expected result: preview and Play use the scene environment. Environment sun settings and scene light entities are separate controls; a panorama does not imply full image-based lighting or a browser UI renderer.
 

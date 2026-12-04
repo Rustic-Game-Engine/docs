@@ -1,6 +1,6 @@
 # Properties (Inspector)
 
-Open the **Properties** dock tab to edit the selected object. To edit the sky, ambient light, sun or atmosphere, select **Environment** in **Scene Explorer**. Drag its tab header to move or group it with other panels.
+Open the **Properties** dock tab to edit the selected object. Select **Environment** in **Scene Explorer** for ambient light, sun and time settings. Select one of its child entries for **Sky**, **Fog**, or **Clouds** settings. Drag its tab header to move or group it with other panels.
 
 Prerequisites: open a writable scene, stop Play, and select an entity in **Scene Explorer** or the viewport. No selection shows **Nothing selected**. Scene sky and atmosphere settings are available independently of object selection.
 

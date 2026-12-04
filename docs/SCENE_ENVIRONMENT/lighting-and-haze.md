@@ -2,9 +2,11 @@
 
 [Back to Sky & atmosphere](/docs/guides/scene-environment).
 
+Use **Environment** properties for ambient light and sun. Use the **Fog** entry for distance fog.
+
 - **Ambient color / intensity** illuminate every surface uniformly. A value of zero removes ambient light.
 - **Sun color / intensity** add directional light independently of entity lights. The **Direction towards sun (X, Y, Z)** vector points from a surface towards the sun; it must be nonzero. For example, `(0.3, 0.8, 0.4)` lights upward-facing surfaces. Raising sun intensity from `0` to `1` makes it visible on geometry. Sky rotation does not rotate this direction.
-- **Haze color / density** blend distant geometry towards the haze color. **Haze starts at** sets the distance from the camera before that blend begins, in world units. Density zero disables haze. The factor is `1 - exp(-density * max(distance - start, 0))`.
+- **Fog color / density** blend distant geometry towards the haze color. **Fog starts at** sets the distance from the camera before that blend begins, in world units. Density zero disables haze. The factor is `1 - exp(-density * max(distance - start, 0))`.
 - Haze also tints the sky near the horizon. This horizon tint depends on density; the start distance controls geometry only.
 
 Inspector color values and imported material factors are linear. Lighting stays linear, lit highlights are compressed with Reinhard tone mapping, and the sky, lit surfaces and haze are encoded to sRGB for display. This preserves ambient detail and avoids immediate white clipping when ambient or sun intensity is high.
