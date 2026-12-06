@@ -18,10 +18,9 @@ extension you create in the Explorer:
 
 Every gameplay language uses engine-owned built-in functions. Scripts define
 callbacks and call the API; no user-written JSON request/response loop is needed.
-CSS styling for rendered HTML game UI is planned. Today CSS-only assets are validated no-op behaviors; use inline JavaScript in HTML for gameplay API calls.
+The game renders basic HTML UI in screen space or as scene-space billboards. CSS-only assets have no lifecycle callbacks. Use inline or linked JavaScript in HTML for gameplay API calls. [Web scripting](/docs/scripting/web)
 
-Attach PHP, HTML/CSS, and scripts under `ui/` through **Programming** →
-**Scene Startup Script** in the scene that uses them.
+Attach PHP and CSS through **Programming** → **Scene Startup Script** in the scene that uses them. HTML and UI JavaScript also support **Object Component Script** attachments. An object-attached HTML page appears as a billboard on that object. [Web scripting](/docs/scripting/web#scene-space-ui)
 
 ## Missing scripts during Play
 

@@ -138,7 +138,7 @@ const categoryGroups: DocGroup[] = [
     { slug: "guides/cameras-and-lights/camera", title: "Camera", description: "Camera for Cameras & lights.", source: "docs/CAMERAS_AND_LIGHTS/camera.md", parent: "guides/cameras-and-lights" },
     { slug: "guides/cameras-and-lights/light", title: "Light", description: "Light for Cameras & lights.", source: "docs/CAMERAS_AND_LIGHTS/light.md", parent: "guides/cameras-and-lights" },
     { slug: "guides/cameras-and-lights/move-and-scale-handles", title: "Move and scale handles", description: "Move and scale handles for Cameras & lights.", source: "docs/CAMERAS_AND_LIGHTS/move-and-scale-handles.md", parent: "guides/cameras-and-lights" },
-    { slug: "guides/cameras-and-lights/scene-selection-outline", title: "Scene selection outline", description: "Scene selection outline for Cameras & lights.", source: "docs/CAMERAS_AND_LIGHTS/scene-selection-outline.md", parent: "guides/cameras-and-lights" },
+    { slug: "guides/cameras-and-lights/scene-selection-outline", title: "Selection outlines and Highlights", description: "Select meshes in the viewport and add editable outlines and fills that render in Play.", source: "docs/CAMERAS_AND_LIGHTS/scene-selection-outline.md", parent: "guides/cameras-and-lights" },
     { slug: "guides/cameras-and-lights/verification", title: "Verification", description: "Verification for Cameras & lights.", source: "docs/CAMERAS_AND_LIGHTS/verification.md", parent: "guides/cameras-and-lights" },
   ] },
   { label: "Scripting languages", docs: [
