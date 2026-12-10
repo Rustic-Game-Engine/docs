@@ -49,7 +49,7 @@ If a billboard is missing, check the active camera, the HTML body's content, the
 In the native editor's **Explorer**, right-click an `.html`, `.htm`, or `.css` file
 inside the project's `ui/` directory and choose **Edit UI Visually**. Normal **Open**
 continues to use your code editor. The action opens a dockable **Visual UI** panel
-and switches **Properties** to **UI Properties**. For CSS, choose one of the HTML
+and switches **Properties** to **UI Properties**. Each property section shows names and values in two columns. For CSS, choose one of the HTML
 documents that links that stylesheet; a stylesheet without a referencing HTML
 document cannot be opened visually.
 
