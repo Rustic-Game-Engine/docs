@@ -48,4 +48,4 @@ Related: [Inspector](/docs/guides/editor/inspector), [Playtesting](/docs/guides/
 
 ## Surface textures
 
-See [Surface textures and PBR maps](/docs/guides/editor/surface-textures) for file browsing, optional map slots, drag-and-drop onto objects, and Texture child objects.
+See [Surface textures and PBR maps](/docs/guides/editor/surface-textures) for local files and URL imports, Material map slots, and Texture child controls.
