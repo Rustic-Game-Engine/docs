@@ -2,7 +2,7 @@
 
 [Back to C#](/docs/scripting/csharp).
 
-The embedded Play viewport forwards held WASD, arrows, and Shift. Other keys,
+The embedded Play viewport forwards held WASD, arrows, Shift and controller buttons such as `GamepadSouth`. Other keys,
 press/release events, named actions, and separate runtime-window input are not wired
 in this build. Collision callbacks and cross-language event emit/subscribe are not
 exposed by these external SDKs. Coordinate through shared engine state.
