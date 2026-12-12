@@ -5,13 +5,16 @@ export type DocGroup = { label: string; docs: DocEntry[] };
 
 const categoryGroups: DocGroup[] = [
   { label: "Start here", docs: [
-    { slug: "guides/scene-lifecycle", title: "Load, unload and switch scenes", description: "Manage scene loading, switching and memory lifetime from every scripting language.", source: "docs/scene-lifecycle.md" },
+    { slug: "guides/custom-installer", title: "Custom installers and UI", description: "Build C# or web installer interfaces, or design screens and consume progress through the companion API.", source: "docs/custom-installer.md" },
+    { slug: "guides/scene-lifecycle", title: "Load, unload and switch scenes", description: "Configure the startup loading screen and manage scene switching and memory lifetime.", source: "docs/scene-lifecycle.md" },
     { slug: "engine", title: "Using Rustic Engine", description: "Create a game, attach scripts, and learn how to use the editor and gameplay API.", source: "content/engine.md" },
     { slug: "tutorials/first-playable-scene", title: "First playable scene", description: "Create an object, attach Lua and test the startup callback.", source: "content/tutorials/first-playable-scene.md" },
     { slug: "api/overview", title: "API overview", description: "Rustic API concepts, language support, and execution rules.", source: "api:overview" },
     { slug: "callbacks", title: "Lifecycle callbacks", description: "Choose the correct callback for setup, frames, physics, and teardown.", source: "api:callbacks" },
   ] },
   { label: "Editor guides", docs: [
+    { slug: "guides/scene-effects", title: "Scene Effects and VFX", description: "Author, preview, script and save scene effects, presets and composites; renderer compatibility and limitations.", source: "docs/SCENE_EFFECTS.md" },
+    { slug: "guides/scene-effects/configuration", title: "Effect configuration reference", description: "Typed fields and defaults for all 26 scene effects and their shared appearance configuration.", source: "docs/SCENE_EFFECTS_REFERENCE.md", parent: "guides/scene-effects" },
     { slug: "guides/editor/surface-textures", title: "Surface textures and PBR maps", description: "Browse optional surface maps, drop HDR/PBR images onto meshes and attach Texture children.", source: "docs/SURFACE_TEXTURES.md", parent: "guides/editor" },
     { slug: "guides/editor/build-project", title: "Build and distribute a project", description: "Package Windows games, design installers, export playable websites and build Android apps.", source: "docs/PROJECT_BUILDS.md", parent: "guides/editor" },
     { slug: "guides/editor", title: "Editor overview", description: "Open and save projects, navigate panels and choose an editor workflow.", source: "content/editor.md" },
@@ -79,7 +82,9 @@ const categoryGroups: DocGroup[] = [
     { slug: "api/camera-actions", title: "Camera actions", description: "Move, aim, zoom, follow and shake a game camera using shared actions.", source: "docs/Scripting/API/camera-actions.md" },
     { slug: "api/physics-actions", title: "Physics queries and forces", description: "Query live primitive colliders and change simulated body velocity.", source: "docs/Scripting/API/physics-actions.md" },
     { slug: "api/physics-actions/queries", title: "Physics queries", description: "Find primitive colliders with raycasts, sphere casts and overlaps.", source: "docs/Scripting/API/physics-actions/queries.md", parent: "api/physics-actions" },
+    { slug: "api/physics-actions/contacts", title: "Contacts, friction and slopes", description: "Subscribe to collisions, configure friction and query ground support.", source: "docs/Scripting/API/physics-actions/contacts.md", parent: "api/physics-actions" },
     { slug: "api/physics-actions/forces", title: "Physics forces", description: "Apply forces, impulses and velocity changes to simulated bodies.", source: "docs/Scripting/API/physics-actions/forces.md", parent: "api/physics-actions" },
+    { slug: "api/scene-effects", title: "Scene Effects API", description: "Create and control typed effect components, configure simulation, sample wind and subscribe to particle events.", source: "docs/Scripting/API/scene-effects.md" },
     { slug: "api/effects", title: "Effects", description: "Fade, flash, shake and pulse entity properties with shared easing.", source: "docs/Scripting/API/effects.md" },
     { slug: "api/audio", title: "Audio", description: "Record audio, read microphone PCM and load reusable audio in every gameplay language; select Windows audio devices and play and fade WAV, MP3, AAC, FLAC, and OGG voices.", source: "docs/Scripting/API/audio.md" },
     { slug: "api/events", title: "Events and signals", description: "Communicate through queued global events and object-scoped signals across scripting languages.", source: "docs/Scripting/API/events.md" },
@@ -89,6 +94,8 @@ const categoryGroups: DocGroup[] = [
   { label: "Scene API", docs: [
     { slug: "guides/api-paths", title: "Call APIs through paths", description: "Use scene object, global service and Explorer file API paths in every scripting language.", source: "docs/Scripting/apiPaths.md" },
     { slug: "guides/scene-objects", title: "Edit scene objects", description: "Target an object by scene name and hierarchy in any script language.", source: "docs/Scripting/sceneObjects.md" },
+    { slug: "api/startup-loading", title: "Startup loading", description: "Preload resources, read the countdown and open the start scene.", source: "api:startup-loading" },
+    { slug: "api/game-windows", title: "Native game windows", description: "Configure aspect ratios, display modes, size limits, multiple monitors and secondary scene windows.", source: "docs/game-windows.md" },
     { slug: "api/scene-lifecycle", title: "Scene lifecycle", description: "Load, unload and switch scenes from every supported scripting language.", source: "api:scene-lifecycle" },
     { slug: "api/environment", title: "Scene environment", description: "Read and change sky textures, ambient and sun lighting, and haze from every script language.", source: "api:environment" },
     { slug: "api/scene", title: "Scene lookup", description: "Find entities and enumerate stable scene paths.", source: "api:scene" },
@@ -100,6 +107,7 @@ const categoryGroups: DocGroup[] = [
     { slug: "guides/scene-environment/script-diagnosis", title: "Diagnose environment script changes", description: "Diagnose environment script changes.", source: "docs/SCENE_ENVIRONMENT/script-diagnosis.md", parent: "guides/scene-environment" },
     { slug: "guides/scene-environment/language-calls", title: "Environment calls in other languages", description: "Environment calls in other languages.", source: "docs/SCENE_ENVIRONMENT/language-calls.md", parent: "guides/scene-environment" },
     { slug: "guides/scene-environment/scripting", title: "Change the environment from scripts", description: "Change the environment from scripts.", source: "docs/SCENE_ENVIRONMENT/scripting.md", parent: "guides/scene-environment" },
+    { slug: "guides/scene-environment/wind", title: "Scene wind", description: "Add wind, tune gusts and direction, move clouds and primitives, and configure wind from scripts.", source: "docs/SCENE_ENVIRONMENT/wind.md", parent: "guides/scene-environment" },
     { slug: "guides/scene-environment/set-up-a-sky", title: "Set up a sky", description: "Set up a sky for Sky & atmosphere.", source: "docs/SCENE_ENVIRONMENT/set-up-a-sky.md", parent: "guides/scene-environment" },
     { slug: "guides/scene-environment/lighting-and-haze", title: "Lighting and haze", description: "Lighting and haze for Sky & atmosphere.", source: "docs/SCENE_ENVIRONMENT/lighting-and-haze.md", parent: "guides/scene-environment" },
     { slug: "guides/scene-environment/diagnose-problems", title: "Diagnose problems", description: "Diagnose problems for Sky & atmosphere.", source: "docs/SCENE_ENVIRONMENT/diagnose-problems.md", parent: "guides/scene-environment" },
@@ -130,7 +138,7 @@ const categoryGroups: DocGroup[] = [
     { slug: "guides/cameras-and-lights/camera", title: "Camera", description: "Camera for Cameras & lights.", source: "docs/CAMERAS_AND_LIGHTS/camera.md", parent: "guides/cameras-and-lights" },
     { slug: "guides/cameras-and-lights/light", title: "Light", description: "Light for Cameras & lights.", source: "docs/CAMERAS_AND_LIGHTS/light.md", parent: "guides/cameras-and-lights" },
     { slug: "guides/cameras-and-lights/move-and-scale-handles", title: "Move and scale handles", description: "Move and scale handles for Cameras & lights.", source: "docs/CAMERAS_AND_LIGHTS/move-and-scale-handles.md", parent: "guides/cameras-and-lights" },
-    { slug: "guides/cameras-and-lights/scene-selection-outline", title: "Scene selection outline", description: "Scene selection outline for Cameras & lights.", source: "docs/CAMERAS_AND_LIGHTS/scene-selection-outline.md", parent: "guides/cameras-and-lights" },
+    { slug: "guides/cameras-and-lights/scene-selection-outline", title: "Selection outlines and Highlights", description: "Select meshes in the viewport and add editable outlines and fills that render in Play.", source: "docs/CAMERAS_AND_LIGHTS/scene-selection-outline.md", parent: "guides/cameras-and-lights" },
     { slug: "guides/cameras-and-lights/verification", title: "Verification", description: "Verification for Cameras & lights.", source: "docs/CAMERAS_AND_LIGHTS/verification.md", parent: "guides/cameras-and-lights" },
   ] },
   { label: "Scripting languages", docs: [

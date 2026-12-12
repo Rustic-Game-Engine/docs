@@ -1,6 +1,6 @@
 # Properties (Inspector)
 
-Open the **Properties** dock tab to edit the selected object. Drag its tab header to move or group it with other panels.
+Open the **Properties** dock tab to edit the selected object. Select **Environment** in **Scene Explorer** for ambient light, sun and time settings. Select one of its child entries for **Sky**, **Fog**, **Clouds**, or **Wind** settings. Drag its tab header to move or group it with other panels.
 
 Prerequisites: open a writable scene, stop Play, and select an entity in **Scene Explorer** or the viewport. No selection shows **Nothing selected**. Scene sky and atmosphere settings are available independently of object selection.
 
@@ -22,6 +22,10 @@ Expected result: validated authoring changes appear in the preview and saved sce
 5. Save the scene and source file, then press **Play**. Check Console for the expected output or diagnostics.
 
 Expected result: the enabled attachment executes in its documented lifecycle scope. The Inspector edits stored component properties; it does not guarantee automatic discovery of arbitrary variables declared in source. Entity-valued properties display an identifier rather than a freeform entity picker.
+
+
+
+[![Cube gameplay scripts section with Add Component picker offering scripts example behavior Lua.](/images/engine/programming-03-attach-existing-picker.png "With Cube selected, + Add Component lists a registered Lua script. The sample already has an attachment; avoid adding it twice.")](/images/engine/programming-03-attach-existing-picker.png)
 
 ## Camera, light and runtime state
 

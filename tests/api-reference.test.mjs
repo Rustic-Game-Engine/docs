@@ -121,11 +121,11 @@ test("recording and hot mic APIs preserve routes and publish every language bind
   }
 });
 
-test("Web docs distinguish current behavior from planned HTML/CSS rendering and retain linked scripts", async () => {
+test("Web docs describe scene-linked overlays and retain linked script guidance", async () => {
   const overview = await readFile(new URL('../docs/Scripting/scriptingWeb.md', import.meta.url), 'utf8');
   const behavior = await readFile(new URL('../docs/Scripting/scriptingWeb/html-behavior.md', import.meta.url), 'utf8');
-  assert.match(overview, /HTML-based game UI, with CSS styling, is the intended direction/);
-  assert.match(overview, /\*\*planned\*\*, not implemented/);
+  assert.match(overview, /\*\*Set As\*\* → \*\*Scene Startup Script\*\*/);
+  assert.match(overview, /viewport draws basic text and control shapes from HTML linked to the active\s+scene/);
   assert.match(behavior, /linked `<script src=/);
   assert.match(behavior, /Absolute paths and any `\.\.` path component/);
   assert.match(behavior, /`OnCreate`/); assert.match(behavior, /`OnStop`/);

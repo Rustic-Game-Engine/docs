@@ -18,7 +18,9 @@ extension you create in the Explorer:
 
 Every gameplay language uses engine-owned built-in functions. Scripts define
 callbacks and call the API; no user-written JSON request/response loop is needed.
-CSS styling for rendered HTML game UI is planned. Today CSS-only assets are validated no-op behaviors; use inline JavaScript in HTML for gameplay API calls.
+The game renders basic HTML UI in screen space or as scene-space billboards. CSS-only assets have no lifecycle callbacks. Use inline or linked JavaScript in HTML for gameplay API calls. [Web scripting](/docs/scripting/web)
+
+Attach PHP and CSS through **Programming** → **Scene Startup Script** in the scene that uses them. HTML and UI JavaScript also support **Object Component Script** attachments. An object-attached HTML page appears as a billboard on that object. [Web scripting](/docs/scripting/web#scene-space-ui)
 
 ## Missing scripts during Play
 
@@ -92,6 +94,10 @@ Use **Programming** to create a **Global Startup Script**, **Scene
 Startup Script**, or **Object Component Script**. Use **Programming > Attach Existing
 Script**, **+ Add Component** in the Inspector, or drag a script from Explorer onto
 the viewport to attach an existing component script to the selected object.
+
+
+
+[![Cube with one enabled Lua behavior and Explorer listing the source script, main scene, registry and UI directory.](/images/engine/programming-04-attached-script-and-explorer.png "The source file in Explorer and the enabled behavior attached to Cube.")](/images/engine/programming-04-attached-script-and-explorer.png)
 
 New scenes live at `scene/{scene-name}.scene`. The older `scenes/*.rscene` layout remains readable and is saved in place. Legacy `entry_script` settings are ignored; snake-case callbacks remain compatible. Do not migrate an old project by hand.
 

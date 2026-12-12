@@ -14,8 +14,11 @@ function on_start(): void {
 }
 function fixed_update(float $dt): void {
     global $rustic;
-    [$x, $y, $z] = $rustic->get_translation();
-    if ($rustic->key("KeyW")["held"]) $rustic->set_translation($x, $y, $z + $dt);
+    if (!$rustic->key("KeyW")["held"]) return;
+    $mover = $rustic->find_entity("Mover");
+    if ($mover === null) return;
+    [$x, $y, $z] = $rustic->get_object_attribute($mover, "Position");
+    $rustic->edit_object_attribute($mover, "Position", [$x, $y, $z + $dt]);
 }
 rustic_run(["on_start"=>"on_start", "fixed_update"=>"fixed_update"]);
 ```
