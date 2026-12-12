@@ -103,10 +103,10 @@ const docs: Record<string, ApiDoc> = {
   },
   input: {
     title: "Input API", summary: "Read held keys, touchscreen contacts and object clicks in the embedded Play viewport.",
-    when: "For movement, read `rustic.key(name).held` in `FixedUpdate`. Hover or click the Play viewport first. This build forwards WASD, arrow keys, and Shift only. Named keyboard actions and keyboard press/release events are not connected yet. Use Input touch/click subscriptions in Start and read touch snapshots in Update; see the linked setup guide.",
-    calls: ["rustic.input(action)", "rustic.key(key)", "rustic.key_events()", "rustic.any_key_pressed()", "Input.touches()", "Input.touchEvents()", "Input.clicks(object?)", "Input.onClick(object, callback)", "Input.onTouchStart(callback)", "Input.onTouchMove(callback)", "Input.onTouchEnd(callback)", "Input.onTouchCancel(callback)"],
-    parameters: [p("action", "string", true, "Configured action name; currently returns an inactive state."), p("key", "string", true, "KeyW, KeyA, KeyS, KeyD, an Arrow direction, ShiftLeft, or ShiftRight.")],
-    returns: "Key reads return `{ pressed, released, held, axis }`. Only `held` and `axis` are populated for forwarded keys; pressed/released stay false, key events stay empty, and any-key stays false. Input.touches() and Input.touchEvents() return contact/event arrays; Input.clicks() returns {entity, pointer, point} records. Input subscriptions return disconnectable Events connections and callbacks receive (id, [x,y,0], device, pressure).",
+    when: "For movement, read `rustic.key(name).held` in `FixedUpdate`. Hover or click the Play viewport first. Use WASD, arrows, Shift or controller keys like `GamepadSouth`. Lua 5.4 and JavaScript also expose `Gamepad.get_button('South')` for the bottom face button. Named keyboard actions and keyboard press/release events are not connected yet. Use Input touch/click subscriptions in Start and read touch snapshots in Update; see the linked setup guide.",
+    calls: ["Gamepad.get_button(button)", "rustic.input(action)", "rustic.key(key)", "rustic.key_events()", "rustic.any_key_pressed()", "Input.touches()", "Input.touchEvents()", "Input.clicks(object?)", "Input.onClick(object, callback)", "Input.onTouchStart(callback)", "Input.onTouchMove(callback)", "Input.onTouchEnd(callback)", "Input.onTouchCancel(callback)"],
+    parameters: [p("action", "string", true, "Configured action name; currently returns an inactive state."), p("key", "string", true, "KeyW, KeyA, KeyS, KeyD, an Arrow direction, ShiftLeft, ShiftRight or a controller key like GamepadSouth."), p("button", "string", true, "Controller position without the Gamepad prefix, such as South or DPadUp. Returns a held boolean.")],
+    returns: "Gamepad.get_button returns true while any connected controller holds the specified button. Key reads return `{ pressed, released, held, axis }`. Only `held` and `axis` are populated for forwarded keys; pressed/released stay false, key events stay empty, and any-key stays false. Input.touches() and Input.touchEvents() return contact/event arrays; Input.clicks() returns {entity, pointer, point} records. Input subscriptions return disconnectable Events connections and callbacks receive (id, [x,y,0], device, pressure).",
     examples: {
       "Lua 5.4": "if rustic.key('KeyW').held then\n  print('forward key is held')\nend\nlocal touches = Input.touches()",
       JavaScript: "if (rustic.key('KeyW').held) console.debug('forward key is held');\nconst touches = Input.touches();",
@@ -118,7 +118,7 @@ const docs: Record<string, ApiDoc> = {
       Java: "boolean held = rustic.key(\"KeyW\").held;\nObject touches = Input.touches();",
       PHP: "$held = $rustic->key(\"KeyW\")[\"held\"];\n$touches = Input::touches();",
       "HTML / inline JS": "if (rustic.key('KeyW').held) console.debug('forward key is held');\nconst touches = Input.touches();",
-    }, notes: ["For multi-touch contacts and CanTouch-gated object click subscriptions, see [Touchscreen input and object clicks](/docs/api/touch-input), including setup, callbacks and native binding signatures. Read pointer snapshots in Update. The embedded Play viewport forwards held KeyW, KeyA, KeyS, KeyD, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, ShiftLeft, and ShiftRight. It does not forward other keys or input from New Window or Standalone. Follow the [Lua controller guide](/docs/scripting/lua/input) for attachment steps, a complete example, and troubleshooting.", protocolNote],
+    }, notes: ["For multi-touch contacts and CanTouch-gated object click subscriptions, see [Touchscreen input and object clicks](/docs/api/touch-input), including setup, callbacks and native binding signatures. Read pointer snapshots in Update. The embedded Play viewport forwards held KeyW, KeyA, KeyS, KeyD, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, ShiftLeft, and ShiftRight. Controller keys such as GamepadSouth also work in embedded Play, standalone game executables and web players. Editor New Window does not forward controller input. Follow the [Lua controller guide](/docs/scripting/lua/input) for attachment steps, a complete example, and troubleshooting.", protocolNote],
   },
   logging: {
     title: "Logging API", summary: "Send a bounded diagnostic message to the live game console.",
@@ -242,6 +242,11 @@ for (const language of languages) {
   const prefix = ({"Lua 5.4": "local", Luau: "local", JavaScript: "const", Python: "", "C++": "auto", "C#": "var", C: "RusticActionState", Java: "var", PHP: "", "HTML / inline JS": "const"} as Record<string, string>)[language];
   const variable = (name: string) => language === "PHP" ? "$" + name : name;
   docs.input.examples[language] += `\n${prefix ? prefix + " " : ""}${variable("action")} = ${api}input("Jump")${end}`;
+  const pad = ["Lua 5.4", "JavaScript"].includes(language)
+    ? 'Gamepad.get_button("South")'
+    : api + 'key("GamepadSouth")' + (["Python", "PHP"].includes(language) ? '["held"]' : ".held");
+  const padPrefix = language === "C" ? "bool" : language === "Java" ? "boolean" : prefix;
+  docs.input.examples[language] += `\n${padPrefix ? padPrefix + " " : ""}${variable("southHeld")} = ${pad}${end}`;
   const eventsPrefix = language === "C" ? "RusticKeyEvents" : prefix;
   docs.input.examples[language] += `\n${eventsPrefix ? eventsPrefix + " " : ""}${variable("events")} = ${api}key_events()${end}`;
   const boolPrefix = language === "C" ? "bool" : prefix;

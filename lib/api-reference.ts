@@ -252,6 +252,7 @@ export const apiCategories: ApiCategory[] = [
   category("input", "api:input", [
     "rustic.input(action)",
     "rustic.key(key)",
+    "Gamepad.get_button(button)",
     "rustic.key_events()",
     "rustic.any_key_pressed()",
   ]),
