@@ -6,6 +6,29 @@ Game packages contain a validated snapshot of the **active scene, including unsa
 
 The editor and game runtime automatically reuse geometry for repeated primitives and imported meshes. They skip camera draws for meshes whose bounds are fully outside the view. Shadow passes can still use objects outside the camera view. Games carry the runtime from the engine version used to build them, so rebuild and redistribute your project after updating the engine to get rendering improvements in an existing game.
 
+Desktop games now pass rendered pixels directly to the window in the same
+color format. Embedded Play keeps only the latest completed frame. Static web
+and Android players read completed frames directly from WebAssembly memory.
+Rebuild and deploy the whole package together so the loader and runtime match.
+For a performance comparison, use the same scene, camera and window size,
+then compare frame times after the scene finishes loading. Hosted web builds
+still compress and send images over the network.
+
+## Resolution and aspect ratio
+
+Rebuild your game with the updated editor and runtime. Desktop, static web,
+hosted web and Android builds use the available physical pixels automatically.
+No script or resolution setting is required. The engine fits each frame within 7,680 pixels per edge and 33,177,600 pixels total (8K UHD). Larger views scale proportionally.
+For example, a 7,680 × 4,320 display can render at full resolution when the
+game fills the screen. Rotate or resize the game and click an object near
+the edge to check that its shape and picking stay aligned. If a desktop game
+still shows bars, check startup scripts for an explicit `aspectRatio` and
+clear it with `game.window.configure({aspectRatio=false})` in Lua.
+
+8K requires sufficient GPU texture capacity and memory. A single uncompressed
+8K color frame uses about 127 MiB. Hosted games also need enough network
+bandwidth for each PNG. Reduce the window size if rendering stalls.
+
 ## Windows game, installer and uninstaller
 
 Build on Windows with `rustic-runtime.exe` beside the editor. Installed engine distributions include it; source users should build the workspace. A compatible Windows GPU/driver is required to run the game.
@@ -198,7 +221,7 @@ is needed.
 Keyboard, mouse buttons and wheel, touch, scene-linked game UI,
 and game audio use the native simulation. Click, tap, or press a key on the
 canvas to enable sound. The host streams PNG-compressed frames at up to 30 fps
-with a 640-pixel maximum edge, along with stereo 48 kHz audio. Bandwidth varies with scene complexity; network latency
+with stereo 48 kHz audio. Bandwidth varies with scene complexity. Network latency
 adds input delay. Up to eight connections are accepted; inactive connections time
 out after 30 seconds. Saves are connection-local and not persistent. Browser
 microphone forwarding and player-side audio-device selection are unavailable;
@@ -224,8 +247,7 @@ Open `http://localhost:8080`. The game starts automatically with no engine-added
 
 The static and hosted players render at the browser game area's aspect ratio.
 Resize the browser or the embedded frame to check wide and portrait layouts.
-Static rendering caps the longest edge at 1,280 pixels. Hosted streaming caps
-it at 640 pixels. Both scale the render dimensions proportionally.
+Both players account for display density and temporarily reduce resolution when playback stays slow. Detail returns gradually as playback recovers.
 
 Both website modes forward mouse buttons and wheel scrolling to `Input.mouseButton(button)` and `Input.mouseWheel()` during `Update`. For a scene-object click, use the primary button or touch and subscribe with `Input.onClick`. Press and release in the game image to register a mouse click. Wheel input is captured over the image, and changing tabs or losing focus releases held buttons. Re-export existing website builds with the updated editor to get this input support.
 
