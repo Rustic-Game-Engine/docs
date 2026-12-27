@@ -1,6 +1,10 @@
 # Editor manual
 
-Use [Create a project](/docs/getting-started/create-project) before this guide. The native editor separates the authored scene from the isolated Play runtime. You can dock panels; **View > Reset dock layout** restores the default arrangement and **View > Open …** restores closed panels.
+Use [Create a project](/docs/getting-started/create-project) before this guide. The native editor separates the authored scene from the isolated Play runtime.
+
+The viewport starts in the center with about 64% of the dock width and 82% of its height. **Properties** sits on the left, **Scene Explorer** and **Explorer** share the right side, and **Terminal** sits below the viewport. Drag a divider to resize a panel.
+
+Use the panel checkboxes in **View** to show or hide tabs. **View > Reset dock layout** restores the default sizes and clears hidden panels. Reopening the project restores the default sizes but keeps your visibility choices.
 
 ## Focused editor guides
 
