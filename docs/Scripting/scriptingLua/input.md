@@ -27,7 +27,7 @@ New Window has no keyboard bridge.
 ### Mouse buttons and wheel
 
 Attach this Lua object component to any object and start embedded Play, run the
-packaged desktop executable, or open a static or hosted website build. Right-click
+packaged desktop executable, or open an HTML5 website build. Right-click
 or scroll over the game image. The script logs the click or scroll direction.
 
 ```lua

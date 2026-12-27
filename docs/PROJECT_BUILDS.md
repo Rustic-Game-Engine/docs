@@ -160,80 +160,50 @@ If the web UI cannot open, install WebView2 Runtime or open the native
 
 ## Playable website
 
-Select **Website (playable game)** in **File → Build Project…**. Choose the website mode:
+Choose **File → Build Project… → Web (HTML5)** and click **Build Project**.
+The browser runs the game locally using WebAssembly. Existing projects with either
+website mode now use this target. No separate web project or game server is needed.
 
-| Mode | Languages | Hosting |
-| --- | --- | --- |
-| Hosted runtime (default for new build settings) | Lua 5.4, Luau, JavaScript, Python, C, C++, C#, Java, PHP, HTML/CSS | Native runtime on a matching OS/architecture with GPU and required language toolchains |
-| Static WebAssembly | Lua 5.4, JavaScript, HTML/CSS | Any static HTTP/HTTPS host |
+Open the output path shown by the editor. The `website/` folder and `website.zip`
+contain the same game, with `index.html` at the root. Keep the player, WebAssembly
+runtime, manifests and `data/` together. Anyone with access can download the
+assets and scripts, so remove secrets before publishing.
 
-Existing saved build settings retain static mode until you select hosted mode.
+- **Vercel** — From the folder containing `index.html`, run `npx vercel` with Node.js installed. Select **Other** for the framework and leave the build command empty. Test the preview URL before running `npx vercel --prod`.
+- **CrazyGames and other HTML5 portals** — If the uploader accepts ZIP files, submit `website.zip` directly. If it asks for individual files, upload the contents of `website/` with subfolders intact. Use `index.html` as the entry point. Check each portal's file limits and SDK requirements separately. The export does not add a portal SDK.
 
-### Hosted runtime: all scripting languages
+For other static hosts, serve the folder over HTTP or HTTPS with the MIME type
+`application/wasm` for `.wasm` files. Subdirectories work too. If the host returns
+a 404, check that `index.html` is directly inside the published directory.
 
-Choose **Hosted runtime (all scripting languages)** and click **Build Project**.
-The generated `website/` folder contains the native runtime, available sibling
-runtime libraries and Luau host, a verified game snapshot in `data/`, player files,
-launchers, game title and `readme.md`. It requires no browser-runtime resources.
-Registered scripts are retained in their original language and use the same
-native gameplay adapters as desktop play; no translation is performed.
+### Preview locally
 
-1. Keep the complete folder together. Run `start-website.cmd` on Windows, or
-   `sh start-website.sh` on Linux/macOS. Use a host matching the exported binary.
-2. Install the external toolchains used by the game on that host: Luau, Python,
-   C/C++ compiler, .NET SDK, JDK including `javac`, and/or PHP. The included Luau
-   host is used when present. Lua 5.4 and JavaScript are bundled. Missing
-   registered-script toolchains produce a startup error in the host terminal.
-3. Open `http://127.0.0.1:8080`. Each connection starts an independent native game
-   session and temporary writable game copy; disconnecting removes that copy.
-4. For another port pass `--website-address 127.0.0.1:9090` to the launcher.
-
-For remote players, run on a GPU-capable server with a compatible graphics driver.
-Use an HTTPS reverse proxy at the origin root; forward WebSocket upgrades for
-`/play` and preserve the public Host and Origin headers. The default listener is
-loopback. To bind a server interface pass `--website-address 0.0.0.0:8080`.
-Static hosting alone cannot run this mode. No player-side language installation
-is needed.
-
-Keyboard, mouse buttons and wheel, touch, scene-linked game UI,
-and game audio use the native simulation. Click, tap, or press a key on the
-canvas to enable sound. The host streams PNG-compressed frames at up to 30 fps
-with a 640-pixel maximum edge, along with stereo 48 kHz audio. Bandwidth varies with scene complexity; network latency
-adds input delay. Up to eight connections are accepted; inactive connections time
-out after 30 seconds. Saves are connection-local and not persistent. Browser
-microphone forwarding and player-side audio-device selection are unavailable;
-native device APIs refer to the host. Run only trusted game packages under a
-suitable host account, since native scripts have that account's privileges.
-
-If the page fails, inspect both the browser error and host terminal. Restore
-missing/corrupted game data, install reported toolchains, and check GPU drivers,
-WebSocket forwarding, matching Host/Origin, proxy timeouts and bandwidth. Reload
-after a disconnect to start a fresh session. Stop the launcher to stop hosting.
-
-### Static WebAssembly
-
-Choose **Static WebAssembly (Lua 5.4, JavaScript, HTML/CSS)** and click **Build Project**. The editor exports the current game automatically: its scene snapshot, registered scripts, assets, HTML/CSS game UI, browser player and compiled WebAssembly runtime. **Do not create a `web/` folder or prepare a separate website.** No game server is required.
-
-The output's `website/` directory contains `index.html`, `player.js`, `rustic-browser.js`, `rustic-browser.wasm`, the game file manifest, `data/`, and a `readme.md` with local preview and publishing instructions. Publish the complete directory to any static web host, including a subdirectory. For a local preview:
+From the build output folder, run the following with Python 3 installed.
 
 ```sh
-python -m http.server 8080 --directory <output>/website
+python -m http.server 8080 --directory website
 ```
 
 Open `http://localhost:8080`. The game starts automatically with no engine-added menu, Play button, or loading overlay; only startup failures display an error. The browser runs the shared Rustic game simulation, physics, scene loading, renderer, Lua/JavaScript behaviors and audio locally. Keyboard input goes to the focused game canvas. Mouse and touch input are mapped to the displayed game image. Click, tap, or press a key in the game to enable audio; browsers require a player interaction before sound can start. Opening `index.html` directly through `file://` does not work because browsers restrict file fetches.
 
-The static and hosted players render at the browser game area's aspect ratio.
-Resize the browser or the embedded frame to check wide and portrait layouts.
-Static rendering caps the longest edge at 1,280 pixels. Hosted streaming caps
-it at 640 pixels. Both scale the render dimensions proportionally.
+The player adjusts the resolution to the visible game area and display pixel
+density as you resize the window, resize an embedded frame or rotate your phone.
+For example, an 800 × 450 game area on a 2× display renders at 1,600 × 900 by
+default. The engine scales larger frames proportionally to limit the longest
+edge to 4,096 pixels.
+When playback stays slow, static games temporarily lower the render resolution
+while keeping the same screen coverage. Detail returns gradually as playback
+recovers.
+If the game still uses the old resolution, rebuild the website with the updated
+editor and replace the published files.
 
-Both website modes forward mouse buttons and wheel scrolling to `Input.mouseButton(button)` and `Input.mouseWheel()` during `Update`. For a scene-object click, use the primary button or touch and subscribe with `Input.onClick`. Press and release in the game image to register a mouse click. Wheel input is captured over the image, and changing tabs or losing focus releases held buttons. Re-export existing website builds with the updated editor to get this input support.
+The web player forwards mouse buttons and wheel scrolling to `Input.mouseButton(button)` and `Input.mouseWheel()` during `Update`. For a scene-object click, use the primary button or touch and subscribe with `Input.onClick`. Press and release in the game image to register a mouse click. Wheel input is captured over the image, and changing tabs or losing focus releases held buttons. Re-export existing website builds with the updated editor to get this input support.
 
 Use a recent browser with WebAssembly exception handling and WebGL 2. The generated player reports missing/corrupted files, unsupported graphics and runtime initialization failures. Game files are verified before scripts execute. Browser file writes use the runtime's in-memory filesystem and disappear on reload. Native microphone capture and native audio-device selection are unavailable; ordinary game audio uses Web Audio.
 
-**Static script compatibility:** static web and Android exports currently support Lua 5.4, JavaScript and HTML/CSS behaviors. Scripts that need external desktop processes (including Luau, Python, C/C++, C#, Java and PHP) cause an explicit build error. They are not silently omitted or converted. Use supported behaviors for these targets, or choose the hosted website mode for all scripting languages.
+**Static script compatibility:** static web and Android exports currently support Lua 5.4, JavaScript and HTML/CSS behaviors. Scripts that need external desktop processes (including Luau, Python, C/C++, C#, Java and PHP) cause an explicit build error. They are not silently omitted or converted. Use supported behaviors for these targets, or build for desktop.
 
-Installed engine distributions bundle `browser-runtime/` beside the editor. Game authors do not need Emscripten to export when those resources are installed. Source developers must build that runtime once with `python tools/build-browser-runtime.py` from the engine workspace, after activating Emscripten SDK 6.0.13 and installing Rust, Python 3 and libclang. The default output is `target/distribution/browser-runtime/`; keep it beside the editor executable. For a `dev-fast` editor, pass `--profile dev-fast`.
+Installed engine distributions bundle `browser-runtime/` beside the editor. Game authors do not need Emscripten to export when those resources are installed. Source developers must build that runtime once with the setup below.
 
 ## Android APK and AAB
 
