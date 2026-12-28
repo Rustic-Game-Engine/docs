@@ -37,4 +37,4 @@ Related: [public properties API](/docs/api/properties), [physics](/docs/guides/p
 
 ## Surface textures
 
-See [Surface textures and PBR maps](/docs/guides/editor/surface-textures) for file browsing, optional map slots, drag-and-drop onto objects, and Texture child objects.
+See [Surface textures and PBR maps](/docs/guides/editor/surface-textures) for local files and URL imports, Material map slots, and Texture child controls.
