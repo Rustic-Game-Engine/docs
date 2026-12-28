@@ -27,7 +27,7 @@ New Window has no keyboard bridge.
 ### Mouse buttons and wheel
 
 Attach this Lua object component to any object and start embedded Play, run the
-packaged desktop executable, or open a static or hosted website build. Right-click
+packaged desktop executable, or open an HTML5 website build. Right-click
 or scroll over the game image. The script logs the click or scroll direction.
 
 ```lua
@@ -54,6 +54,45 @@ per line. Both methods report the same snapshot to each script during `Update`.
 In website builds, the browser may reserve some hardware buttons for navigation.
 Re-export with the updated editor if an older website build fails to report
 button or wheel input.
+
+### Controller buttons
+
+Connect a controller, create a Lua 5.4 Object Component Script and attach it to a
+movable object with **Inspector → + Add Component**. Paste this script, start
+**Play** and click the game viewport. Hold the bottom face button (Xbox A or
+PlayStation Cross) or W to move along negative Z. Release both to stop.
+
+```lua
+local forward = "South"
+return {
+  FixedUpdate = function(dt)
+    if Gamepad.get_button(forward) or rustic.key("KeyW").held then
+      local x, y, z = rustic.get_translation()
+      rustic.set_translation(x, y, z - 4 * dt)
+    end
+  end
+}
+```
+
+Change `forward` to rebind the button. Lua 5.4 and JavaScript expose
+`Gamepad.get_button("South")` as a boolean. All adapters with a key API can
+read the same held state by prefixing the position with `Gamepad`, as in
+`rustic.key("GamepadSouth").held`. Names are case sensitive.
+
+| Controls | Positions |
+| --- | --- |
+| Face | `South`, `East`, `West`, `North` |
+| D-pad | `DPadUp`, `DPadDown`, `DPadLeft`, `DPadRight` |
+| Shoulders | `LeftBumper`, `RightBumper`, `LeftTrigger`, `RightTrigger` |
+| Stick clicks and menu | `LeftStick`, `RightStick`, `Select`, `Start` |
+
+Embedded Play, the standalone game executable and web players combine connected
+controllers. Triggers act as digital buttons. Packaged native games also send
+press and release events through the key API. Embedded Play and web players
+forward held state only. Analog motion and per-player selection are unavailable.
+If a button stays false, check focus and the spelling. On the web, use HTTPS or
+localhost, click the canvas and press a button to expose a standard-mapped pad.
+Browser permissions can block access. Unknown or disconnected buttons read false.
 
 ### Copyable top-down controller
 

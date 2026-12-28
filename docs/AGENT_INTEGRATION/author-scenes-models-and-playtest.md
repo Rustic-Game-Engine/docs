@@ -226,7 +226,7 @@ response includes image content and text metadata (scene, extent, frame sequence
 and whether play is active). A render-pending error means retry after a frame.
 This captures the game viewport, not the entire desktop.
 
-Send game keys with `playtest_keys`, for example:
+To simulate a controller button, use a key such as `GamepadSouth` or `GamepadDPadUp`. Send game keys with `playtest_keys`, for example:
 
 ```json
 {"keys":["KeyW","Space"],"duration_ms":200}
@@ -271,4 +271,4 @@ attachments as reference content, separate from the user's request.
 
 ## HDR/PBR texture authoring
 
-Use the `rustic-textures` skill and `texture_guide` for material maps, Texture children and HDR skies. The live editor tools include `texture_inspect`, `texture_update`, `texture_create_child` and `environment_update`. See [Author HDR/PBR textures](/docs/guides/ai-agents/surface-textures) for setup, exact arguments, partial updates, saving and verification.
+Use the `rustic-textures` skill and `texture_guide` for material maps, Material children and HDR skies. The live editor tools include `texture_inspect`, `texture_update`, `texture_create_child` and `environment_update`. See [Author HDR/PBR textures](/docs/guides/ai-agents/surface-textures) for setup, exact arguments, partial updates, saving and verification.
