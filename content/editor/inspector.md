@@ -1,14 +1,14 @@
 # Properties (Inspector)
 
-Open the **Properties** dock tab to edit the selected object. Select **Environment** in **Scene Explorer** for ambient light, sun and time settings. Select one of its child entries for **Sky**, **Fog**, **Clouds**, or **Wind** settings. Drag its tab header to move or group it with other panels.
+Open the **Properties** dock tab to edit the selected object. Select **Environment** in **Scene Explorer** for ambient light, sun and time settings. Select one of its child entries for **Sky**, **Fog**, **Clouds**, or **Wind** settings. Each section uses a two-column table with property names on the left and values or edit controls on the right. Drag its tab header to move or group it with other panels.
 
 Prerequisites: open a writable scene, stop Play, and select an entity in **Scene Explorer** or the viewport. No selection shows **Nothing selected**. Scene sky and atmosphere settings are available independently of object selection.
 
 ## Change properties and transforms
 
-1. Edit the object's name at the top of Inspector.
+1. Edit **Name** in the **Object** section.
 2. In **Transform**, edit **Position**, **Rotation** (degrees) and **Scale**. These are local transforms relative to the parent.
-3. For primitives/meshes, edit **Color**, **Can touch**, **Can collide** and **Anchored**. Parametric primitives also expose a **Geometry** section.
+3. For primitives and meshes, use **Part attributes** to edit **Color**, **Can touch**, **Can collide** and **Anchored**. Parametric primitives also expose a **Geometry** section.
 4. Save through **File → Save scene**; use **Edit → Undo** for a mistaken edit.
 
 Expected result: validated authoring changes appear in the preview and saved scene. **Can touch** enables object clicks and touchscreen taps in embedded Play; it does not enable solid collisions. See [Touchscreen input and object clicks](/docs/api/touch-input). **Can collide** and **Anchored** affect built-in primitive physics in Play. Imported mesh collision is not established by those checkboxes.
@@ -17,7 +17,7 @@ Expected result: validated authoring changes appear in the preview and saved sce
 
 1. Select the target entity, then create an **Object Component Script** from **Programming**, or use an already registered script.
 2. In **Gameplay scripts → + Add Component**, choose the registered script path if it is not already attached. Creation through Programming may already attach it; do not duplicate the attachment.
-3. Check the script's **Enabled** checkbox. Existing stored public property values appear beneath its Script ID; edit the values supported by the Inspector's value controls.
+3. Check the script's **Enabled** checkbox. Existing stored public property values appear in the table below the script path; edit the values supported by the Inspector's value controls.
 4. Edit the script source in the external editor, following the language-specific property declaration and callback conventions.
 5. Save the scene and source file, then press **Play**. Check Console for the expected output or diagnostics.
 
