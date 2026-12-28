@@ -2,50 +2,18 @@
 
 Surface maps work on built-in primitives and imported mesh objects in the 3D editor and native Play renderer. Every map is optional. PNG, JPEG, TGA and Radiance HDR (`.hdr`) files are supported. A surface HDR map is sampled using the object's UVs; select **Sky** under **Environment** in **Scene Explorer** to set a panoramic sky.
 
-## Choose a built-in texture
-
-Select a primitive or imported mesh in **Scene Explorer**. In **Properties → Texture preset**, choose **Brick** to see staggered brickwork on the object. Save the scene to keep the choice. Undo and redo work in edit mode. Each object has its own setting, including separate instances of the same asset.
-
-The 20 options are Plastic, Wood, Brick, Concrete, Marble, Granite, Slate, Sand, Grass, Snow, Asphalt, Metal, Gold, Copper, Rust, Rubber, Leather, Fabric, Tile and Checkerboard. **Plastic** is the neutral default for new objects and older scenes. No image files are required.
-
-Choosing a preset preserves custom maps and Texture children. A Base Color map replaces the pattern, and an opaque Texture image can cover it. To see the pattern, clear the Base Color map and increase the Texture child's transparency. Set the object's color to white for an untinted result. Imported meshes need usable UVs to show the pattern. Stop Play and open a writable scene if the dropdown is disabled.
-
 ## Add a Material for PBR maps
 
 1. Select a primitive or imported mesh in **Scene Explorer**.
-2. Choose **+ Add → Material**, or click **Add Material child** in the object's Properties.
+2. Choose **+ Add → Material**.
 3. Select the new **Material** child. Under **Surface material → Standard maps**, click **Browse…** or expand **Import from URL** on the map you want. Expand **Advanced maps** for the other slots.
 4. Use **Clear** to empty a slot or delete the Material child to remove its effect. Map edits and child creation, movement and deletion support undo and redo.
 
-The Material child applies to its immediate parent. Its supplied slots combine with other Material children in stable entity-ID order, and the last nonempty child's UV and intensity settings apply to the combined maps. Existing map children named **Texture** appear as **Material** when opened. Custom names and older direct maps are preserved.
+The Material child applies to its immediate parent. Its supplied slots combine with other Material children in stable entity-ID order, and the last nonempty child's UV and intensity settings apply to the combined maps. Existing map children named **Texture** appear as **Material** when opened. Custom names and older direct maps are preserved. To edit older direct settings, add the corresponding child from **+ Add**. The editor moves those settings into the child in one undoable step.
 
 ## Add a Texture for one image
 
-1. Select the mesh or primitive and choose **+ Add → Texture** or **Add Texture child**.
-2. Select the new **Texture** child and click **Browse…** in the **Image** row. You can also drop one image onto the row or the child in Scene Explorer, or use **Import from URL**.
-3. Use **Tint** to color the image. White preserves its original colors. **Transparency** ranges from 0 for full image coverage to 1 for the underlying material alone. The image's alpha channel also lets the underlying material show through. The parent mesh keeps its own opacity.
-4. Set **UV scale** to change repetition and **UV offset** to move the image. Save the scene and check it in the viewport or Play.
-
-A Texture overlays the immediate parent's base color and uses the parent's surface lighting. If several Texture children have an image, the last one in stable entity-ID order supplies the overlay. Move a Material or Texture child to another object in Scene Explorer or drop it onto the object's visible surface in the viewport to move its effect.
-
-## Import from a URL
-
-Expand **Import from URL** in the Texture's **Image** row or in a Material map row. Paste a direct HTTP or HTTPS image address such as `https://example.com/images/brick.png`, replacing the example with the address of your image, and click **Import**. The editor downloads and validates the file, then assigns it as an undoable edit.
-
-URL downloads support PNG, JPEG, TGA and Radiance HDR and are limited to 32 MiB. For TGA, use a URL whose path ends in `.tga`. If import fails, check the editor Console and make sure the address opens the image itself. A web page or sign-in screen will fail validation.
-
-## Add a Material for PBR maps
-
-1. Select a primitive or imported mesh in **Scene Explorer**.
-2. Choose **+ Add → Material**, or click **Add Material child** in the object's Properties.
-3. Select the new **Material** child. Under **Surface material → Standard maps**, click **Browse…** or expand **Import from URL** on the map you want. Expand **Advanced maps** for the other slots.
-4. Use **Clear** to empty a slot or delete the Material child to remove its effect. Map edits and child creation, movement and deletion support undo and redo.
-
-The Material child applies to its immediate parent. Its supplied slots combine with other Material children in stable entity-ID order, and the last nonempty child's UV and intensity settings apply to the combined maps. Existing map children named **Texture** appear as **Material** when opened. Custom names and older direct maps are preserved.
-
-## Add a Texture for one image
-
-1. Select the mesh or primitive and choose **+ Add → Texture** or **Add Texture child**.
+1. Select the mesh or primitive and choose **+ Add → Texture**.
 2. Select the new **Texture** child and click **Browse…** in the **Image** row. You can also drop one image onto the row or the child in Scene Explorer, or use **Import from URL**.
 3. Use **Tint** to color the image. White preserves its original colors. **Transparency** ranges from 0 for full image coverage to 1 for the underlying material alone. The image's alpha channel also lets the underlying material show through. The parent mesh keeps its own opacity.
 4. Set **UV scale** to change repetition and **UV offset** to move the image. Save the scene and check it in the viewport or Play.
@@ -59,6 +27,14 @@ Expand **Import from URL** in the Texture's **Image** row or in a Material map r
 URL downloads support PNG, JPEG, TGA and Radiance HDR and are limited to 32 MiB. For TGA, use a URL whose path ends in `.tga`. If import fails, check the editor Console and make sure the address opens the image itself. A web page or sign-in screen will fail validation.
 
 Downloaded images and local images from outside the project are copied to `assets/textures`. The scene references the local copy and renders offline. To update an image after the original URL changes, import it again. Keep `assets` with the project when moving or distributing it.
+
+## Choose a built-in texture
+
+Select a primitive or imported mesh in **Scene Explorer**. In **Properties → Texture preset**, choose **Brick** to see staggered brickwork on the object. Save the scene to keep the choice. Undo and redo work in edit mode. Each object has its own setting, including separate instances of the same asset.
+
+The 20 options are Plastic, Wood, Brick, Concrete, Marble, Granite, Slate, Sand, Grass, Snow, Asphalt, Metal, Gold, Copper, Rust, Rubber, Leather, Fabric, Tile and Checkerboard. **Plastic** is the neutral default for new objects and older scenes. No image files are required.
+
+Choosing a preset preserves custom maps and Texture children. A Base Color map replaces the pattern, and an opaque Texture image can cover it. To see the pattern, clear the Base Color map and increase the Texture child's transparency. Set the object's color to white for an untinted result. Imported meshes need usable UVs to show the pattern. Stop Play and open a writable scene if the dropdown is disabled.
 
 ## Drop files onto an object
 
@@ -96,11 +72,46 @@ Color maps (albedo, emissive, sheen color, specular color) in PNG/JPEG/TGA decod
 
 - Source images are limited to 8192 × 8192 and bounded decode memory. GPU maps are resized to at most 1024 × 1024 per layer and use bilinear repeat sampling. Originals remain untouched. Mipmaps and texture streaming are not implemented.
 - Height displaces existing vertices without tessellation. Use a sufficiently subdivided mesh for detail. Picking, colliders and selection outlines use the original geometry.
-- Transmission and thickness approximate thin-surface transmitted lighting. They do not render refracted views of objects behind glass. Sheen, clearcoat and anisotropy are direct-light shading approximations. There is no image-based material reflection or automatic emissive scene lighting.
+- Transmission and thickness approximate thin-surface transmitted lighting. They do not render refracted views of objects behind glass. Sheen, clearcoat and anisotropy are direct-light shading approximations. Emissive maps do not light other objects.
 - Map edits request a new preview. To reload an image overwritten on disk, clear its slot, let the viewport refresh, and browse it again.
 - If a map is missing, inspect the Inspector path and texture/preview diagnostic. Restore the file in the project or browse a replacement. Decode errors are reported before a new map is attached; renderer load failures appear in the preview diagnostic.
 - If colors appear tinted, set the object's color to white. If normals look inverted, export an OpenGL/+Y normal map. For a featureless image, check the mesh's UVs and use a subdivided mesh for height maps.
 - This workflow authors scene texture components. It does not add a scripting `Material.set_texture()` API, a material graph, or automatic extraction of embedded imported-model texture images.
+
+## Reflection and shadows
+
+Select a primitive or imported mesh and adjust **Properties → Part attributes → Reflection**. Zero preserves the existing material response. Higher values increase specular reflection up to 1. Look at the object from an angle with a light in front of it. A reflection probe provides local scenery. Outside probe coverage, the renderer approximates the surroundings with the sky color and ambient light. The slider does not create a live mirror.
+
+For a smoother surface, select its **Material** child, open **PBR material**, enable **Override** for **Roughness** and lower the value. This section also holds the shared material source, metallic, cast and receive shadow controls. Select a light and enable **Cast shadows**. Put a cube above a plane to see its shadow. Ambient and emissive light remain visible in shadow.
+
+## Editable mesh and texture APIs
+
+In a scene with an active camera and a light, add a cube in view and enable **Anchored**. Copy an image to `assets/stone.png`. In **Programming**, create a JavaScript **Object Component Script**. Paste this code, save, select the cube and attach the script with **+ Add Component**. Press **Play**. The cube becomes a textured quad with two repeats on each axis.
+
+```javascript
+globalThis.behavior = {
+  Start() {
+    rustic.EditAttribute("DoubleSided", true);
+    rustic.setEditableMesh({
+      positions: [[-1,-1,0], [1,-1,0], [1,1,0], [-1,1,0]],
+      tex_coords: [[0,1], [1,1], [1,0], [0,0]],
+      indices: [0,1,2, 0,2,3]
+    });
+    const surface = rustic.getEditableMeshTextures();
+    surface.maps.BaseColor = "assets/stone.png";
+    surface.uv_scale = [2, 2];
+    rustic.setEditableMeshTextures(surface);
+    rustic.EditAttribute("Reflection", 0.35);
+  }
+};
+```
+
+To reshape an existing object, read a copy with `const mesh = rustic.getEditableMesh()`, change a coordinate such as `mesh.positions[0][1] += 0.2`, then call `rustic.setEditableMesh(mesh)`. Clear `mesh.normals` to `[]` to regenerate smooth normals. Use separate vertices at sharp edges or UV seams.
+
+- Supply 3 to 65,536 finite local positions and 1 to 131,072 triangles. Each triangle uses three zero-based indices. Supply one normal and one UV per vertex or omit either array. Missing UVs default to zero. Invalid layouts leave the old mesh intact.
+- Imported parts are combined in source coordinates. Writing replaces this instance with static geometry and box collision bounds. Skinning, node poses and separate part materials do not carry over. The source asset stays unchanged.
+- Texture reads return the target's direct settings. A write replaces those settings. Use project-relative paths and delete a key such as `delete surface.maps.Normal` to clear a slot. Child maps take precedence. For a child override, target that child with its scene path.
+- The shared attribute API uses JSON strings for `EditableMesh` and `EditableMeshTextures` and a number for `Reflection`. For example, in a Lua component's `Start` function, use `rustic.EditAttribute("EditableMeshTextures", '{"maps":{"BaseColor":"assets/stone.png"}}')`. Changes apply during Play. Check the Console for malformed geometry, invalid map names or missing files. Large meshes can exceed a script runtime's memory or execution budget.
 
 ## Agent tools
 

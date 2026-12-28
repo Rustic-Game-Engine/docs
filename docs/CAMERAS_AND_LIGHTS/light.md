@@ -19,6 +19,6 @@ To check distance falloff, add a point light in front of a flat surface, set Ran
 
 [![Directional light properties showing type, white color, intensity one and an amber direction guide in the viewport.](/images/engine/light-inspector-directional.png "A Directional light and its amber editor guide. This capture does not demonstrate Point or Spot controls.")](/images/engine/light-inspector-directional.png)
 
-Parent transforms move and rotate lights. Range and cone controls appear only for the light types that use them. Shadow casting is not implemented and has no editable control.
+Parent transforms move and rotate lights. Range and cone controls appear only for the light types that use them. Enable **Cast shadows** on the light. Select a Material child to adjust **PBR material → Cast shadows** and **Receive shadows**. The renderer filters nine depth comparisons with subpixel weights for smoother edges. The shadow atlas has eight faces. An active sun, directional light or spot light uses one face each. A point light needs six. If a light has no shadow, disable shadow casting on another light to free space.
 
 Selecting a light displays an amber editor guide: an arrow for directional lights, the range sphere for point lights, or the complete range cone and center trajectory for spot lights. Guides are editor-only and do not appear in the game view.
