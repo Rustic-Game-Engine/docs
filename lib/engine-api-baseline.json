@@ -112,6 +112,7 @@
       "Game.startRecording(path?, options?)",
       "Game.stopHotMic(mic?)",
       "Game.stopRecording(recording?)",
+      "Gamepad.get_button(button)",
       "Groups.add(name, entity)",
       "Groups.create(name)",
       "Groups.get_members(name)",

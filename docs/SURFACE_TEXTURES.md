@@ -34,6 +34,30 @@ Expand **Import from URL** in the Texture's **Image** row or in a Material map r
 
 URL downloads support PNG, JPEG, TGA and Radiance HDR and are limited to 32 MiB. For TGA, use a URL whose path ends in `.tga`. If import fails, check the editor Console and make sure the address opens the image itself. A web page or sign-in screen will fail validation.
 
+## Add a Material for PBR maps
+
+1. Select a primitive or imported mesh in **Scene Explorer**.
+2. Choose **+ Add → Material**, or click **Add Material child** in the object's Properties.
+3. Select the new **Material** child. Under **Surface material → Standard maps**, click **Browse…** or expand **Import from URL** on the map you want. Expand **Advanced maps** for the other slots.
+4. Use **Clear** to empty a slot or delete the Material child to remove its effect. Map edits and child creation, movement and deletion support undo and redo.
+
+The Material child applies to its immediate parent. Its supplied slots combine with other Material children in stable entity-ID order, and the last nonempty child's UV and intensity settings apply to the combined maps. Existing map children named **Texture** appear as **Material** when opened. Custom names and older direct maps are preserved.
+
+## Add a Texture for one image
+
+1. Select the mesh or primitive and choose **+ Add → Texture** or **Add Texture child**.
+2. Select the new **Texture** child and click **Browse…** in the **Image** row. You can also drop one image onto the row or the child in Scene Explorer, or use **Import from URL**.
+3. Use **Tint** to color the image. White preserves its original colors. **Transparency** ranges from 0 for full image coverage to 1 for the underlying material alone. The image's alpha channel also lets the underlying material show through. The parent mesh keeps its own opacity.
+4. Set **UV scale** to change repetition and **UV offset** to move the image. Save the scene and check it in the viewport or Play.
+
+A Texture overlays the immediate parent's base color and uses the parent's surface lighting. If several Texture children have an image, the last one in stable entity-ID order supplies the overlay. Move a Material or Texture child to another object in Scene Explorer or drop it onto the object's visible surface in the viewport to move its effect.
+
+## Import from a URL
+
+Expand **Import from URL** in the Texture's **Image** row or in a Material map row. Paste a direct HTTP or HTTPS image address such as `https://example.com/images/brick.png`, replacing the example with the address of your image, and click **Import**. The editor downloads and validates the file, then assigns it as an undoable edit.
+
+URL downloads support PNG, JPEG, TGA and Radiance HDR and are limited to 32 MiB. For TGA, use a URL whose path ends in `.tga`. If import fails, check the editor Console and make sure the address opens the image itself. A web page or sign-in screen will fail validation.
+
 Downloaded images and local images from outside the project are copied to `assets/textures`. The scene references the local copy and renders offline. To update an image after the original URL changes, import it again. Keep `assets` with the project when moving or distributing it.
 
 ## Drop files onto an object
