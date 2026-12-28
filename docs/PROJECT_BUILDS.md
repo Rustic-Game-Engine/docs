@@ -11,6 +11,12 @@ color format. Embedded Play keeps only the latest completed frame. Static web
 and Android players read completed frames directly from WebAssembly memory.
 Rebuild and deploy the whole package together so the loader and runtime match.
 For a performance comparison, use the same scene, camera and window size,
+then compare frame times after the scene finishes loading.
+
+## Resolution and aspect ratio
+
+Rebuild your game with the updated editor and runtime. Desktop, web and
+Android builds use the available physical pixels automatically.
 then compare frame times after the scene finishes loading. Hosted web builds
 still compress and send images over the network.
 
@@ -26,6 +32,7 @@ still shows bars, check startup scripts for an explicit `aspectRatio` and
 clear it with `game.window.configure({aspectRatio=false})` in Lua.
 
 8K requires sufficient GPU texture capacity and memory. A single uncompressed
+8K color frame uses about 127 MiB. Reduce the window size if rendering stalls.
 8K color frame uses about 127 MiB. Hosted games also need enough network
 bandwidth for each PNG. Reduce the window size if rendering stalls.
 
@@ -183,10 +190,49 @@ If the web UI cannot open, install WebView2 Runtime or open the native
 
 ## Playable website
 
-Select **Website (playable game)** in **File → Build Project…**. Choose the website mode:
+Choose **File → Build Project… → Web (HTML5)** and click **Build Project**.
+The browser runs the game locally using WebAssembly. Existing projects with either
+website mode now use this target. No separate web project or game server is needed.
 
-| Mode | Languages | Hosting |
+Open the output path shown by the editor. The `website/` folder and `website.zip`
+contain the same game, with `index.html` at the root. Keep the player, WebAssembly
+runtime, manifests and `data/` together. Anyone with access can download the
+assets and scripts, so remove secrets before publishing.
+
+- **Vercel** — From the folder containing `index.html`, run `npx vercel` with Node.js installed. Select **Other** for the framework and leave the build command empty. Test the preview URL before running `npx vercel --prod`.
+- **CrazyGames and other HTML5 portals** — If the uploader accepts ZIP files, submit `website.zip` directly. If it asks for individual files, upload the contents of `website/` with subfolders intact. Use `index.html` as the entry point. Check each portal's file limits and SDK requirements separately. The export does not add a portal SDK.
+
+For other static hosts, serve the folder over HTTP or HTTPS with the MIME type
+`application/wasm` for `.wasm` files. Subdirectories work too. If the host returns
+a 404, check that `index.html` is directly inside the published directory.
+
+### Add a JavaScript or TypeScript app
+
+In **File → Build Project… → Web (HTML5)**, leave **Web app** on **Static HTML5** for the smallest output. To customize the page or host the game with Node.js, choose a framework, pick **JavaScript** or **TypeScript** under **App language**, and click **Build Project**. The editor remembers these settings.
+
+The optional `web-app/` folder is a self-contained npm project with a copy of the game. Install Node.js 24, open a terminal in the build output folder and run the following commands.
+
+```sh
+cd web-app
+npm install
+npm run dev
+```
+
+Open the URL printed in the terminal. The game should fill the page. Click inside the game for focus and sound. Install other libraries with npm in this folder and import them in the app entry point.
+
+| Web app | Entry point | Publish |
 | --- | --- | --- |
+| Next.js | `pages/index.jsx` or `pages/index.tsx` | Use `web-app/` as the Vercel project root with the Next.js preset, or run `npm run build` and `npm start` on a Node.js host. |
+| Node.js (Express) | `server.js` or `server.ts` | Run `npm start` on a Node.js 24 host. Set `PORT` to change the default of 3000. |
+| Vite, Vite + React, Vite + Vue | `main.js` or `main.ts` (React also has a Game component) | Run `npm run build` and publish `dist/`. Test with `npm run preview`. |
+
+Next.js and Vite embed the player in an iframe. Express serves the game directly. The app language applies to the surrounding page or server. Gameplay scripts still use the browser runtime described below. Vite and Express TypeScript projects include `npm run typecheck`. Next.js checks types during its build.
+
+Keep your customized app in a separate project. To refresh its game, replace the contents of `public/game/` (Express uses `public/`) with the new `website/` contents. If the game frame is blank, check that the copied folder contains `index.html` directly. The original `website.zip` contains only the static game and excludes app customizations.
+
+### Preview locally
+
+From the build output folder, run the following with Python 3 installed.
 | Hosted runtime (default for new build settings) | Lua 5.4, Luau, JavaScript, Python, C, C++, C#, Java, PHP, HTML/CSS | Native runtime on a matching OS/architecture with GPU and required language toolchains |
 | Static WebAssembly | Lua 5.4, JavaScript, HTML/CSS | Any static HTTP/HTTPS host |
 
@@ -240,11 +286,19 @@ Choose **Static WebAssembly (Lua 5.4, JavaScript, HTML/CSS)** and click **Build 
 The output's `website/` directory contains `index.html`, `player.js`, `rustic-browser.js`, `rustic-browser.wasm`, the game file manifest, `data/`, and a `readme.md` with local preview and publishing instructions. Publish the complete directory to any static web host, including a subdirectory. For a local preview:
 
 ```sh
-python -m http.server 8080 --directory <output>/website
+python -m http.server 8080 --directory website
 ```
 
 Open `http://localhost:8080`. The game starts automatically with no engine-added menu, Play button, or loading overlay; only startup failures display an error. The browser runs the shared Rustic game simulation, physics, scene loading, renderer, Lua/JavaScript behaviors and audio locally. Keyboard input goes to the focused game canvas. Mouse and touch input are mapped to the displayed game image. Click, tap, or press a key in the game to enable audio; browsers require a player interaction before sound can start. Opening `index.html` directly through `file://` does not work because browsers restrict file fetches.
 
+The player adjusts the resolution to the visible game area and display pixel
+density as you resize the window, resize an embedded frame or rotate your phone.
+For example, an 800 × 450 game area on a 2× display renders at 1,600 × 900 by
+default. The engine scales larger frames proportionally to fit within
+7,680 pixels per edge and 33,177,600 pixels total (8K UHD).
+When playback stays slow, static games temporarily lower the render resolution
+while keeping the same screen coverage. Detail returns gradually as playback
+recovers.
 The static and hosted players render at the browser game area's aspect ratio.
 Resize the browser or the embedded frame to check wide and portrait layouts.
 Both players account for display density and temporarily reduce resolution when playback stays slow. Detail returns gradually as playback recovers.
@@ -259,13 +313,13 @@ recovers. Hosted games send the next input update as soon as a frame is drawn.
 If the game still uses the old resolution, rebuild the website with the updated
 editor and replace the published files.
 
-Both website modes forward mouse buttons and wheel scrolling to `Input.mouseButton(button)` and `Input.mouseWheel()` during `Update`. For a scene-object click, use the primary button or touch and subscribe with `Input.onClick`. Press and release in the game image to register a mouse click. Wheel input is captured over the image, and changing tabs or losing focus releases held buttons. Re-export existing website builds with the updated editor to get this input support.
+The web player forwards mouse buttons and wheel scrolling to `Input.mouseButton(button)` and `Input.mouseWheel()` during `Update`. For a scene-object click, use the primary button or touch and subscribe with `Input.onClick`. Press and release in the game image to register a mouse click. Wheel input is captured over the image, and changing tabs or losing focus releases held buttons. Re-export existing website builds with the updated editor to get this input support.
 
 Use a recent browser with WebAssembly exception handling and WebGL 2. The generated player reports missing/corrupted files, unsupported graphics and runtime initialization failures. Game files are verified before scripts execute. Browser file writes use the runtime's in-memory filesystem and disappear on reload. Native microphone capture and native audio-device selection are unavailable; ordinary game audio uses Web Audio.
 
-**Static script compatibility:** static web and Android exports currently support Lua 5.4, JavaScript and HTML/CSS behaviors. Scripts that need external desktop processes (including Luau, Python, C/C++, C#, Java and PHP) cause an explicit build error. They are not silently omitted or converted. Use supported behaviors for these targets, or choose the hosted website mode for all scripting languages.
+**Static script compatibility:** static web and Android exports currently support Lua 5.4, JavaScript and HTML/CSS behaviors. Scripts that need external desktop processes (including Luau, Python, C/C++, C#, Java and PHP) cause an explicit build error. They are not silently omitted or converted. Use supported behaviors for these targets, or build for desktop.
 
-Installed engine distributions bundle `browser-runtime/` beside the editor. Game authors do not need Emscripten to export when those resources are installed. Source developers must build that runtime once with `python tools/build-browser-runtime.py` from the engine workspace, after activating Emscripten SDK 6.0.13 and installing Rust, Python 3 and libclang. The default output is `target/distribution/browser-runtime/`; keep it beside the editor executable. For a `dev-fast` editor, pass `--profile dev-fast`.
+Installed engine distributions bundle `browser-runtime/` beside the editor. Game authors do not need Emscripten to export when those resources are installed. Source developers must build that runtime once with the setup below.
 
 ## Android APK and AAB
 
