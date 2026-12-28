@@ -248,6 +248,16 @@ Open `http://localhost:8080`. The game starts automatically with no engine-added
 The static and hosted players render at the browser game area's aspect ratio.
 Resize the browser or the embedded frame to check wide and portrait layouts.
 Both players account for display density and temporarily reduce resolution when playback stays slow. Detail returns gradually as playback recovers.
+Both players adjust the resolution to the visible game area and display pixel
+density as you resize the window, resize an embedded frame or rotate your phone.
+For example, an 800 × 450 game area on a 2× display renders at 1,600 × 900 in
+static mode. The engine scales larger frames proportionally to limit the longest
+edge to 4,096 pixels for static games and 640 pixels for hosted streams.
+When playback stays slow, static games temporarily lower the render resolution
+while keeping the same screen coverage. Detail returns gradually as playback
+recovers. Hosted games send the next input update as soon as a frame is drawn.
+If the game still uses the old resolution, rebuild the website with the updated
+editor and replace the published files.
 
 Both website modes forward mouse buttons and wheel scrolling to `Input.mouseButton(button)` and `Input.mouseWheel()` during `Update`. For a scene-object click, use the primary button or touch and subscribe with `Input.onClick`. Press and release in the game image to register a mouse click. Wheel input is captured over the image, and changing tabs or losing focus releases held buttons. Re-export existing website builds with the updated editor to get this input support.
 
