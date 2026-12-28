@@ -115,6 +115,18 @@ visible mesh assets, then parent the returned model object with `object_update`:
 {"entity_id":"<model UUID>","properties":{"parent":"<Buildings UUID>"}}
 ```
 
+To add a Highlight, call `object_create` with `kind: "highlight"`, a name, and
+the mesh or primitive's UUID as `parent`. Use the returned Highlight UUID with
+`object_update` to set **Always on Top**:
+
+```json
+{"entity_id":"<Highlight UUID>","properties":{"highlight":{"always_on_top":true}}}
+```
+
+Foreground objects hide the outline and fill by default. Set `always_on_top` to
+`true` to draw both over foreground objects. Save the scene and verify in Play
+with another object between the camera and the highlighted parent.
+
 Rename a folder or object through `object_update` with `properties.name`.
 Use `properties.parent:null` to move it back to scene root. Missing parents,
 invalid IDs and cycles are rejected without partially changing the hierarchy.
