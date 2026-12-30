@@ -1,0 +1,461 @@
+Project,Group,Parent,Title,Route,Source,Markdown change,Code blocks,Changed or added blocks
+Engine,Getting Started,,Introduction to Rustic Engine,/docs/engine,content/engine.md,revised,0,0
+Engine,Getting Started,,Requirements and installation,/docs/getting-started/installation,content/user/installation.md,revised,0,0
+Engine,Getting Started,getting-started/installation,Update Rustic on Windows,/docs/reference/windows-updates,content/reference/windows-updates.md,new,1,1
+Engine,Getting Started,getting-started/installation,Diagnose installation failures,/docs/troubleshooting/setup,content/troubleshooting/setup.md,new,0,0
+Engine,Getting Started,,Create and reopen a project,/docs/getting-started/create-project,content/user/create-project.md,revised,0,0
+Engine,Getting Started,,Attach your first Lua script,/docs/tutorials/first-playable-scene,content/tutorials/first-playable-scene.md,revised,1,0
+Engine,Editor Manual,,Editor workflow,/docs/editor/overview,content/user/editor.md,revised,0,0
+Engine,Editor Manual,guides/editor,"Terrain, water and lighting",/docs/guides/editor/terrain,docs/TERRAIN.md,revised,1,0
+Engine,Editor Manual,guides/editor,Surface textures and PBR maps,/docs/guides/editor/surface-textures,docs/SURFACE_TEXTURES.md,revised,0,0
+Engine,Editor Manual,guides/editor/surface-textures,Edit meshes and textures,/docs/guides/editor/surface-textures/mesh-editing,content/guides/editor/surface-textures/mesh-editing.md,new,1,1
+Engine,Editor Manual,,Editor overview,/docs/guides/editor,content/editor.md,revised,0,0
+Engine,Editor Manual,guides/editor,Scene hierarchy,/docs/guides/editor/scene-hierarchy,content/editor/scene-hierarchy.md,revised,0,0
+Engine,Editor Manual,guides/editor/scene-hierarchy,Manage project scenes,/docs/guides/editor/scene-hierarchy/scenes,content/guides/editor/scene-hierarchy/scenes.md,new,0,0
+Engine,Editor Manual,guides/editor,Editor plugins,/docs/guides/editor/plugins,docs/EDITOR_PLUGINS.md,revised,0,0
+Engine,Editor Manual,guides/editor/plugins,Write an editor plugin,/docs/guides/editor/plugins/authoring,content/guides/editor/plugins/authoring.md,new,6,6
+Engine,Editor Manual,guides/editor,Explorer and assets,/docs/guides/editor/explorer,content/editor/explorer.md,unchanged,0,0
+Engine,Editor Manual,guides/editor,Inspector,/docs/guides/editor/inspector,content/editor/inspector.md,unchanged,0,0
+Engine,Editor Manual,guides/editor,Viewport tools,/docs/guides/editor/viewport,content/editor/viewport.md,unchanged,0,0
+Engine,Editor Manual,guides/editor,"Cameras, lighting and environment",/docs/guides/editor/cameras-lighting,content/editor/cameras-lighting.md,revised,0,0
+Engine,Editor Manual,guides/editor,Playtesting and debugging,/docs/guides/editor/playtesting,content/editor/playtesting.md,unchanged,0,0
+Engine,Editor Manual,guides/ai-agents,Author HDR/PBR textures,/docs/guides/ai-agents/surface-textures,docs/AGENT_TEXTURES.md,unchanged,5,0
+Engine,Editor Manual,,AI agents & app data,/docs/guides/ai-agents,docs/AGENT_INTEGRATION.md,unchanged,0,0
+Engine,Editor Manual,guides/ai-agents,Connect an agent,/docs/guides/ai-agents/connect-an-agent,docs/AGENT_INTEGRATION/connect-an-agent.md,unchanged,0,0
+Engine,Editor Manual,guides/ai-agents,Read and edit agent information,/docs/guides/ai-agents/read-and-edit-agent-information,docs/AGENT_INTEGRATION/read-and-edit-agent-information.md,unchanged,4,0
+Engine,Editor Manual,guides/ai-agents,Storage and migration,/docs/guides/ai-agents/storage-and-migration,docs/AGENT_INTEGRATION/storage-and-migration.md,unchanged,0,0
+Engine,Editor Manual,guides/ai-agents,Organize the scene explorer,/docs/guides/ai-agents/organize-scene-explorer,docs/AGENT_INTEGRATION/organize-scene-explorer.md,unchanged,7,0
+Engine,Editor Manual,guides/ai-agents,"Author scenes, models and playtests",/docs/guides/ai-agents/author-scenes-models-and-playtest,docs/AGENT_INTEGRATION/author-scenes-models-and-playtest.md,revised,2,0
+Engine,Editor Manual,guides/ai-agents/author-scenes-models-and-playtest,Playtest through an agent,/docs/guides/ai-agents/author-scenes-models-and-playtest/test,content/guides/ai-agents/author-scenes-models-and-playtest/test.md,new,1,1
+Engine,Editor Manual,guides/ai-agents/author-scenes-models-and-playtest,Model and texture assets with an agent,/docs/guides/ai-agents/author-scenes-models-and-playtest/models,content/guides/ai-agents/author-scenes-models-and-playtest/models.md,new,2,2
+Engine,Editor Manual,guides/ai-agents,Limits and troubleshooting,/docs/guides/ai-agents/limits-and-troubleshooting,docs/AGENT_INTEGRATION/limits-and-troubleshooting.md,unchanged,0,0
+Engine,Editor Manual,,Selecting the game camera,/docs/guides/gameplay-programming/external-process-languages/selecting-the-game-camera,docs/GAMEPLAY_PROGRAMMING/external-process-languages/selecting-the-game-camera.md,unchanged,1,0
+Engine,Editor Manual,,Move and scale handles,/docs/guides/cameras-and-lights/move-and-scale-handles,docs/CAMERAS_AND_LIGHTS/move-and-scale-handles.md,unchanged,0,0
+Engine,Editor Manual,,Selection outlines and Highlights,/docs/guides/cameras-and-lights/scene-selection-outline,docs/CAMERAS_AND_LIGHTS/scene-selection-outline.md,unchanged,0,0
+Engine,Gameplay and Scripting,,"Scopes, lifecycle and execution",/docs/guides/scripting,content/user/scripting.md,revised,0,0
+Engine,Gameplay and Scripting,,Lifecycle callbacks,/docs/callbacks,api:callbacks,unchanged,10,0
+Engine,Gameplay and Scripting,,Edit scene objects,/docs/guides/scene-objects,docs/Scripting/sceneObjects.md,unchanged,10,0
+Engine,Gameplay and Scripting,,Gameplay programming,/docs/guides/gameplay-programming,docs/GAMEPLAY_PROGRAMMING.md,unchanged,0,0
+Engine,Gameplay and Scripting,guides/gameplay-programming,Project layout and ownership,/docs/guides/gameplay-programming/project-layout-and-ownership,docs/GAMEPLAY_PROGRAMMING/project-layout-and-ownership.md,unchanged,0,0
+Engine,Gameplay and Scripting,guides/gameplay-programming,"Lifecycle, execution order, and API 1.0",/docs/guides/gameplay-programming/lifecycle-execution-order-and-api-1-0,docs/GAMEPLAY_PROGRAMMING/lifecycle-execution-order-and-api-1-0.md,unchanged,1,0
+Engine,Gameplay and Scripting,guides/gameplay-programming,JavaScript lifecycle and API 1.0,/docs/guides/gameplay-programming/javascript-lifecycle-and-api-1-0,docs/GAMEPLAY_PROGRAMMING/javascript-lifecycle-and-api-1-0.md,unchanged,1,0
+Engine,Gameplay and Scripting,guides/gameplay-programming,External process languages,/docs/guides/gameplay-programming/external-process-languages,docs/GAMEPLAY_PROGRAMMING/external-process-languages.md,unchanged,0,0
+Engine,Gameplay and Scripting,guides/gameplay-programming/external-process-languages,External language runtime integration,/docs/guides/gameplay-programming/external-process-languages/runtime-integration,docs/GAMEPLAY_PROGRAMMING/external-process-languages/runtime-integration.md,unchanged,0,0
+Engine,Gameplay and Scripting,guides/gameplay-programming/external-process-languages,Native callback setup,/docs/guides/gameplay-programming/external-process-languages/native-callback-setup,docs/GAMEPLAY_PROGRAMMING/external-process-languages/native-callback-setup.md,unchanged,0,0
+Engine,Gameplay and Scripting,guides/gameplay-programming/external-process-languages,C++ API,/docs/guides/gameplay-programming/external-process-languages/c-api,docs/GAMEPLAY_PROGRAMMING/external-process-languages/c-api.md,unchanged,1,0
+Engine,Gameplay and Scripting,guides/gameplay-programming/external-process-languages,Install external language toolchains,/docs/guides/gameplay-programming/external-process-languages/toolchains,docs/GAMEPLAY_PROGRAMMING/external-process-languages/toolchains.md,unchanged,0,0
+Engine,Gameplay and Scripting,,HTML/CSS content,/docs/guides/gameplay-programming/html-css-content,docs/GAMEPLAY_PROGRAMMING/html-css-content.md,unchanged,1,0
+Engine,Gameplay and Scripting,guides/gameplay-programming,"Validation, diagnostics, and reload",/docs/guides/gameplay-programming/validation-diagnostics-and-reload,docs/GAMEPLAY_PROGRAMMING/validation-diagnostics-and-reload.md,unchanged,0,0
+Engine,Gameplay and Scripting,guides/gameplay-programming,Sandbox and play safety,/docs/guides/gameplay-programming/sandbox-and-play-safety,docs/GAMEPLAY_PROGRAMMING/sandbox-and-play-safety.md,unchanged,0,0
+Engine,Gameplay and Scripting,,Lua 5.4,/docs/scripting/lua,docs/Scripting/scriptingLua.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/lua,Attach and choose a scope,/docs/scripting/lua/attach-and-choose-a-scope,docs/Scripting/scriptingLua/attach-and-choose-a-scope.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/lua,Module and callbacks,/docs/scripting/lua/module-and-callbacks,docs/Scripting/scriptingLua/module-and-callbacks.md,revised,1,0
+Engine,Gameplay and Scripting,scripting/lua,Script API,/docs/scripting/lua/script-api,docs/Scripting/scriptingLua/script-api.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/lua,Finding and creating objects,/docs/scripting/lua/finding-and-creating-objects,docs/Scripting/scriptingLua/finding-and-creating-objects.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/lua,Input,/docs/scripting/lua/input,docs/Scripting/scriptingLua/input.md,revised,3,0
+Engine,Gameplay and Scripting,scripting/lua,Isolation and failures,/docs/scripting/lua/isolation-and-failures,docs/Scripting/scriptingLua/isolation-and-failures.md,unchanged,0,0
+Engine,Gameplay and Scripting,,JavaScript,/docs/scripting/javascript,docs/Scripting/scriptingJavaScript.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/javascript,Behavior lifecycle,/docs/scripting/javascript/behavior-lifecycle,docs/Scripting/scriptingJavaScript/behavior-lifecycle.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/javascript,API reference,/docs/scripting/javascript/api-reference,docs/Scripting/scriptingJavaScript/api-reference.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/javascript,"Scene, instances, cameras, and input",/docs/scripting/javascript/scene-instances-cameras-and-input,docs/Scripting/scriptingJavaScript/scene-instances-cameras-and-input.md,revised,1,1
+Engine,Gameplay and Scripting,scripting/javascript/scene-instances-cameras-and-input,JavaScript scene lookup,/docs/scripting/javascript/scene-instances-cameras-and-input/scene-lookup,docs/Scripting/scriptingJavaScript/scene-instances-cameras-and-input/scene-lookup.md,revised,1,1
+Engine,Gameplay and Scripting,scripting/javascript/scene-instances-cameras-and-input,JavaScript instance creation,/docs/scripting/javascript/scene-instances-cameras-and-input/instances,docs/Scripting/scriptingJavaScript/scene-instances-cameras-and-input/instances.md,revised,1,1
+Engine,Gameplay and Scripting,scripting/javascript/scene-instances-cameras-and-input,Select the JavaScript game camera,/docs/scripting/javascript/scene-instances-cameras-and-input/camera,docs/Scripting/scriptingJavaScript/scene-instances-cameras-and-input/camera.md,revised,1,1
+Engine,Gameplay and Scripting,,JavaScript keyboard input,/docs/scripting/javascript/scene-instances-cameras-and-input/input,docs/Scripting/scriptingJavaScript/scene-instances-cameras-and-input/input.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/javascript,"Sandbox, values, and diagnostics",/docs/scripting/javascript/sandbox-values-and-diagnostics,docs/Scripting/scriptingJavaScript/sandbox-values-and-diagnostics.md,unchanged,0,0
+Engine,Gameplay and Scripting,,Luau,/docs/scripting/luau,docs/Scripting/scriptingLuau.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/luau,Setup and attachment,/docs/scripting/luau/setup-and-attachment,docs/Scripting/scriptingLuau/setup-and-attachment.md,revised,1,0
+Engine,Gameplay and Scripting,scripting/luau,Complete behavior,/docs/scripting/luau/complete-behavior,docs/Scripting/scriptingLuau/complete-behavior.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/luau,Built-in functions,/docs/scripting/luau/built-in-functions,docs/Scripting/scriptingLuau/built-in-functions.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/luau,Callbacks and values,/docs/scripting/luau/callbacks-and-values,docs/Scripting/scriptingLuau/callbacks-and-values.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/luau,Current limits and diagnosis,/docs/scripting/luau/current-limits-and-diagnosis,docs/Scripting/scriptingLuau/current-limits-and-diagnosis.md,revised,0,0
+Engine,Gameplay and Scripting,,Python,/docs/scripting/python,docs/Scripting/scriptingPython.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/python,Setup and attachment,/docs/scripting/python/setup-and-attachment,docs/Scripting/scriptingPython/setup-and-attachment.md,revised,0,0
+Engine,Gameplay and Scripting,scripting/python,Complete behavior,/docs/scripting/python/complete-behavior,docs/Scripting/scriptingPython/complete-behavior.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/python,Built-in functions,/docs/scripting/python/built-in-functions,docs/Scripting/scriptingPython/built-in-functions.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/python,Callbacks and values,/docs/scripting/python/callbacks-and-values,docs/Scripting/scriptingPython/callbacks-and-values.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/python,Current limits and diagnosis,/docs/scripting/python/current-limits-and-diagnosis,docs/Scripting/scriptingPython/current-limits-and-diagnosis.md,revised,0,0
+Engine,Gameplay and Scripting,,C,/docs/scripting/c,docs/Scripting/scriptingC.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/c,Setup and attachment,/docs/scripting/c/setup-and-attachment,docs/Scripting/scriptingC/setup-and-attachment.md,revised,0,0
+Engine,Gameplay and Scripting,scripting/c,Complete behavior,/docs/scripting/c/complete-behavior,docs/Scripting/scriptingC/complete-behavior.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/c,Built-in functions,/docs/scripting/c/built-in-functions,docs/Scripting/scriptingC/built-in-functions.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/c,Callbacks and values,/docs/scripting/c/callbacks-and-values,docs/Scripting/scriptingC/callbacks-and-values.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/c,Current limits and diagnosis,/docs/scripting/c/current-limits-and-diagnosis,docs/Scripting/scriptingC/current-limits-and-diagnosis.md,revised,0,0
+Engine,Gameplay and Scripting,,C++,/docs/scripting/cpp,docs/Scripting/scriptingCpp.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/cpp,Complete behavior,/docs/scripting/cpp/complete-behavior,docs/Scripting/scriptingCpp/complete-behavior.md,revised,1,0
+Engine,Gameplay and Scripting,scripting/cpp,Typed API,/docs/scripting/cpp/typed-api,docs/Scripting/scriptingCpp/typed-api.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/cpp,Scene and object operations,/docs/scripting/cpp/scene-and-object-operations,docs/Scripting/scriptingCpp/scene-and-object-operations.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/cpp,"Lifetime, safety, and compatibility",/docs/scripting/cpp/lifetime-safety-and-compatibility,docs/Scripting/scriptingCpp/lifetime-safety-and-compatibility.md,unchanged,0,0
+Engine,Gameplay and Scripting,,C#,/docs/scripting/csharp,docs/Scripting/scriptingCSharp.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/csharp,Setup and attachment,/docs/scripting/csharp/setup-and-attachment,docs/Scripting/scriptingCSharp/setup-and-attachment.md,revised,0,0
+Engine,Gameplay and Scripting,scripting/csharp,Complete behavior,/docs/scripting/csharp/complete-behavior,docs/Scripting/scriptingCSharp/complete-behavior.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/csharp,Built-in functions,/docs/scripting/csharp/built-in-functions,docs/Scripting/scriptingCSharp/built-in-functions.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/csharp,Callbacks and values,/docs/scripting/csharp/callbacks-and-values,docs/Scripting/scriptingCSharp/callbacks-and-values.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/csharp,Current limits and diagnosis,/docs/scripting/csharp/current-limits-and-diagnosis,docs/Scripting/scriptingCSharp/current-limits-and-diagnosis.md,revised,0,0
+Engine,Gameplay and Scripting,,Java,/docs/scripting/java,docs/Scripting/scriptingJava.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/java,Setup and attachment,/docs/scripting/java/setup-and-attachment,docs/Scripting/scriptingJava/setup-and-attachment.md,revised,0,0
+Engine,Gameplay and Scripting,scripting/java,Complete behavior,/docs/scripting/java/complete-behavior,docs/Scripting/scriptingJava/complete-behavior.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/java,Built-in functions,/docs/scripting/java/built-in-functions,docs/Scripting/scriptingJava/built-in-functions.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/java,Callbacks and values,/docs/scripting/java/callbacks-and-values,docs/Scripting/scriptingJava/callbacks-and-values.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/java,Current limits and diagnosis,/docs/scripting/java/current-limits-and-diagnosis,docs/Scripting/scriptingJava/current-limits-and-diagnosis.md,revised,0,0
+Engine,Gameplay and Scripting,,PHP,/docs/scripting/php,docs/Scripting/scriptingPHP.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/php,Setup and attachment,/docs/scripting/php/setup-and-attachment,docs/Scripting/scriptingPHP/setup-and-attachment.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/php,Complete behavior,/docs/scripting/php/complete-behavior,docs/Scripting/scriptingPHP/complete-behavior.md,unchanged,1,0
+Engine,Gameplay and Scripting,scripting/php,Built-in functions,/docs/scripting/php/built-in-functions,docs/Scripting/scriptingPHP/built-in-functions.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/php,Callbacks and values,/docs/scripting/php/callbacks-and-values,docs/Scripting/scriptingPHP/callbacks-and-values.md,unchanged,0,0
+Engine,Gameplay and Scripting,scripting/php,Current limits and diagnosis,/docs/scripting/php/current-limits-and-diagnosis,docs/Scripting/scriptingPHP/current-limits-and-diagnosis.md,revised,0,0
+Engine,Gameplay and Scripting,,HTML/CSS,/docs/scripting/web,docs/Scripting/scriptingWeb.md,revised,3,0
+Engine,Gameplay and Scripting,scripting/web,Design UI visually,/docs/scripting/web/visual-editor,content/scripting/web/visual-editor.md,new,1,1
+Engine,Gameplay and Scripting,scripting/web,HTML behavior,/docs/scripting/web/html-behavior,docs/Scripting/scriptingWeb/html-behavior.md,revised,1,0
+Engine,Gameplay and Scripting,scripting/web,Available inline JavaScript API,/docs/scripting/web/available-inline-javascript-api,docs/Scripting/scriptingWeb/available-inline-javascript-api.md,revised,1,0
+Engine,Gameplay and Scripting,scripting/web,Security and limitations,/docs/scripting/web/security-and-limitations,docs/Scripting/scriptingWeb/security-and-limitations.md,unchanged,0,0
+Engine,Engine Systems,,Systems overview,/docs/guides/systems,content/user/systems.md,revised,0,0
+Engine,Engine Systems,,"Load, unload and switch scenes",/docs/guides/scene-lifecycle,docs/scene-lifecycle.md,revised,10,0
+Engine,Engine Systems,guides/scene-lifecycle,Scene loading and memory,/docs/guides/scene-lifecycle/residency,content/guides/scene-lifecycle/residency.md,new,0,0
+Engine,Engine Systems,,Scene Effects and VFX,/docs/guides/scene-effects,docs/SCENE_EFFECTS.md,revised,2,0
+Engine,Engine Systems,guides/scene-effects,Create particles,/docs/guides/scene-effects/particles,content/guides/scene-effects/particles.md,new,0,0
+Engine,Engine Systems,guides/scene-effects,Create a trail,/docs/guides/scene-effects/trails,content/guides/scene-effects/trails.md,new,0,0
+Engine,Engine Systems,guides/scene-effects,Reuse effects,/docs/guides/scene-effects/presets,content/guides/scene-effects/presets.md,new,0,0
+Engine,Engine Systems,guides/scene-effects,Effect rendering limits,/docs/guides/scene-effects/rendering,content/guides/scene-effects/rendering.md,new,0,0
+Engine,Engine Systems,guides/scene-effects,Effect configuration reference,/docs/guides/scene-effects/configuration,docs/SCENE_EFFECTS_REFERENCE.md,unchanged,0,0
+Engine,Engine Systems,,APIs in every language,/docs/guides/api-languages,docs/Scripting/apiLanguages.md,unchanged,8,0
+Engine,Engine Systems,,Play and fade audio,/docs/guides/gameplay-actions/audio,docs/Scripting/gameplayActions/audio.md,revised,2,0
+Engine,Engine Systems,guides/gameplay-actions/audio,Record game audio and microphone input,/docs/guides/gameplay-actions/audio/capture,content/guides/gameplay-actions/audio/capture.md,new,4,4
+Engine,Engine Systems,,Use entity foundations,/docs/guides/entity-foundations,docs/Scripting/API/entity-foundations.md,revised,190,30
+Engine,Engine Systems,,Call APIs through paths,/docs/guides/api-paths,docs/Scripting/apiPaths.md,unchanged,6,0
+Engine,Engine Systems,,Sky & atmosphere,/docs/guides/scene-environment,docs/SCENE_ENVIRONMENT.md,unchanged,0,0
+Engine,Engine Systems,guides/scene-environment,Diagnose environment script changes,/docs/guides/scene-environment/script-diagnosis,docs/SCENE_ENVIRONMENT/script-diagnosis.md,unchanged,0,0
+Engine,Engine Systems,guides/scene-environment,Environment calls in other languages,/docs/guides/scene-environment/language-calls,docs/SCENE_ENVIRONMENT/language-calls.md,unchanged,3,0
+Engine,Engine Systems,guides/scene-environment,Change the environment from scripts,/docs/guides/scene-environment/scripting,docs/SCENE_ENVIRONMENT/scripting.md,unchanged,3,0
+Engine,Engine Systems,guides/scene-environment,Scene wind,/docs/guides/scene-environment/wind,docs/SCENE_ENVIRONMENT/wind.md,unchanged,1,0
+Engine,Engine Systems,guides/scene-environment,Set up a sky,/docs/guides/scene-environment/set-up-a-sky,docs/SCENE_ENVIRONMENT/set-up-a-sky.md,revised,0,0
+Engine,Engine Systems,guides/scene-environment/set-up-a-sky,Clouds and daylight,/docs/guides/scene-environment/set-up-a-sky/weather,content/guides/scene-environment/set-up-a-sky/weather.md,new,1,1
+Engine,Engine Systems,guides/scene-environment,Lighting and haze,/docs/guides/scene-environment/lighting-and-haze,docs/SCENE_ENVIRONMENT/lighting-and-haze.md,unchanged,0,0
+Engine,Engine Systems,guides/scene-environment,Diagnose problems,/docs/guides/scene-environment/diagnose-problems,docs/SCENE_ENVIRONMENT/diagnose-problems.md,unchanged,0,0
+Engine,Engine Systems,,Basic physics,/docs/guides/physics,docs/PHYSICS.md,revised,3,0
+Engine,Engine Systems,guides/physics,Mechanical objects,/docs/guides/physics/mechanics,content/guides/physics/mechanics.md,new,1,1
+Engine,Engine Systems,,Cameras & lights,/docs/guides/cameras-and-lights,docs/CAMERAS_AND_LIGHTS.md,revised,0,0
+Engine,Engine Systems,guides/cameras-and-lights,Camera,/docs/guides/cameras-and-lights/camera,docs/CAMERAS_AND_LIGHTS/camera.md,unchanged,0,0
+Engine,Engine Systems,guides/cameras-and-lights,Light,/docs/guides/cameras-and-lights/light,docs/CAMERAS_AND_LIGHTS/light.md,unchanged,0,0
+Engine,API Reference,,API overview,/docs/api/overview,api:overview,unchanged,0,0
+Engine,API Reference,,Entity & time,/docs/api/entity,content/entity-and-time.md,unchanged,0,0
+Engine,API Reference,api/entity,rustic.entity_id(),/docs/api/entity/entity-id,api-call:api/entity/entity-id,revised,10,10
+Engine,API Reference,api/entity,rustic.delta_time(),/docs/api/entity/delta-time,api-call:api/entity/delta-time,revised,10,10
+Engine,API Reference,api/entity,rustic.fixed_delta_time(),/docs/api/entity/fixed-delta-time,api-call:api/entity/fixed-delta-time,revised,10,10
+Engine,API Reference,,Transforms,/docs/api/transforms,api:transforms,unchanged,0,0
+Engine,API Reference,api/transforms,rustic.get_translation(),/docs/api/transforms/get-translation,api-call:api/transforms/get-translation,revised,10,10
+Engine,API Reference,api/transforms,rustic.set_translation(),/docs/api/transforms/set-translation,api-call:api/transforms/set-translation,revised,10,0
+Engine,API Reference,,Public properties,/docs/api/properties,api:properties,unchanged,0,0
+Engine,API Reference,api/properties,rustic.get_property(),/docs/api/properties/get-property,api-call:api/properties/get-property,revised,10,10
+Engine,API Reference,api/properties,rustic.set_property(),/docs/api/properties/set-property,api-call:api/properties/set-property,revised,10,0
+Engine,API Reference,,Built-in attributes,/docs/api/attributes,api:attributes,unchanged,0,0
+Engine,API Reference,api/attributes,rustic.get_attribute(),/docs/api/attributes/get-attribute,api-call:api/attributes/get-attribute,revised,10,10
+Engine,API Reference,api/attributes,rustic.edit_attribute(),/docs/api/attributes/edit-attribute,api-call:api/attributes/edit-attribute,revised,10,0
+Engine,API Reference,api/attributes,rustic.get_object_attribute(),/docs/api/attributes/get-object-attribute,api-call:api/attributes/get-object-attribute,revised,10,10
+Engine,API Reference,api/attributes,rustic.edit_object_attribute(),/docs/api/attributes/edit-object-attribute,api-call:api/attributes/edit-object-attribute,revised,10,0
+Engine,API Reference,api/attributes,rustic.game.Scene.Root.Child.EditAttribute(),/docs/api/attributes/child-edit-attribute,api-call:api/attributes/child-edit-attribute,revised,10,0
+Engine,API Reference,,Input,/docs/api/input,api:input,revised,0,0
+Engine,API Reference,api/input,rustic.input(),/docs/api/input/input,api-call:api/input/input,revised,10,0
+Engine,API Reference,api/input,rustic.key(),/docs/api/input/key,api-call:api/input/key,revised,10,0
+Engine,API Reference,api/input,Gamepad.get_button(),/docs/api/input/get-button,api-call:api/input/get-button,revised,10,0
+Engine,API Reference,api/input,rustic.key_events(),/docs/api/input/key-events,api-call:api/input/key-events,revised,10,0
+Engine,API Reference,api/input,rustic.any_key_pressed(),/docs/api/input/any-key-pressed,api-call:api/input/any-key-pressed,revised,10,0
+Engine,API Reference,api/input,Touchscreen input and object clicks,/docs/api/touch-input,docs/Scripting/API/touch-input.md,revised,2,0
+Engine,API Reference,,Logging,/docs/api/logging,api:logging,unchanged,0,0
+Engine,API Reference,api/logging,rustic.log(),/docs/api/logging/log,api-call:api/logging/log,revised,10,0
+Engine,API Reference,api/logging,print(),/docs/api/logging/print,api-call:api/logging/print,revised,10,0
+Engine,API Reference,api/logging,warn(),/docs/api/logging/warn,api-call:api/logging/warn,revised,10,0
+Engine,API Reference,,Enabled state,/docs/api/enabled,api:enabled,unchanged,0,0
+Engine,API Reference,api/enabled,rustic.set_enabled(),/docs/api/enabled/set-enabled,api-call:api/enabled/set-enabled,revised,10,0
+Engine,API Reference,,Gameplay actions,/docs/api/gameplay,content/gameplay-api.md,unchanged,0,0
+Engine,API Reference,,Entity foundations,/docs/api/entity-foundations,docs/Scripting/API/entity-foundations.md,revised,17,0
+Engine,API Reference,api/entity-foundations,Tags.add(),/docs/api/entity-foundations/add,api-call:api/entity-foundations/add,revised,10,0
+Engine,API Reference,api/entity-foundations,Tags.remove(),/docs/api/entity-foundations/remove,api-call:api/entity-foundations/remove,revised,10,0
+Engine,API Reference,api/entity-foundations,Tags.find_all(),/docs/api/entity-foundations/find-all,api-call:api/entity-foundations/find-all,revised,10,10
+Engine,API Reference,api/entity-foundations,Groups.create(),/docs/api/entity-foundations/create,api-call:api/entity-foundations/create,revised,10,0
+Engine,API Reference,api/entity-foundations,Groups.add(),/docs/api/entity-foundations/groups-add,api-call:api/entity-foundations/groups-add,revised,10,0
+Engine,API Reference,api/entity-foundations,Groups.get_members(),/docs/api/entity-foundations/get-members,api-call:api/entity-foundations/get-members,revised,10,10
+Engine,API Reference,api/entity-foundations,Hierarchy.set_parent(),/docs/api/entity-foundations/set-parent,api-call:api/entity-foundations/set-parent,revised,10,0
+Engine,API Reference,api/entity-foundations,Hierarchy.get_children(),/docs/api/entity-foundations/get-children,api-call:api/entity-foundations/get-children,revised,10,0
+Engine,API Reference,api/entity-foundations,Hierarchy.detach(),/docs/api/entity-foundations/detach,api-call:api/entity-foundations/detach,revised,10,0
+Engine,API Reference,api/entity-foundations,Entity.destroy(),/docs/api/entity-foundations/destroy,api-call:api/entity-foundations/destroy,revised,10,0
+Engine,API Reference,api/entity-foundations,Entity.destroy_after(),/docs/api/entity-foundations/destroy-after,api-call:api/entity-foundations/destroy-after,revised,10,0
+Engine,API Reference,api/entity-foundations,Entity.is_valid(),/docs/api/entity-foundations/is-valid,api-call:api/entity-foundations/is-valid,revised,10,0
+Engine,API Reference,api/entity-foundations,Components.has(),/docs/api/entity-foundations/has,api-call:api/entity-foundations/has,revised,10,0
+Engine,API Reference,api/entity-foundations,Components.get_all(),/docs/api/entity-foundations/get-all,api-call:api/entity-foundations/get-all,revised,10,0
+Engine,API Reference,api/entity-foundations,Components.find_in_children(),/docs/api/entity-foundations/find-in-children,api-call:api/entity-foundations/find-in-children,revised,10,0
+Engine,API Reference,api/entity-foundations,World.find_by_tag(),/docs/api/entity-foundations/find-by-tag,api-call:api/entity-foundations/find-by-tag,revised,10,10
+Engine,API Reference,api/entity-foundations,World.find_in_radius(),/docs/api/entity-foundations/find-in-radius,api-call:api/entity-foundations/find-in-radius,revised,10,0
+Engine,API Reference,,Tween,/docs/api/tween,docs/Scripting/API/tween.md,unchanged,0,0
+Engine,API Reference,api/tween,Tween.to(),/docs/api/tween/to,api-call:api/tween/to,revised,10,0
+Engine,API Reference,api/tween,Tween.move(),/docs/api/tween/move,api-call:api/tween/move,revised,10,0
+Engine,API Reference,api/tween,Tween.rotate(),/docs/api/tween/rotate,api-call:api/tween/rotate,revised,10,0
+Engine,API Reference,api/tween,Tween.scale(),/docs/api/tween/scale,api-call:api/tween/scale,revised,10,0
+Engine,API Reference,api/tween,Tween.value(),/docs/api/tween/value,api-call:api/tween/value,revised,11,1
+Engine,API Reference,,Ease,/docs/api/ease,docs/Scripting/API/ease.md,revised,0,0
+Engine,API Reference,api/ease,Ease.Linear,/docs/api/ease/linear,api-call:api/ease/linear,revised,10,0
+Engine,API Reference,api/ease,Ease.InSine,/docs/api/ease/in-sine,api-call:api/ease/in-sine,revised,10,0
+Engine,API Reference,api/ease,Ease.OutSine,/docs/api/ease/out-sine,api-call:api/ease/out-sine,revised,10,0
+Engine,API Reference,api/ease,Ease.InOutSine,/docs/api/ease/in-out-sine,api-call:api/ease/in-out-sine,revised,10,0
+Engine,API Reference,api/ease,Ease.InQuad,/docs/api/ease/in-quad,api-call:api/ease/in-quad,revised,10,0
+Engine,API Reference,api/ease,Ease.OutQuad,/docs/api/ease/out-quad,api-call:api/ease/out-quad,revised,10,0
+Engine,API Reference,api/ease,Ease.InOutQuad,/docs/api/ease/in-out-quad,api-call:api/ease/in-out-quad,revised,10,0
+Engine,API Reference,api/ease,Ease.InCubic,/docs/api/ease/in-cubic,api-call:api/ease/in-cubic,revised,10,0
+Engine,API Reference,api/ease,Ease.OutCubic,/docs/api/ease/out-cubic,api-call:api/ease/out-cubic,revised,10,0
+Engine,API Reference,api/ease,Ease.InOutCubic,/docs/api/ease/in-out-cubic,api-call:api/ease/in-out-cubic,revised,10,0
+Engine,API Reference,api/ease,Ease.InQuart,/docs/api/ease/in-quart,api-call:api/ease/in-quart,revised,10,0
+Engine,API Reference,api/ease,Ease.OutQuart,/docs/api/ease/out-quart,api-call:api/ease/out-quart,revised,10,0
+Engine,API Reference,api/ease,Ease.InOutQuart,/docs/api/ease/in-out-quart,api-call:api/ease/in-out-quart,revised,10,0
+Engine,API Reference,api/ease,Ease.InQuint,/docs/api/ease/in-quint,api-call:api/ease/in-quint,revised,10,0
+Engine,API Reference,api/ease,Ease.OutQuint,/docs/api/ease/out-quint,api-call:api/ease/out-quint,revised,10,0
+Engine,API Reference,api/ease,Ease.InOutQuint,/docs/api/ease/in-out-quint,api-call:api/ease/in-out-quint,revised,10,0
+Engine,API Reference,api/ease,Ease.InExpo,/docs/api/ease/in-expo,api-call:api/ease/in-expo,revised,10,0
+Engine,API Reference,api/ease,Ease.OutExpo,/docs/api/ease/out-expo,api-call:api/ease/out-expo,revised,10,0
+Engine,API Reference,api/ease,Ease.InOutExpo,/docs/api/ease/in-out-expo,api-call:api/ease/in-out-expo,revised,10,0
+Engine,API Reference,api/ease,Ease.InCirc,/docs/api/ease/in-circ,api-call:api/ease/in-circ,revised,10,0
+Engine,API Reference,api/ease,Ease.OutCirc,/docs/api/ease/out-circ,api-call:api/ease/out-circ,revised,10,0
+Engine,API Reference,api/ease,Ease.InOutCirc,/docs/api/ease/in-out-circ,api-call:api/ease/in-out-circ,revised,10,0
+Engine,API Reference,api/ease,Ease.InBack,/docs/api/ease/in-back,api-call:api/ease/in-back,revised,10,0
+Engine,API Reference,api/ease,Ease.OutBack,/docs/api/ease/out-back,api-call:api/ease/out-back,revised,10,0
+Engine,API Reference,api/ease,Ease.InOutBack,/docs/api/ease/in-out-back,api-call:api/ease/in-out-back,revised,10,0
+Engine,API Reference,api/ease,Ease.InElastic,/docs/api/ease/in-elastic,api-call:api/ease/in-elastic,revised,10,0
+Engine,API Reference,api/ease,Ease.OutElastic,/docs/api/ease/out-elastic,api-call:api/ease/out-elastic,revised,10,0
+Engine,API Reference,api/ease,Ease.InOutElastic,/docs/api/ease/in-out-elastic,api-call:api/ease/in-out-elastic,revised,10,0
+Engine,API Reference,api/ease,Ease.InBounce,/docs/api/ease/in-bounce,api-call:api/ease/in-bounce,revised,10,0
+Engine,API Reference,api/ease,Ease.OutBounce,/docs/api/ease/out-bounce,api-call:api/ease/out-bounce,revised,10,0
+Engine,API Reference,api/ease,Ease.InOutBounce,/docs/api/ease/in-out-bounce,api-call:api/ease/in-out-bounce,revised,10,0
+Engine,API Reference,,Movement,/docs/api/movement,docs/Scripting/API/movement.md,unchanged,0,0
+Engine,API Reference,api/movement,Movement.move(),/docs/api/movement/move,api-call:api/movement/move,revised,10,0
+Engine,API Reference,api/movement,Movement.moveTo(),/docs/api/movement/move-to,api-call:api/movement/move-to,revised,10,0
+Engine,API Reference,api/movement,Movement.rotateTo(),/docs/api/movement/rotate-to,api-call:api/movement/rotate-to,revised,10,0
+Engine,API Reference,api/movement,Movement.lookAt(),/docs/api/movement/look-at,api-call:api/movement/look-at,revised,10,0
+Engine,API Reference,api/movement,Movement.follow(),/docs/api/movement/follow,api-call:api/movement/follow,revised,10,0
+Engine,API Reference,api/movement,Movement.orbit(),/docs/api/movement/orbit,api-call:api/movement/orbit,revised,10,0
+Engine,API Reference,,Animation,/docs/api/animation,docs/Scripting/API/animation.md,unchanged,0,0
+Engine,API Reference,api/animation,Animation.clips(),/docs/api/animation/clips,api-call:api/animation/clips,revised,10,0
+Engine,API Reference,api/animation,Animation.load(),/docs/api/animation/load,api-call:api/animation/load,revised,10,0
+Engine,API Reference,api/animation,Animation.register(),/docs/api/animation/register,api-call:api/animation/register,revised,10,0
+Engine,API Reference,api/animation,Animation.addMarker(),/docs/api/animation/add-marker,api-call:api/animation/add-marker,revised,10,0
+Engine,API Reference,api/animation,Animation.play(),/docs/api/animation/play,api-call:api/animation/play,revised,10,0
+Engine,API Reference,api/animation,Animation.blend(),/docs/api/animation/blend,api-call:api/animation/blend,revised,10,0
+Engine,API Reference,api/animation,Animation.transition(),/docs/api/animation/transition,api-call:api/animation/transition,revised,10,0
+Engine,API Reference,api/animation,Animation.stop(),/docs/api/animation/stop,api-call:api/animation/stop,revised,10,0
+Engine,API Reference,api/animation,Animation.pause(),/docs/api/animation/pause,api-call:api/animation/pause,revised,10,0
+Engine,API Reference,api/animation,Animation.speed(),/docs/api/animation/speed,api-call:api/animation/speed,revised,10,0
+Engine,API Reference,api/animation,Animation.loop(),/docs/api/animation/loop,api-call:api/animation/loop,revised,10,0
+Engine,API Reference,api/animation,handle.stop(),/docs/api/animation/handle-stop,api-call:api/animation/handle-stop,revised,10,0
+Engine,API Reference,api/animation,handle.speed(),/docs/api/animation/handle-speed,api-call:api/animation/handle-speed,revised,10,0
+Engine,API Reference,api/animation,handle.loop(),/docs/api/animation/handle-loop,api-call:api/animation/handle-loop,revised,10,0
+Engine,API Reference,api/animation,handle.onMarker(),/docs/api/animation/handle-on-marker,api-call:api/animation/handle-on-marker,revised,11,1
+Engine,API Reference,api/animation,Animation.value(),/docs/api/animation/value,api-call:api/animation/value,revised,11,1
+Engine,API Reference,api/animation,Animation.ik(),/docs/api/animation/ik,api-call:api/animation/ik,revised,10,0
+Engine,API Reference,api/animation,Animation.footPlacement(),/docs/api/animation/foot-placement,api-call:api/animation/foot-placement,revised,10,0
+Engine,API Reference,api/animation,Animation.lookAt(),/docs/api/animation/look-at,api-call:api/animation/look-at,revised,10,0
+Engine,API Reference,api/animation,Animation.headTracking(),/docs/api/animation/head-tracking,api-call:api/animation/head-tracking,revised,10,0
+Engine,API Reference,api/animation,Animation.recoil(),/docs/api/animation/recoil,api-call:api/animation/recoil,revised,10,0
+Engine,API Reference,,Sequence and Timeline,/docs/api/sequence,docs/Scripting/API/sequence.md,unchanged,0,0
+Engine,API Reference,api/sequence,Sequence.new(),/docs/api/sequence/new,api-call:api/sequence/new,revised,10,0
+Engine,API Reference,api/sequence,Timeline.new(),/docs/api/sequence/timeline-new,api-call:api/sequence/timeline-new,revised,10,0
+Engine,API Reference,api/sequence,builder.move(),/docs/api/sequence/builder-move,api-call:api/sequence/builder-move,revised,10,0
+Engine,API Reference,api/sequence,builder.to(),/docs/api/sequence/builder-to,api-call:api/sequence/builder-to,revised,10,0
+Engine,API Reference,api/sequence,builder.animation(),/docs/api/sequence/builder-animation,api-call:api/sequence/builder-animation,revised,10,0
+Engine,API Reference,api/sequence,builder.wait(),/docs/api/sequence/builder-wait,api-call:api/sequence/builder-wait,revised,10,0
+Engine,API Reference,api/sequence,builder.call(),/docs/api/sequence/builder-call,api-call:api/sequence/builder-call,revised,11,1
+Engine,API Reference,api/sequence,builder.parallel(),/docs/api/sequence/builder-parallel,api-call:api/sequence/builder-parallel,revised,10,0
+Engine,API Reference,api/sequence,builder.play(),/docs/api/sequence/builder-play,api-call:api/sequence/builder-play,revised,10,0
+Engine,API Reference,,Timer,/docs/api/timer,docs/Scripting/API/timer.md,unchanged,0,0
+Engine,API Reference,api/timer,Timer.after(),/docs/api/timer/after,api-call:api/timer/after,revised,11,1
+Engine,API Reference,api/timer,Timer.every(),/docs/api/timer/every,api-call:api/timer/every,revised,11,1
+Engine,API Reference,,Smooth and Interpolation,/docs/api/smooth,docs/Scripting/API/smooth.md,unchanged,0,0
+Engine,API Reference,api/smooth,Smooth.lerp(),/docs/api/smooth/lerp,api-call:api/smooth/lerp,revised,10,0
+Engine,API Reference,api/smooth,Smooth.slerp(),/docs/api/smooth/slerp,api-call:api/smooth/slerp,revised,10,0
+Engine,API Reference,api/smooth,Smooth.inverseLerp(),/docs/api/smooth/inverse-lerp,api-call:api/smooth/inverse-lerp,revised,10,0
+Engine,API Reference,api/smooth,Smooth.remap(),/docs/api/smooth/remap,api-call:api/smooth/remap,revised,10,0
+Engine,API Reference,api/smooth,Smooth.smoothDamp(),/docs/api/smooth/smooth-damp,api-call:api/smooth/smooth-damp,revised,10,0
+Engine,API Reference,,Path,/docs/api/path,docs/Scripting/API/path.md,unchanged,0,0
+Engine,API Reference,api/path,Path.create(),/docs/api/path/create,api-call:api/path/create,revised,10,0
+Engine,API Reference,api/path,Path.follow(),/docs/api/path/follow,api-call:api/path/follow,revised,10,0
+Engine,API Reference,,Camera actions,/docs/api/camera-actions,docs/Scripting/API/camera-actions.md,unchanged,0,0
+Engine,API Reference,api/camera-actions,Camera.current(),/docs/api/camera-actions/current,api-call:api/camera-actions/current,revised,10,0
+Engine,API Reference,api/camera-actions,Camera.moveTo(),/docs/api/camera-actions/move-to,api-call:api/camera-actions/move-to,revised,10,0
+Engine,API Reference,api/camera-actions,Camera.zoom(),/docs/api/camera-actions/zoom,api-call:api/camera-actions/zoom,revised,10,0
+Engine,API Reference,api/camera-actions,Camera.fov(),/docs/api/camera-actions/fov,api-call:api/camera-actions/fov,revised,10,0
+Engine,API Reference,api/camera-actions,Camera.lookAt(),/docs/api/camera-actions/look-at,api-call:api/camera-actions/look-at,revised,10,0
+Engine,API Reference,api/camera-actions,Camera.follow(),/docs/api/camera-actions/follow,api-call:api/camera-actions/follow,revised,10,0
+Engine,API Reference,api/camera-actions,Camera.orbit(),/docs/api/camera-actions/orbit,api-call:api/camera-actions/orbit,revised,10,0
+Engine,API Reference,api/camera-actions,Camera.shake(),/docs/api/camera-actions/shake,api-call:api/camera-actions/shake,revised,10,0
+Engine,API Reference,api/camera-actions,Camera.transition(),/docs/api/camera-actions/transition,api-call:api/camera-actions/transition,revised,10,0
+Engine,API Reference,,Physics queries and forces,/docs/api/physics-actions,docs/Scripting/API/physics-actions.md,unchanged,0,0
+Engine,API Reference,api/physics-actions,Physics queries,/docs/api/physics-actions/queries,docs/Scripting/API/physics-actions/queries.md,unchanged,0,0
+Engine,API Reference,api/physics-actions/queries,Physics.raycast(),/docs/api/physics-actions/queries/raycast,api-call:api/physics-actions/queries/raycast,revised,10,0
+Engine,API Reference,api/physics-actions/queries,Physics.sphereCast(),/docs/api/physics-actions/queries/sphere-cast,api-call:api/physics-actions/queries/sphere-cast,revised,10,0
+Engine,API Reference,api/physics-actions/queries,Physics.overlap(),/docs/api/physics-actions/queries/overlap,api-call:api/physics-actions/queries/overlap,revised,10,0
+Engine,API Reference,api/physics-actions,"Contacts, friction and slopes",/docs/api/physics-actions/contacts,docs/Scripting/API/physics-actions/contacts.md,unchanged,1,0
+Engine,API Reference,api/physics-actions,Physics forces,/docs/api/physics-actions/forces,docs/Scripting/API/physics-actions/forces.md,unchanged,0,0
+Engine,API Reference,api/physics-actions/forces,Physics.force(),/docs/api/physics-actions/forces/force,api-call:api/physics-actions/forces/force,revised,10,0
+Engine,API Reference,api/physics-actions/forces,Physics.impulse(),/docs/api/physics-actions/forces/impulse,api-call:api/physics-actions/forces/impulse,revised,10,0
+Engine,API Reference,api/physics-actions/forces,Physics.knockback(),/docs/api/physics-actions/forces/knockback,api-call:api/physics-actions/forces/knockback,revised,10,0
+Engine,API Reference,api/physics-actions/forces,Physics.launch(),/docs/api/physics-actions/forces/launch,api-call:api/physics-actions/forces/launch,revised,10,0
+Engine,API Reference,api/physics-actions/forces,Physics.explosion(),/docs/api/physics-actions/forces/explosion,api-call:api/physics-actions/forces/explosion,revised,10,0
+Engine,API Reference,,Scene Effects API,/docs/api/scene-effects,docs/Scripting/API/scene-effects.md,unchanged,4,0
+Engine,API Reference,,Effects,/docs/api/effects,docs/Scripting/API/effects.md,unchanged,0,0
+Engine,API Reference,api/effects,Effects.fade(),/docs/api/effects/fade,api-call:api/effects/fade,revised,10,0
+Engine,API Reference,api/effects,Effects.flash(),/docs/api/effects/flash,api-call:api/effects/flash,revised,10,0
+Engine,API Reference,api/effects,Effects.shake(),/docs/api/effects/shake,api-call:api/effects/shake,revised,10,0
+Engine,API Reference,api/effects,Effects.pulse(),/docs/api/effects/pulse,api-call:api/effects/pulse,revised,10,0
+Engine,API Reference,,Audio,/docs/api/audio,docs/Scripting/API/audio.md,unchanged,6,0
+Engine,API Reference,api/audio,Audio.get_output_devices(),/docs/api/audio/get-output-devices,api-call:api/audio/get-output-devices,revised,10,0
+Engine,API Reference,api/audio,Audio.get_input_devices(),/docs/api/audio/get-input-devices,api-call:api/audio/get-input-devices,revised,10,0
+Engine,API Reference,api/audio,Audio.set_output_device(),/docs/api/audio/set-output-device,api-call:api/audio/set-output-device,revised,10,0
+Engine,API Reference,api/audio,Audio.set_input_device(),/docs/api/audio/set-input-device,api-call:api/audio/set-input-device,revised,10,0
+Engine,API Reference,api/audio,Audio.load(),/docs/api/audio/load,api-call:api/audio/load,revised,10,0
+Engine,API Reference,api/audio,audio.load(),/docs/api/audio/audio-load,api-call:api/audio/audio-load,revised,10,0
+Engine,API Reference,api/audio,audio.play(),/docs/api/audio/play,api-call:api/audio/play,revised,10,0
+Engine,API Reference,api/audio,audio.stop(),/docs/api/audio/stop,api-call:api/audio/stop,revised,10,0
+Engine,API Reference,api/audio,audio.pause(),/docs/api/audio/pause,api-call:api/audio/pause,revised,10,0
+Engine,API Reference,api/audio,audio.resume(),/docs/api/audio/resume,api-call:api/audio/resume,revised,10,0
+Engine,API Reference,api/audio,audio.unload(),/docs/api/audio/unload,api-call:api/audio/unload,revised,10,0
+Engine,API Reference,api/audio,audio.Unload(),/docs/api/audio/audio-unload,api-call:api/audio/audio-unload,revised,10,0
+Engine,API Reference,api/audio,Audio.play(),/docs/api/audio/audio-play,api-call:api/audio/audio-play,revised,10,0
+Engine,API Reference,api/audio,Audio.playAt(),/docs/api/audio/play-at,api-call:api/audio/play-at,revised,10,0
+Engine,API Reference,api/audio,voice.pause(),/docs/api/audio/voice-pause,api-call:api/audio/voice-pause,revised,10,0
+Engine,API Reference,api/audio,voice.resume(),/docs/api/audio/voice-resume,api-call:api/audio/voice-resume,revised,10,0
+Engine,API Reference,api/audio,voice.stop(),/docs/api/audio/voice-stop,api-call:api/audio/voice-stop,revised,10,0
+Engine,API Reference,api/audio,Audio.volume(),/docs/api/audio/volume,api-call:api/audio/volume,revised,10,0
+Engine,API Reference,api/audio,Audio.pitch(),/docs/api/audio/pitch,api-call:api/audio/pitch,revised,10,0
+Engine,API Reference,api/audio,Audio.fadeIn(),/docs/api/audio/fade-in,api-call:api/audio/fade-in,revised,10,0
+Engine,API Reference,api/audio,Audio.fadeOut(),/docs/api/audio/fade-out,api-call:api/audio/fade-out,revised,10,0
+Engine,API Reference,api/audio,Audio.crossfade(),/docs/api/audio/crossfade,api-call:api/audio/crossfade,revised,10,0
+Engine,API Reference,api/audio,rustic.game:startRecording(),/docs/api/audio/start-recording,api-call:api/audio/start-recording,revised,11,0
+Engine,API Reference,api/audio,rustic.game:stopRecording(),/docs/api/audio/stop-recording,api-call:api/audio/stop-recording,revised,11,0
+Engine,API Reference,api/audio,rustic.game:startHotMic(),/docs/api/audio/start-hot-mic,api-call:api/audio/start-hot-mic,revised,11,0
+Engine,API Reference,api/audio,rustic.game:stopHotMic(),/docs/api/audio/stop-hot-mic,api-call:api/audio/stop-hot-mic,revised,11,0
+Engine,API Reference,api/audio,rec:stopRecording(),/docs/api/audio/rec-stop-recording,api-call:api/audio/rec-stop-recording,revised,11,0
+Engine,API Reference,api/audio,mic:stopHotMic(),/docs/api/audio/mic-stop-hot-mic,api-call:api/audio/mic-stop-hot-mic,revised,11,0
+Engine,API Reference,api/audio,capture:read(),/docs/api/audio/capture-read,api-call:api/audio/capture-read,revised,11,0
+Engine,API Reference,api/audio,capture:stop(),/docs/api/audio/capture-stop,api-call:api/audio/capture-stop,revised,11,0
+Engine,API Reference,api/audio,capture:unload(),/docs/api/audio/capture-unload,api-call:api/audio/capture-unload,revised,11,0
+Engine,API Reference,api/audio,Game.startRecording(),/docs/api/audio/game-start-recording,api-call:api/audio/game-start-recording,revised,11,0
+Engine,API Reference,api/audio,Game.stopRecording(),/docs/api/audio/game-stop-recording,api-call:api/audio/game-stop-recording,revised,11,0
+Engine,API Reference,api/audio,Game.startHotMic(),/docs/api/audio/game-start-hot-mic,api-call:api/audio/game-start-hot-mic,revised,11,0
+Engine,API Reference,api/audio,Game.stopHotMic(),/docs/api/audio/game-stop-hot-mic,api-call:api/audio/game-stop-hot-mic,revised,11,0
+Engine,API Reference,,Events and signals,/docs/api/events,docs/Scripting/API/events.md,unchanged,0,0
+Engine,API Reference,api/events,Events.on(),/docs/api/events/on,api-call:api/events/on,revised,11,1
+Engine,API Reference,api/events,Events.once(),/docs/api/events/once,api-call:api/events/once,revised,11,1
+Engine,API Reference,api/events,Events.connect(),/docs/api/events/connect,api-call:api/events/connect,revised,11,1
+Engine,API Reference,api/events,Events.emit(),/docs/api/events/emit,api-call:api/events/emit,revised,10,0
+Engine,API Reference,api/events,connection.disconnect(),/docs/api/events/connection-disconnect,api-call:api/events/connection-disconnect,revised,11,1
+Engine,API Reference,api/events,Events.disconnect(),/docs/api/events/disconnect,api-call:api/events/disconnect,revised,11,1
+Engine,API Reference,,Clock,/docs/api/clock,docs/Scripting/API/clock.md,unchanged,0,0
+Engine,API Reference,api/clock,Clock.timeScale(),/docs/api/clock/time-scale,api-call:api/clock/time-scale,revised,10,0
+Engine,API Reference,api/clock,Clock.pause(),/docs/api/clock/pause,api-call:api/clock/pause,revised,10,0
+Engine,API Reference,api/clock,Clock.resume(),/docs/api/clock/resume,api-call:api/clock/resume,revised,10,0
+Engine,API Reference,api/clock,Clock.state(),/docs/api/clock/state,api-call:api/clock/state,revised,10,0
+Engine,API Reference,,Operation handles,/docs/api/operation-handles,docs/Scripting/API/operation-handles.md,unchanged,0,0
+Engine,API Reference,api/operation-handles,handle.state(),/docs/api/operation-handles/handle-state,api-call:api/operation-handles/handle-state,revised,10,0
+Engine,API Reference,api/operation-handles,handle.pause(),/docs/api/operation-handles/handle-pause,api-call:api/operation-handles/handle-pause,revised,10,0
+Engine,API Reference,api/operation-handles,handle.resume(),/docs/api/operation-handles/handle-resume,api-call:api/operation-handles/handle-resume,revised,10,0
+Engine,API Reference,api/operation-handles,handle.cancel(),/docs/api/operation-handles/handle-cancel,api-call:api/operation-handles/handle-cancel,revised,10,0
+Engine,API Reference,api/operation-handles,handle.reverse(),/docs/api/operation-handles/handle-reverse,api-call:api/operation-handles/handle-reverse,revised,10,0
+Engine,API Reference,api/operation-handles,handle.onFinished(),/docs/api/operation-handles/handle-on-finished,api-call:api/operation-handles/handle-on-finished,revised,11,1
+Engine,API Reference,,Startup loading,/docs/api/startup-loading,api:startup-loading,unchanged,10,0
+Engine,API Reference,,Native game windows,/docs/api/game-windows,docs/game-windows.md,unchanged,3,0
+Engine,API Reference,,Scene lifecycle,/docs/api/scene-lifecycle,api:scene-lifecycle,unchanged,0,0
+Engine,API Reference,api/scene-lifecycle,game.scene.load(),/docs/api/scene-lifecycle/load,api-call:api/scene-lifecycle/load,revised,10,10
+Engine,API Reference,api/scene-lifecycle,game.scene.unload(),/docs/api/scene-lifecycle/unload,api-call:api/scene-lifecycle/unload,revised,10,10
+Engine,API Reference,api/scene-lifecycle,game.scene.switchTo(),/docs/api/scene-lifecycle/switch-to,api-call:api/scene-lifecycle/switch-to,revised,10,10
+Engine,API Reference,api/scene-lifecycle,game.scene.isLoaded(),/docs/api/scene-lifecycle/is-loaded,api-call:api/scene-lifecycle/is-loaded,revised,10,10
+Engine,API Reference,api/scene-lifecycle,game.scene.getLoaded(),/docs/api/scene-lifecycle/get-loaded,api-call:api/scene-lifecycle/get-loaded,revised,10,10
+Engine,API Reference,api/scene-lifecycle,game.scene.getActive(),/docs/api/scene-lifecycle/get-active,api-call:api/scene-lifecycle/get-active,revised,10,10
+Engine,API Reference,,Scene environment,/docs/api/environment,api:environment,unchanged,0,0
+Engine,API Reference,api/environment,Game.scene.getEnvironment(),/docs/api/environment/get-environment,api-call:api/environment/get-environment,revised,10,10
+Engine,API Reference,api/environment,Game.scene.setEnvironment(),/docs/api/environment/set-environment,api-call:api/environment/set-environment,revised,10,10
+Engine,API Reference,api/environment,Game.scene.setSkyTexture(),/docs/api/environment/set-sky-texture,api-call:api/environment/set-sky-texture,revised,10,10
+Engine,API Reference,,Scene lookup,/docs/api/scene,api:scene,revised,0,0
+Engine,API Reference,api/scene,Game.scene.Find(),/docs/api/scene/find,api-call:api/scene/find,revised,10,10
+Engine,API Reference,api/scene,Game.scene.List(),/docs/api/scene/list,api-call:api/scene/list,revised,10,10
+Engine,API Reference,api/scene,rustic.find_entity(),/docs/api/scene/find-entity,api-call:api/scene/find-entity,revised,10,10
+Engine,API Reference,,Add & clone instances,/docs/api/instances,api:instances,unchanged,0,0
+Engine,API Reference,api/instances,instance.add(),/docs/api/instances/add,api-call:api/instances/add,revised,10,0
+Engine,API Reference,api/instances,instance.clone(),/docs/api/instances/clone,api-call:api/instances/clone,revised,10,0
+Engine,API Reference,,Current camera,/docs/api/camera,api:camera,unchanged,0,0
+Engine,API Reference,api/camera,Game.setCurrentCamera(),/docs/api/camera/set-current-camera,api-call:api/camera/set-current-camera,revised,10,0
+Engine,Building and Publishing,,Playtesting and publishing,/docs/building/publishing,content/user/publishing.md,revised,0,0
+Engine,Building and Publishing,,Custom installers and UI,/docs/guides/custom-installer,docs/custom-installer.md,revised,6,0
+Engine,Building and Publishing,guides/custom-installer,Companion installer API,/docs/guides/custom-installer/companion,content/guides/custom-installer/companion.md,new,6,6
+Engine,Building and Publishing,,Build and distribute a project,/docs/guides/editor/build-project,docs/PROJECT_BUILDS.md,revised,0,0
+Engine,Building and Publishing,guides/editor/build-project,Package a Windows game,/docs/building/windows,content/building/windows.md,new,2,2
+Engine,Building and Publishing,guides/editor/build-project,Export a playable website,/docs/building/web,content/building/web.md,new,4,4
+Engine,Building and Publishing,guides/editor/build-project,Build for Android,/docs/building/android,content/building/android.md,new,1,1
+Engine,Tutorials and Examples,,Your first playable scene,/docs/tutorials/first-game,content/user/first-game.md,revised,1,0
+Engine,Tutorials and Examples,,Use gameplay actions,/docs/guides/gameplay-actions,docs/Scripting/gameplayActions.md,revised,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Set up gameplay actions,/docs/guides/gameplay-actions/setup,docs/Scripting/gameplayActions/setup.md,unchanged,1,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Gameplay language bindings,/docs/guides/gameplay-actions/language-bindings,docs/Scripting/gameplayActions/language-bindings.md,unchanged,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Choose easing curves,/docs/guides/gameplay-actions/easing,docs/Scripting/gameplayActions/easing.md,revised,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Set action duration or speed,/docs/guides/gameplay-actions/timing,docs/Scripting/gameplayActions/timing.md,unchanged,1,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Animate entity properties,/docs/guides/gameplay-actions/properties,docs/Scripting/gameplayActions/properties.md,unchanged,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Tween script values,/docs/guides/gameplay-actions/value-tweens,docs/Scripting/gameplayActions/value-tweens.md,revised,1,1
+Engine,Tutorials and Examples,guides/gameplay-actions,Follow a path,/docs/guides/gameplay-actions/paths,docs/Scripting/gameplayActions/paths.md,unchanged,1,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Schedule timers,/docs/guides/gameplay-actions/timers,docs/Scripting/gameplayActions/timers.md,unchanged,1,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Control operation handles,/docs/guides/gameplay-actions/operation-handles,docs/Scripting/gameplayActions/operation-handles.md,unchanged,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Compose sequences,/docs/guides/gameplay-actions/sequences,docs/Scripting/gameplayActions/sequences.md,revised,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Animate a camera,/docs/guides/gameplay-actions/camera,docs/Scripting/gameplayActions/camera.md,unchanged,1,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Follow and orbit objects,/docs/guides/gameplay-actions/movement,docs/Scripting/gameplayActions/movement.md,revised,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Apply visual effects,/docs/guides/gameplay-actions/effects,docs/Scripting/gameplayActions/effects.md,revised,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Send events and object signals,/docs/guides/gameplay-actions/events,docs/Scripting/gameplayActions/events.md,unchanged,1,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Control the scene clock,/docs/guides/gameplay-actions/clock,docs/Scripting/gameplayActions/clock.md,revised,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Understand action cleanup,/docs/guides/gameplay-actions/lifetime,docs/Scripting/gameplayActions/lifetime.md,revised,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Play imported animation clips,/docs/guides/gameplay-actions/imported-animation,docs/Scripting/gameplayActions/imported-animation.md,unchanged,1,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Layer animation clips,/docs/guides/gameplay-actions/animation-layers,docs/Scripting/gameplayActions/animation-layers.md,unchanged,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Register animation tracks,/docs/guides/gameplay-actions/animation-tracks,docs/Scripting/gameplayActions/animation-tracks.md,unchanged,1,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Animate script value keyframes,/docs/guides/gameplay-actions/value-keyframes,docs/Scripting/gameplayActions/value-keyframes.md,unchanged,1,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Use procedural animation,/docs/guides/gameplay-actions/procedural-animation,docs/Scripting/gameplayActions/procedural-animation.md,unchanged,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Evaluate interpolation,/docs/guides/gameplay-actions/interpolation,docs/Scripting/gameplayActions/interpolation.md,unchanged,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Query physics colliders,/docs/guides/gameplay-actions/physics-queries,docs/Scripting/gameplayActions/physics-queries.md,unchanged,1,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Apply physics forces,/docs/guides/gameplay-actions/physics-forces,docs/Scripting/gameplayActions/physics-forces.md,unchanged,0,0
+Engine,Tutorials and Examples,guides/gameplay-actions,Extend gameplay services,/docs/guides/gameplay-actions/extension,docs/Scripting/gameplayActions/extension.md,unchanged,0,0
+Engine,Troubleshooting,,Troubleshooting,/docs/troubleshooting,content/user/troubleshooting.md,revised,0,0
+Engine,Troubleshooting,,Diagnose gameplay actions,/docs/guides/gameplay-actions/diagnosis,docs/Scripting/gameplayActions/diagnosis.md,unchanged,0,0
+Engine,Troubleshooting,,Troubleshooting,/docs/guides/gameplay-programming/troubleshooting,docs/GAMEPLAY_PROGRAMMING/troubleshooting.md,unchanged,0,0
+Engine,Versions and Compatibility,,Feature status and compatibility,/docs/reference/compatibility,content/user/compatibility.md,revised,0,0
+Engine,Versions and Compatibility,,Versions and changes,/docs/reference/versions,content/user/versions.md,revised,0,0
+Open Source Development,Open Source Development,,Open Source Development,/docs/open-source,content/repositories.md,revised,0,0
+Open Source Development,Engine source,,Engine repository,/docs/open-source/engine,content/engine-source.md,revised,0,0
+Open Source Development,Engine source,open-source/engine,Introduction,/docs/open-source/engine/introduction,content/engine/introduction.md,unchanged,0,0
+Open Source Development,Engine source,open-source/engine,Building Rustic Engine from Source,/docs/open-source/engine/getting-started,content/engine/getting-started.md,revised,3,0
+Open Source Development,Engine source,open-source/engine,Architecture,/docs/open-source/engine/architecture,content/engine/architecture.md,revised,0,0
+Open Source Development,Engine source,open-source/engine,Project Structure,/docs/open-source/engine/project-structure,content/engine/project-structure.md,revised,1,0
+Open Source Development,Engine source,open-source/engine,Rendering System,/docs/open-source/engine/rendering-system,content/engine/rendering-system.md,unchanged,0,0
+Open Source Development,Engine source,open-source/engine,Scripting Architecture,/docs/open-source/engine/scripting-architecture,content/engine/scripting-architecture.md,unchanged,1,0
+Open Source Development,Engine source,open-source/engine,Scene System,/docs/open-source/engine/scene-system,content/engine/scene-system.md,unchanged,0,0
+Open Source Development,Engine source,open-source/engine,Editor Development,/docs/open-source/engine/editor-development,content/engine/editor-development.md,unchanged,0,0
+Open Source Development,Engine source,open-source/engine,Building & Packaging,/docs/open-source/engine/building-packaging,content/engine/building-packaging.md,unchanged,2,0
+Open Source Development,Engine source,open-source/engine,Extending the Engine,/docs/open-source/engine/extending,content/engine/extending.md,unchanged,0,0
+Open Source Development,Engine source,open-source/engine,Troubleshooting,/docs/open-source/engine/troubleshooting,content/engine/troubleshooting.md,unchanged,0,0
+Open Source Development,Engine source,open-source/engine,Contributing,/docs/open-source/engine/contributing,content/engine/contributing.md,unchanged,1,0
+Open Source Development,Engine source,open-source/engine,Main scripts and commands,/docs/open-source/engine/main-scripts-and-commands,content/engine-source/main-scripts-and-commands.md,unchanged,1,0
+Open Source Development,Engine source,,Validate gameplay services,/docs/open-source/engine/validation,docs/Scripting/gameplayActions/validation.md,new,0,0
+Open Source Development,Engine source,,Gameplay API architecture,/docs/open-source/engine/gameplay-architecture,docs/GAMEPLAY_API_ARCHITECTURE.md,new,0,0
+Open Source Development,Engine source,,Scripting expansion status,/docs/open-source/engine/scripting-expansion-status,docs/SCRIPTING_EXPANSION_STATUS.md,new,0,0
+Open Source Development,Engine source,,Verification,/docs/open-source/engine/verification,docs/CAMERAS_AND_LIGHTS/verification.md,new,0,0
+Open Source Development,Docs,,Docs repository,/docs/open-source/docs,content/website.md,revised,0,0
+Open Source Development,Docs,open-source/docs,Documentation Overview,/docs/open-source/docs/overview,content/docs/overview.md,revised,0,0
+Open Source Development,Docs,open-source/docs,Local Setup,/docs/open-source/docs/local-setup,content/docs/local-setup.md,revised,3,0
+Open Source Development,Docs,open-source/docs,Folder Structure,/docs/open-source/docs/folder-structure,content/docs/folder-structure.md,revised,0,0
+Open Source Development,Docs,open-source/docs,Writing Guidelines,/docs/open-source/docs/writing-guidelines,content/docs/writing-guidelines.md,unchanged,0,0
+Open Source Development,Docs,open-source/docs,Adding Documentation,/docs/open-source/docs/adding-documentation,content/docs/adding-documentation.md,unchanged,1,0
+Open Source Development,Docs,open-source/docs,Editing Existing Pages,/docs/open-source/docs/editing-pages,content/docs/editing-pages.md,unchanged,0,0
+Open Source Development,Docs,open-source/docs,Validation and engine sync,/docs/open-source/docs/validation,content/docs/validation.md,revised,2,0
+Open Source Development,Docs,open-source/docs/validation,Review engine API changes,/docs/open-source/docs/validation/engine-sync,content/open-source/docs/validation/engine-sync.md,new,1,1
+Open Source Development,Docs,open-source/docs,Code Examples,/docs/open-source/docs/code-examples,content/docs/code-examples.md,unchanged,1,0
+Open Source Development,Docs,open-source/docs,Documentation maintenance,/docs/open-source/docs/maintenance,content/docs/maintenance.md,unchanged,1,0
+Open Source Development,Docs,open-source/docs,Versioning,/docs/open-source/docs/versioning,content/docs/versioning.md,unchanged,0,0
+Open Source Development,Docs,open-source/docs,Translations,/docs/open-source/docs/translations,content/docs/translations.md,unchanged,0,0
+Open Source Development,Docs,open-source/docs,Contributing,/docs/open-source/docs/contributing,content/docs/contributing.md,unchanged,1,0
+Open Source Development,Docs,open-source/docs,Main scripts and workflows,/docs/open-source/docs/main-scripts-and-workflows,content/website/main-scripts-and-workflows.md,unchanged,1,0
+Open Source Development,Docs,,Writing documentation,/docs/open-source/docs/documentation,content/documentation.md,unchanged,1,0
+Open Source Development,Docs,,Development & deployment,/docs/open-source/docs/development,README.md,unchanged,0,0
+Open Source Development,Docs,open-source/docs/development,Development and build,/docs/open-source/docs/development/development-and-build,README/development-and-build.md,unchanged,2,0
+Open Source Development,Docs,open-source/docs/development,Cloudflare Pages deployment,/docs/open-source/docs/development/cloudflare-pages-deployment,README/cloudflare-pages-deployment.md,revised,1,0
+Open Source Development,Examples,,Examples repository,/docs/open-source/examples,content/examples.md,revised,0,0
+Open Source Development,Hosting SDK,,Hosting SDK repository,/docs/open-source/hosting-sdk,content/hosting-sdk.md,revised,0,0

@@ -1,6 +1,18 @@
 # Feature status and scripting compatibility
 
-This reference was checked against engine commit `017db99b7025eeda96acf21967664153a2df0795` on 12 October 2026. It describes source implementation, not a guarantee that every historical installer contains it. Check your release notes/build revision before using an API. **Docs v0.1**, engine release tags and **Script API 1.0/1.1** are separate identifiers.
+The [engine source at 3dc66c67](https://github.com/Rustic-Game-Engine/engine/tree/3dc66c67d00f71eed325cfc47a1d6f4e221605ae/Engine) is the basis for the export, rendering, input and lookup notes below (revision dated 29 December 2026). The other entries retain the October 2026 baseline at `017db99b`. Check the [release assets](https://github.com/Rustic-Game-Engine/engine/releases/tag/v5.9-Pre-Alpha) for your build. A source check does not certify a particular installer or device. Docs v0.1, engine releases and Script API versions are independent.
+
+## Game builds by platform
+
+Choose **File → Build Project…**. If a target is missing, check your editor revision and bundled runtimes before changing the project.
+
+| Target | Source status | Requirements and limits |
+| --- | --- | --- |
+| [Windows](/docs/building/windows) | Implemented | Windows host and matching runtime. Portable folder or setup with Inno Setup. Test the whole folder on a clean machine. |
+| [Web](/docs/building/web) | Build-dependent | Static WebAssembly needs the browser runtime. Use Lua 5.4, JavaScript or HTML/CSS. Serve the files over HTTP. |
+| [Android](/docs/building/android) | Build-dependent | Uses the web runtime in System WebView. Requires JDK 17+, SDK 36 and build-tools 36.0.0. APK is for debugging. A release AAB needs signing credentials. |
+
+The editor checks prerequisites in `apps/editor/src/project_build.rs`. Packaging and device execution remain unverified here. **Standalone** runs a test session. Use the [build guide](/docs/guides/editor/build-project) to create files for players.
 
 ## Status vocabulary
 
@@ -16,22 +28,22 @@ This reference was checked against engine commit `017db99b7025eeda96acf219676641
 
 | Feature | Status | Boundaries and reference |
 | --- | --- | --- |
-| Native rendering and editor viewport | Implemented | RHI/wgpu, primitives, models, cameras and lighting. Shadow casting is unsupported in the inspected editor; [rendering](/docs/open-source/engine/rendering-system). |
-| Primitive physics | Implemented | Gravity and world-aligned box response, API 1.1 queries/forces. Mesh collision, joints and collision callbacks are Not Yet Implemented; [physics](/docs/guides/physics). |
+| Native rendering and editor viewport | Implemented | RHI/wgpu, primitives, models, cameras and lighting. For shadows, enable **Cast Shadows** on the [light](/docs/guides/cameras-and-lights/light) and check the [material](/docs/guides/editor/surface-textures#reflection-and-shadows). [rendering](/docs/open-source/engine/rendering-system). |
+| Primitive physics | Implemented | Oriented primitive boxes, API 1.1 queries/forces and [mechanical objects](/docs/guides/physics/mechanics). Use primitive proxies for meshes; [physics](/docs/guides/physics). |
 | Animation | Implemented | Imported clips, property tracks, blending and procedural API; no claim of a full visual animation editor; [Animation](/docs/api/animation). |
 | Tweening and easing | Implemented | Shared scheduler and 31 curves; [Tween](/docs/api/tween), [Ease](/docs/api/ease). |
 | Paths and movement | Implemented | API actions and path builders; [Path](/docs/api/path), [Movement](/docs/api/movement). |
 | Audio playback and capture | Implemented | Windows native devices; non-Windows headless mixer. Capture/loading differences below; [Audio](/docs/api/audio). |
 | Scripting | Implemented | Ten script types, isolated execution and per-binding differences. Luau creation-menu omission is documented in [Scripting](/docs/guides/scripting). |
-| Keyboard input | Implemented | Embedded Play held WASD/arrows/Shift only. Named actions, key edges and separate-window forwarding are Not Yet Implemented. |
+| Keyboard input | Mode-dependent | Focus embedded Play for held WASD, arrows and Shift. Packaged desktop games also receive physical key events. [Compare input modes](/docs/scripting/lua/input). |
 | Cameras | Implemented | Active scene camera and action helpers; [Cameras and lights](/docs/guides/cameras-and-lights). |
-| HTML/CSS game UI rendering | Planned | Current HTML assets execute inline/linked JavaScript; rendered HTML layout and CSS styling are not implemented yet. Full browser DOM compatibility is not an established contract. See [HTML/CSS](/docs/scripting/web). |
+| HTML/CSS game UI | Partial | Scene-linked HTML draws basic text and controls. Attach CSS separately for supported colors. JavaScript runs in a sandbox without a browser DOM. [UI setup](/docs/scripting/web) |
 | Networking / hosting SDK | Not Yet Implemented | Public hosting-sdk has no implementation. Audio hot mic has no automatic network transport. Runtime/editor IPC is not multiplayer networking. |
 | Standalone Play | Implemented | A supervised runtime shell for testing; [Playtesting](/docs/building/publishing). |
-| Game export / platform packaging | Planned | Architecture describes export; current xtask has no export command. No supported distributable-game workflow is claimed. |
+| Game export | Implemented | See [targets and prerequisites](#game-builds-by-platform). |
 | Editor primitives and transforms | Implemented | Hierarchy, Inspector, assets and Play controls. Mesh Boolean/negation/separation tools are Not Yet Implemented in the inspected editor. |
 | Windows releases | Experimental | Published x64 pre-alpha installers. Linux has source/CI coverage; macOS release qualification is not established. |
-| Public examples repository | Not Yet Implemented | No runnable downloadable sample; use the inline [first-scene tutorial](/docs/tutorials/first-game). |
+| Public examples repository | Script samples | [Run the Lua or Python entity example](/docs/open-source/examples) in your own scene. |
 
 ## Language and API matrix
 
@@ -52,12 +64,13 @@ This reference was checked against engine commit `017db99b7025eeda96acf219676641
 
 ### Method-specific differences
 
+- `Game.scene.Find(path)` resolves one object. `Game.scene.List()` returns entity IDs, including in JavaScript and HTML. See [scene lookup](/docs/api/scene) for native spellings.
 - Every gameplay binding exposes live rustic.find_entity and object attribute reads. Use rustic.get_object_attribute(source, name), or the path proxy getter. Native spellings differ.
 - Clock.state is available in every gameplay language; native return types follow their SDK.
 - Audio device enumeration/selection exists in all ten script types but native devices require Windows. Non-Windows enumeration returns empty lists; device selection raises an error. Microphone capture requires Windows permissions and uses the system default input, independently of selected input-device metadata.
 - Game-output recording in every gameplay language can run headlessly; microphone recording and hot mic require Windows. Recording captures audio, not video. Read and unload capture handles before owner cleanup; see [Audio recording](/docs/api/audio/start-recording).
-- Collision callback names are not evidence of event delivery: no physics collision contact callbacks are emitted by the primitive simulator. Touchscreen contacts and CanTouch-gated object clicks are available through [Input](/docs/api/touch-input) in embedded Play.
+- Enable CanTouch on both primitives for [collision subscriptions](/docs/api/physics-actions/contacts). Enter, stay and exit events dispatch during Update after fixed-step resolution.
 
 ## Platform compatibility
 
-A scripting adapter being present does not establish all language tools or native devices on every OS. Bundled engines and optional interpreters/compilers must be available in the installed build and discoverable. Only embedded Play currently forwards the documented held-key subset. Source builds/CI are distinct from graphical manual testing and release certification. See [Installation](/docs/getting-started/installation) for platform evidence and [Execution behavior](/docs/guides/scripting#when-mutations-take-effect) for command timing.
+A scripting adapter being present does not establish all language tools or native devices on every OS. Bundled engines and optional interpreters/compilers must be available in the installed build and discoverable. Use embedded Play for the controller tutorial. The native runtime receives window events in New Window and Standalone. Source checks cover the event path in `native_windows.rs`, `runtime_server.rs` and `scene_lifecycle.rs`. Device behavior still needs a local test. Source builds/CI are distinct from graphical manual testing and release certification. See [Installation](/docs/getting-started/installation) for platform evidence and [Execution behavior](/docs/guides/scripting#when-mutations-take-effect) for command timing.

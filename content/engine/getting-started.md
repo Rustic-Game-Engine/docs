@@ -33,3 +33,5 @@ Optional Python, C/C++, C#, Java, or PHP tools are needed only for the languages
 ## First successful run
 
 Create a project, open a scene, add a primitive and a camera, and save. Enter Play and inspect the Console. Follow the [Lua guide](/docs/scripting/lua) for a copyable attached controller. Use [Troubleshooting](/docs/open-source/engine/troubleshooting) if doctor, linking, or GUI startup fails; use [Building & Packaging](/docs/open-source/engine/building-packaging) for optimized builds.
+
+For an optimized distribution, run `cargo xtask build --profile distribution`. When working on your fork, create a branch with `git switch -c my-engine-change` before editing. Keep existing projects readable or document the migration.

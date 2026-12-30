@@ -14,6 +14,17 @@ for (const topic of ["entity", "transforms", "properties", "attributes", "input"
 }
 const { apiCategories } = load("api-reference.ts");
 const { buildApiCallMarkdown } = load("api-reference-markdown.ts");
+// Validate the generated call pages too. These include isolated getters and
+// lifecycle operations that differ from the category walkthroughs.
+for (const category of apiCategories.filter(item => item.source.startsWith("api:"))) {
+  const shared = buildApiMarkdown(category.source.slice(4));
+  for (const call of category.calls) {
+    const markdown = buildApiCallMarkdown(category, call, category.slug, shared);
+    for (const match of markdown.matchAll(/^### ([^\n]+)\n\n```[^\n]+\n([\s\S]*?)\n```/gm)) {
+      snippets.push({ label: call.slug + "/" + match[1], language: match[1], code: match[2] });
+    }
+  }
+}
 const captureCategory = apiCategories.find((category) => category.slug === "api/audio");
 const audioSource = readFileSync(new URL("../docs/Scripting/API/audio.md", import.meta.url), "utf8");
 for (const call of captureCategory.calls.filter((call) => /recording|hot-mic|capture-/.test(call.slug))) {
@@ -21,7 +32,7 @@ for (const call of captureCategory.calls.filter((call) => /recording|hot-mic|cap
     snippets.push({ label: `${call.slug}/${match[1]}`, language: match[1], code: match[2] });
   }
 }
-for (const file of ["docs/Scripting/API/audio.md", "docs/Scripting/gameplayActions/audio.md"]) {
+for (const file of ["docs/Scripting/API/audio.md", "docs/Scripting/gameplayActions/audio.md", "content/guides/gameplay-actions/audio/capture.md"]) {
   const markdown = readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
   let index = 0;
   for (const match of markdown.matchAll(/```lua\n([\s\S]*?)\n```/g)) snippets.push({ label: `${file}/${++index}`, language: "Lua 5.4", code: match[1] });

@@ -70,7 +70,7 @@ installing a font or downloading an icon pack.
 - [Viewport tools](/docs/guides/editor/viewport): camera navigation, picking and gizmos.
 - [Cameras, lighting and environment](/docs/guides/editor/cameras-lighting): prepare the game view.
 - [Playtesting and debugging](/docs/guides/editor/playtesting): pause, step, read diagnostics and review runtime changes.
-- [First playable scene](/docs/tutorials/first-playable-scene): a short beginner walkthrough.
+- [Attach your first Lua script](/docs/tutorials/first-playable-scene): a short beginner walkthrough.
 
 ## Known limitations
 

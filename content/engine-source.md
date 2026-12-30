@@ -6,13 +6,10 @@ Rustic Game Engine is a native 2D/3D game engine and editor under active develop
 
 ## Topics
 
-- [Languages and architecture](/docs/open-source/engine/languages-and-architecture)
-- [Prerequisites](/docs/open-source/engine/prerequisites)
-- [Fork, build, and run your own version](/docs/open-source/engine/fork-build-and-run-your-own-version)
-- [Good development starting points](/docs/open-source/engine/good-development-starting-points)
+- [Build and run the engine](/docs/open-source/engine/getting-started)
 - [Main scripts and commands](/docs/open-source/engine/main-scripts-and-commands)
-- [Build a first gameplay behavior](/docs/open-source/engine/build-a-first-gameplay-behavior)
-- [Diagnose common setup failures](/docs/open-source/engine/diagnose-common-setup-failures)
+- [Find the right crate](/docs/open-source/engine/project-structure#choose-a-starting-point)
+- [Try a gameplay behavior](/docs/tutorials/first-game)
 
 ## Contributor guide chapters
 

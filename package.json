@@ -14,6 +14,7 @@
     "check:docs": "node scripts/check-docs.mjs && tsx scripts/check-docs.mts",
     "check:syntax": "node scripts/check-syntax.mjs",
     "check:engine-drift": "node scripts/check-engine-drift.mjs",
+    "check:layout": "node scripts/check-layout.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:engine-source": "node scripts/check-engine-source.mjs",
     "test:sdk-lifecycle": "node scripts/check-sdk-lifecycle.mjs"

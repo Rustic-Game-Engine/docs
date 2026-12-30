@@ -23,5 +23,3 @@ cargo build --locked --manifest-path apps/luau-host/Cargo.toml --target-dir targ
 
 The Luau host has its own Cargo workspace to keep Luau's native library separate
 from Lua 5.4. User scripts keep the `.luau` extension and their editor-assigned IDs.
-
-See [Complete behavior](/docs/scripting/luau/complete-behavior) for the source to paste after attaching the script.

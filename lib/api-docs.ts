@@ -118,7 +118,7 @@ const docs: Record<string, ApiDoc> = {
       Java: "boolean held = rustic.key(\"KeyW\").held;\nObject touches = Input.touches();",
       PHP: "$held = $rustic->key(\"KeyW\")[\"held\"];\n$touches = Input::touches();",
       "HTML / inline JS": "if (rustic.key('KeyW').held) console.debug('forward key is held');\nconst touches = Input.touches();",
-    }, notes: ["For multi-touch contacts and CanTouch-gated object click subscriptions, see [Touchscreen input and object clicks](/docs/api/touch-input), including setup, callbacks and native binding signatures. Read pointer snapshots in Update. The embedded Play viewport forwards held KeyW, KeyA, KeyS, KeyD, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, ShiftLeft, and ShiftRight. Controller keys work in embedded Play, packaged games and web players. Mouse button and wheel queries work in embedded Play and packaged desktop games. Start a click over the game image and release inside it. Focus the packaged game window for keyboard input. Editor-launched New Window has no keyboard or mouse bridge. Follow the [Lua controller guide](/docs/scripting/lua/input) for attachment steps, a complete example, and troubleshooting.", protocolNote],
+    }, notes: ["For multi-touch contacts and CanTouch-gated object click subscriptions, see [Touchscreen input and object clicks](/docs/api/touch-input), including setup, callbacks and native binding signatures. Read pointer snapshots in Update. The embedded Play viewport forwards held KeyW, KeyA, KeyS, KeyD, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, ShiftLeft, and ShiftRight. Controller keys work in embedded Play, packaged games and web players. Mouse button and wheel queries work in embedded Play and packaged desktop games. Start a click over the game image and release inside it. Focus the packaged game window for keyboard input. New Window and Standalone collect native events from the focused game window. Follow the [Lua controller guide](/docs/scripting/lua/input) for attachment steps, a complete example, and troubleshooting.", protocolNote],
   },
   logging: {
     title: "Logging API", summary: "Send a bounded diagnostic message to the live game console.",
@@ -228,7 +228,7 @@ const docs: Record<string, ApiDoc> = {
   },
   scene: {
     title: "Scene lookup API", summary: "Resolve stable scene paths to entity IDs and list entity IDs in the play snapshot.",
-    when: "Resolve references during `Start` and cache the stable ID when possible. List paths for discovery and tooling, not every frame.",
+    when: "Resolve references during `Start` and cache the stable ID when possible. List IDs for discovery and tooling, not every frame.",
     calls: ["Game.scene.Find(path)", "Game.scene.List()", "rustic.find_entity(name_or_id)"], parameters: [p("path", "string", true, "Stable scene path, name, or entity ID accepted by the adapter.")],
     returns: "Find returns an entity ID or no value. List returns entity IDs.",
     examples: {

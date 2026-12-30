@@ -362,3 +362,38 @@ summary:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 
   .top-actions .version-button { display: flex; font-size: .65rem; }
   .project-switcher { grid-template-columns: 1fr; }
 }
+
+/* Keep field names and values readable inside the table's scroll region. */
+.markdown th, .markdown td { min-width: 8rem; }
+.markdown td:last-child { min-width: 16rem; }
+.markdown td code, .markdown th code { white-space: nowrap; }
+.table-wrap:focus-visible { outline: 2px solid var(--rust-deep); }
+.markdown h2 { margin-top: 2.25rem; }
+.markdown h1 { font-size: clamp(1.85rem, 4vw, 3rem); line-height: 1.14; letter-spacing: -.035em; }
+.markdown :is(h1,h2,h3) { text-wrap: balance; }
+.markdown p { max-width: 78ch; }
+.language-tabs button { min-height: 44px; }
+.curves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
+.curves figure { margin: 0; scroll-margin-top: 10rem; font-size: .92rem; }
+.curves svg { display: block; max-width: 100%; }
+.curve-control { display: flex; flex-wrap: wrap; gap: .75rem; padding: 1rem 0; position: sticky; top: 4rem; background: var(--surface); z-index: 1; }
+.curve-control input { flex: 1; accent-color: var(--rust); min-width: 8rem; }
+.on-page { overflow-y: auto; }
+.mobile-toc { display: none; }
+@media (max-width: 1100px) {
+  .mobile-toc { display: block; margin: 0 0 1.25rem; border-bottom: 1px solid var(--line); }
+  .mobile-toc summary, .mobile-toc a { padding: .7rem 0; cursor: pointer; }
+  .mobile-toc a { display: block; overflow-wrap: anywhere; }
+  .mobile-toc .nested { padding-left: 1rem; }
+}
+.intro { padding-block: clamp(2rem, 4vw, 3.5rem); }
+.intro h1 { font-size: clamp(2rem, 6vw, 4.25rem); line-height: 1.05; letter-spacing: -.045em; }
+.markdown a, .result-title, .result-copy small, .page-pagination a, .breadcrumbs span { overflow-wrap: anywhere; }
+.search-index-list small { flex-wrap: wrap; }
+.search-index-list small b { max-width: 100%; }
+@media (max-width: 940px) {
+  .section-heading { display: block; }
+  .section-heading > p { margin-top: 1rem; }
+  .intro::after { display: none; }
+}
+.page-pagination > a, .page-pagination > a span { min-width: 0; }

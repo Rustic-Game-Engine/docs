@@ -17,5 +17,3 @@
    Play viewport and hold **W**. The owner moves along positive Z at one unit per
    second. The Console shows **Behavior started** once. Stop Play to restore the
    authored scene. Attach to an object with a transform to see movement.
-
-See [Complete behavior](/docs/scripting/c/complete-behavior) for the source to paste after attaching the script.

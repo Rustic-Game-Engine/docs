@@ -16,6 +16,8 @@ Global startup scripts run first, then scene startup scripts, then object compon
 
 ## Lifecycle
 
+For a moving object, read held input and apply simulation changes in `FixedUpdate`. Use `Update` for frame work. A rendered frame can span several fixed ticks. The two time intervals serve different purposes.
+
 | Purpose | Lua / JavaScript / Web canonical name | External SDK callback key |
 | --- | --- | --- |
 | Create | OnCreate | on_create |
@@ -26,7 +28,7 @@ Global startup scripts run first, then scene startup scripts, then object compon
 | Owner destruction | OnDestroy | on_destroy |
 | Stop before cleanup | OnStop | on_stop |
 
-Lua and JavaScript also accept compatible snake-case spellings; canonical names take precedence. Luau maps external callback keys to the same table spellings. **Stop** is not a lifecycle callback; **OnStart** is not Lua’s **Start**. Use [Lifecycle callbacks](/docs/callbacks) for language registration. Collision names may exist in the architecture but the primitive simulator does not emit collision/touch callbacks.
+Lua and JavaScript also accept compatible snake-case spellings; canonical names take precedence. Luau maps external callback keys to the same table spellings. **Stop** is not a lifecycle callback; **OnStart** is not Lua’s **Start**. Use [Lifecycle callbacks](/docs/callbacks) for language registration. Register [Physics subscriptions](/docs/api/physics-actions/contacts) for collision events. Defining a lifecycle callback alone does not subscribe.
 
 ## When mutations take effect
 

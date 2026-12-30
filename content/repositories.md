@@ -1,6 +1,6 @@
 # Open Source Development
 
-Rustic is developed across separate public repositories. Use this directory to choose what to build, find the right toolchain, and understand which projects have runnable code today. The repository contents below were checked on 10 October 2026.
+Rustic is developed across separate public repositories. Use this directory to choose what to build, find the right toolchain, and understand which projects have runnable code today. The repository contents below were checked on 30 December 2026.
 
 ## Choose a repository
 
@@ -8,10 +8,10 @@ Rustic is developed across separate public repositories. Use this directory to c
 | --- | --- | --- | --- |
 | [engine](https://github.com/Rustic-Game-Engine/engine) | Native 2D/3D game engine, project manager, editor, and runtime | Rust; WGSL shaders; PowerShell tooling | [Engine development guide](/docs/open-source/engine) |
 | [docs](https://github.com/Rustic-Game-Engine/docs) | This documentation site, guides, and scripting API reference | TypeScript, React, Next.js, CSS, and Markdown | [Docs development guide](/docs/open-source/docs) |
-| [examples](https://github.com/Rustic-Game-Engine/examples) | Intended home for sample games, projects, and code demonstrations | No implementation language established yet | [Examples repository guide](/docs/open-source/examples) |
+| [examples](https://github.com/Rustic-Game-Engine/examples) | Entity foundations behaviors | Lua and Python | [Examples repository guide](/docs/open-source/examples) |
 | [hosting-sdk](https://github.com/Rustic-Game-Engine/hosting-sdk) | Intended open-source SDK for game-server deployment and infrastructure management | No implementation language established yet | [Hosting SDK repository guide](/docs/open-source/hosting-sdk) |
 
-The engine and docs repositories contain working implementations. The examples and hosting-sdk default branches currently contain only an Apache 2.0 license: no sample projects, package manifests, implementation, or build scripts have been published there yet.
+The examples repository supplies scripts to attach in your own project. The hosting SDK repository contains only a license.
 
 ## Build a game or build your own engine
 

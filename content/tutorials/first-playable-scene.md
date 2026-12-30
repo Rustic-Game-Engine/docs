@@ -1,4 +1,6 @@
-# First playable scene
+# Attach your first Lua script
+
+Verify that Play runs your script once at startup. Keep the scene for [your first playable scene](/docs/tutorials/first-game).
 
 Prerequisites: a working Rustic installation, a writable project opened from Project Manager and a desktop graphics session. This Lua example needs no optional external language toolchain.
 

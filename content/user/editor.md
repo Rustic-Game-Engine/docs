@@ -55,7 +55,7 @@ Explorer supports model-file workflows; this guide does not assume a generic **I
 
 ## Materials, lighting and cameras
 
-Primitive Color is editable in Inspector. Environment settings control a 2:1 sky panorama, ambient/sun lighting and haze; use [Sky and atmosphere](/docs/guides/scene-environment). Point, directional and spot light controls are covered in [Cameras and lights](/docs/guides/cameras-and-lights). The inspected editor states that shadow casting is not supported and limits scenes to 32 lights.
+Primitive Color is editable in Inspector. Environment settings control a 2:1 sky panorama, ambient/sun lighting and haze; use [Sky and atmosphere](/docs/guides/scene-environment). Point, directional and spot light controls are covered in [Cameras and lights](/docs/guides/cameras-and-lights). For shadows, enable **Cast Shadows** on the [light](/docs/guides/cameras-and-lights/light) and check the [material](/docs/guides/editor/surface-textures#reflection-and-shadows).
 
 For animation, follow [Imported animation](/docs/guides/gameplay-actions/imported-animation) and the [Animation reference](/docs/api/animation). Script-driven playback and blending do not establish a complete visual animation timeline editor.
 
@@ -67,4 +67,4 @@ The first project opens a default scene. Use **File > Save scene** after authori
 
 **Play**, **Pause/Resume**, **Frame Advance**, **New Window**, **Standalone**, and **Stop** are playtesting controls. Read-only runtime values may be inspected during Play. Stop opens a review of changed authoring properties when applicable; **Discard** keeps the authored scene and applying changes is explicit/undoable. Read [Playtesting and publishing](/docs/building/publishing) before interpreting Standalone as export.
 
-Follow [Your first playable scene](/docs/tutorials/first-game) for exact object, camera, script and physics setup. No new screenshots are included: this audit has no verified capture of the native editor.
+Next, [attach your first Lua script](/docs/tutorials/first-playable-scene) and check the Console before adding movement.

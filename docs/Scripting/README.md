@@ -84,8 +84,7 @@ reported file access problem and retry. Renames made outside the engine do not
 update these links automatically.
 
 **Play keyboard status:** The embedded Play viewport currently forwards only held
-WASD, arrow, Shift and controller keys such as `GamepadSouth` to scripts. Press/release events, named input actions,
-other key names, and separate runtime-window keyboard input are not wired yet.
+WASD, arrow, Shift and controller keys such as `GamepadSouth` to scripts. For key edges, focus a native game window instead.
 See the [Lua input guide](/docs/scripting/lua/input) for supported names, setup, a
 copyable controller, and troubleshooting. The same held-key limitation applies
 to other script languages.

@@ -74,3 +74,26 @@ test("mobile navigation opens, follows a guide, and closes with focus restored",
   await expect(page).toHaveURL(/\/guides\/editor\/inspector$/); await expect(open).toHaveAttribute("aria-expanded", "false");
   await open.click(); await page.keyboard.press("Escape"); await expect(open).toBeFocused();
 });
+
+test("compare all curves and jump to a field table on small screens", async ({ page }) => {
+  await page.goto("/docs/api/ease");
+  const preview = page.getByRole("region", { name: "Easing comparison" });
+  await expect(preview.locator("figure")).toHaveCount(31);
+  await expect(preview.locator("#ease-inquad")).toContainText("6.3%");
+  await expect(preview.getByRole("slider")).toBeEnabled();
+  await preview.getByRole("slider").press("End");
+  await expect(preview.locator("#ease-inquad")).toContainText("100.0%");
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await expect(page.locator(".mobile-toc a[aria-current=location]")).toHaveCount(1);
+  await expect(preview.getByRole("slider")).toHaveValue("100");
+  await page.goto("/docs/guides/scene-effects/configuration");
+  const toc = page.locator(".mobile-toc");
+  if (await toc.isVisible()) {
+    await toc.locator("summary").click();
+    await toc.locator('a[href="#shared-lifecycle"]').click();
+    await expect(page).toHaveURL(/#shared-lifecycle$/);
+  }
+  const table = page.locator(".table-wrap").first();
+  await expect(table.locator("td code").first()).toHaveCSS("white-space", "nowrap");
+  expect(await table.evaluate(element => element.getBoundingClientRect().width <= window.innerWidth)).toBe(true);
+});

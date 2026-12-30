@@ -2,12 +2,12 @@
 
 [Back to Scene, instances, cameras, and input](/docs/scripting/javascript/scene-instances-cameras-and-input).
 
-Use these calls inside a JavaScript lifecycle callback.
+Run this in Start. The first call queues a built-in cube. For the second, add a Camera under Room and supply the chair model at the project path shown.
 
 ```javascript
 instance.add("Cube");
 const camera = Game.scene.Find("Room.Camera");
-instance.clone("assets/models/chair.obj", camera);
+if (camera !== undefined) instance.clone("assets/models/chair.obj", camera);
 ```
 
 An instance source can be a stable

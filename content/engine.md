@@ -11,10 +11,11 @@ Rustic Engine is a native Rust editor and runtime for 2D and 3D scenes, with gam
 1. [Check requirements and install](/docs/getting-started/installation). Windows pre-alpha installers are published; other platforms have different availability.
 2. [Launch and create a project](/docs/getting-started/create-project).
 3. [Learn the editor](/docs/editor/overview).
-4. [Build your first playable scene](/docs/tutorials/first-game): move a cube with keyboard input, add a falling physics box, read logs, save and reopen.
-5. Continue with [gameplay and scripting](/docs/guides/scripting), [engine systems](/docs/guides/systems), and the [API reference](/docs/api/overview).
+4. [Attach your first Lua script](/docs/tutorials/first-playable-scene) and verify the startup log.
+5. [Build your first playable scene](/docs/tutorials/first-game): move a cube with keyboard input, add a falling physics box, read logs, save and reopen.
+6. Continue with [gameplay and scripting](/docs/guides/scripting), [engine systems](/docs/guides/systems), and the [API reference](/docs/api/overview).
 
-Lua 5.4 is a useful first language because its runtime is bundled. Luau, JavaScript and HTML/inline JavaScript also have engine-provided runtimes. Python, C, C++, C#, Java and PHP require their own tools; install only the tools your game uses. HTML/CSS support currently executes JavaScript behaviors without rendering layout. HTML-based game UI with CSS styling is planned.
+Lua 5.4 is a useful first language because its runtime is bundled. Luau, JavaScript and HTML/inline JavaScript also have engine-provided runtimes. Python, C, C++, C#, Java and PHP require their own tools; install only the tools your game uses. [Scene-linked HTML](/docs/scripting/web) draws basic text and controls. Attach CSS separately for background and text colors. Scripts run without a browser DOM.
 
 For focused panel workflows, follow [Editor overview](/docs/guides/editor). The [quick startup exercise](/docs/tutorials/first-playable-scene) is a shorter attachment/logging check before the full controller tutorial.
 
@@ -24,4 +25,4 @@ For focused panel workflows, follow [Editor overview](/docs/guides/editor). The 
 
 ## Contribute to Rustic Engine
 
-Ordinary users of an installed editor do not need Rust or Cargo. For source setup, architecture, tests and contribution policies, use [Open Source Development](/docs/open-source). It covers the public engine, docs, examples and hosting-sdk repositories; examples and hosting-sdk are **Not Yet Implemented**.
+Ordinary users of an installed editor do not need Rust or Cargo. For source setup, architecture, tests and contribution policies, use [Open Source Development](/docs/open-source).

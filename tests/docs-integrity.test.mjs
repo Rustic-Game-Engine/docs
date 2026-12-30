@@ -16,7 +16,7 @@ test("every pre-audit route is retained and exported", async () => {
 });
 
 test("user journey and contributor areas stay separate", () => {
-  assert.deepEqual(Array.from(docSections[0].groups, (group) => group.label), ["Getting Started", "Editor Manual", "Gameplay and Scripting", "Engine Systems", "API Reference", "Building and Publishing", "Tutorials and Examples", "Troubleshooting and Releases"]);
+  assert.deepEqual(Array.from(docSections[0].groups, (group) => group.label), ["Getting Started", "Editor Manual", "Gameplay and Scripting", "Engine Systems", "API Reference", "Building and Publishing", "Tutorials and Examples", "Troubleshooting", "Versions and Compatibility"]);
   assert.equal(docSections[1].title, "Open Source Development");
   assert.ok(docSections[1].groups.every((group) => group.docs.every((doc) => doc.slug.startsWith("open-source"))));
 });

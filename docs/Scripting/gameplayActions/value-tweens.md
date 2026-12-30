@@ -10,8 +10,9 @@ Follow [Set up gameplay actions](/docs/guides/gameplay-actions/setup) before run
 ```lua
 return { Start = function()
   Tween.value(0, 100, 2, function(value)
-    -- Apply value to your own gameplay state here.
     rustic.log("info", tostring(value))
   end, Ease.OutQuad)
 end }
 ```
+
+Read the Console during Play. With an unscaled clock, expect values near 75 after one second and 100 at completion. Frame times determine the intermediate samples. The cube stays still because the callback only logs the value. To move it, [animate an entity property](/docs/guides/gameplay-actions/properties).

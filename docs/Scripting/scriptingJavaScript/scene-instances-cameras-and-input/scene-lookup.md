@@ -2,14 +2,13 @@
 
 [Back to Scene, instances, cameras, and input](/docs/scripting/javascript/scene-instances-cameras-and-input).
 
-Use these calls inside a JavaScript lifecycle callback.
+Create a Camera under a folder named Room and run this callback body from Start. Inspect the ID and list in a debugger or log them in the Console.
 
 ```javascript
-const camera = Game.scene.Find("Room.Camera");
+const camera = Game.scene.Find("Game.scene.Room.Camera");
 const rootTable = Game.scene.Table;
-const paths = Game.scene.List();
+const ids = Game.scene.List();
 ```
 
 `Find` and direct scene properties return a stable entity ID or `undefined`.
-The current JavaScript `List` implementation returns scene path strings, unlike Lua
-and the external SDKs, whose `List` returns IDs.
+`List()` returns entity IDs. Pass a path to `Find` when you need one particular object.

@@ -41,3 +41,7 @@ Stop the development server first or choose another port. This previews files wi
 Confirm Node.js 24 when dependency installation fails. A missing source file usually means a catalog path is incorrect; paths are relative to the repository root. A missing generated `PageProps` type needs a build before type checking. A font-download failure is a build-network problem rather than a missing Markdown page.
 
 Check a deep route, navigation, search, and an unknown-page response in the exported preview. See [Development & deployment](/docs/open-source/docs/development) for production configuration.
+
+If a guide builds but is missing from navigation, check its entry in `lib/docs-catalog.ts`. If a deployment fails the credential check, check the [Pages token for your fork](/docs/open-source/docs/development/cloudflare-pages-deployment#publish-a-fork).
+
+For a first customization, change a repository guide in `content/` and reload its page. Then update the landing page copy, colors in `app/globals.css`, and the catalog as needed. Keep a new site's project name, GitHub links, metadata, favicon, and deployment target consistent with your fork.

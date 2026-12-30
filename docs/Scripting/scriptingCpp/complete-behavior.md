@@ -34,5 +34,4 @@ int main() {
 
 `RusticBehavior` has `on_create`, `on_start`, `on_enable`, `on_disable`,
 `on_destroy`, `on_stop`, `fixed_update`, and `update` slots. Omitted callbacks
-are handled automatically. Frame callbacks receive seconds. Collision callbacks
-are not exposed by this external SDK.
+are handled automatically. Frame callbacks receive seconds. Register [Physics subscriptions](/docs/api/physics-actions/contacts) for collision events. Defining a lifecycle callback alone does not subscribe.

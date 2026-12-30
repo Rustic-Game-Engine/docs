@@ -4,7 +4,7 @@ import Link from "next/link";
 const repositories = [
   { slug: "engine", title: "Engine", language: "RUST · WGSL · POWERSHELL", description: "Build and modify the engine itself. Explore architecture, prerequisites, Rust crates, build commands, and installer scripts.", icon: Layers },
   { slug: "docs", title: "Docs", language: "TYPESCRIPT · NEXT.JS", description: "Develop your own documentation site. Explore source files, prerequisites, npm scripts, content authoring, and deployment.", icon: Globe },
-  { slug: "examples", title: "Examples", language: "NOT YET IMPLEMENTED", description: "Understand the sample repository's current contents and learn how to create and contribute your own game example.", icon: Gamepad2 },
+  { slug: "examples", title: "Examples", language: "LUA / PYTHON", description: "Attach an entity behavior to a cube and observe timed destruction in Play.", icon: Gamepad2 },
   { slug: "hosting-sdk", title: "Hosting SDK", language: "NOT YET IMPLEMENTED", description: "Explore the intended SDK scope, current source availability, and development starting points for your own implementation.", icon: Cloud },
 ];
 

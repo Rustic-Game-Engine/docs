@@ -7,9 +7,10 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { canonicalDocPath, docSections, projectForPath, routeFor, searchRouteFor, type DocEntry } from "@/lib/docs-catalog";
 
 function DocNavigation({ doc, docs, pathname, onNavigate }: { doc: DocEntry; docs: DocEntry[]; pathname: string; onNavigate: () => void }) {
-  const children = docs.filter((entry) => entry.parent === doc.slug);
+  // Individual curve URLs remain searchable, but the comparison replaces 31 sidebar entries.
+  const children = doc.slug === "api/ease" ? [] : docs.filter((entry) => entry.parent === doc.slug);
   const href = routeFor(doc.slug);
-  const activeCategory = pathname === href || pathname.startsWith(`${href}/`);
+  const activeCategory = pathname === href || pathname.startsWith(`${href}/`) || children.some(child => routeFor(child.slug) === pathname);
   const [navigation, setNavigation] = useState({ pathname, expanded: activeCategory });
   const expanded = navigation.pathname === pathname ? navigation.expanded : activeCategory || navigation.expanded;
   const link = <Link className={href === pathname ? "active" : ""} aria-current={href === pathname ? "page" : undefined} href={href} onClick={onNavigate}>{children.length ? "Overview" : doc.title}</Link>;

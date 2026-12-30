@@ -55,16 +55,32 @@ function titleWordScore(term: string, word: string) {
   return distance <= allowedEdits ? 0.7 * (1 - distance / Math.max(term.length, word.length)) : 0;
 }
 
+// Map user vocabulary to tasks. Keep exact API title matches ahead of synonyms.
+const tasks: [RegExp, string][] = [
+  [/^(black screen|blank (screen|viewport)|camera (not working|shows nothing)|character not moving|keyboard input not working|script not running|no input)$/, "troubleshooting"],
+  [/^(first playable scene|move (a |the )?(cube|player)|player movement)$/, "tutorials/first-game"],
+  [/^(install rustic|download rustic|system requirements)$/, "getting-started/installation"],
+  [/^(export|build|package) (a |my )?(game|project)$/, "guides/editor/build-project"],
+  [/^(change object position|move an object|set position)$/, "api/transforms/set-translation"],
+  [/^(create|add) (a )?light$/, "guides/cameras-and-lights/light"],
+  [/^(load|switch) (a )?scene$/, "guides/scene-lifecycle"],
+  [/^(play audio|play (a )?sound|play music)$/, "guides/gameplay-actions/audio"],
+  [/^(add physics|falling box|gravity)$/, "guides/physics"],
+  [/^(create particles|particle emitter|add particles)$/, "guides/scene-effects/particles"],
+];
+
 export function searchDocs(entries: SearchEntry[], query: string): SearchResult[] {
   const normalizedQuery = normalizeSearchText(query).replace(/\bjs\b/g, "javascript").replace(/\bcsharp\b/g, "c#").replace(/\bcpp\b/g, "c++").replace(/\bplaytest\b/g, "playtesting");
   if (!normalizedQuery) return entries.map((entry) => ({ ...entry, score: 0 }));
 
+  const task = tasks.find(([pattern]) => pattern.test(normalizedQuery))?.[1];
   const terms = [...new Set(words(normalizedQuery))];
   // Keep punctuation-only and API-symbol searches working as literal content searches.
   if (!terms.length) terms.push(normalizedQuery);
   const titleQuery = words(normalizedQuery).join(" ");
 
   return entries.flatMap((entry): SearchResult[] => {
+    if (entry.slug === task) return [{ ...entry, score: 499 }];
     const titleWords = words(entry.title);
     const title = titleWords.join(" ");
     const titleScores = terms.map((term) => Math.max(0, ...titleWords.map((word) => titleWordScore(term, word))));

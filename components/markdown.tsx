@@ -1,5 +1,6 @@
 "use client";
 
+import { EaseComparison } from "./ease-comparison";
 import { Check, Copy } from "lucide-react";
 import Link from "next/link";
 import { type ReactNode, useMemo, useState } from "react";
@@ -37,6 +38,7 @@ export function Markdown({ source, sourcePath }: { source: string; sourcePath?: 
       const target = resolveDocHref(href, sourcePath);
       return target.startsWith("/docs") ? <Link href={target}>{children}</Link> : <a href={target}>{children}</a>;
     },
+    h2: ({ id, children }) => <><h2 id={id}>{children}</h2>{id === "curve-preview" && sourcePath === "docs/Scripting/API/ease.md" && <EaseComparison />}</>,
     pre: ({ node }) => {
       const code = node?.children.find((child) => child.type === "element" && child.tagName === "code");
       if (!code || code.type !== "element") return null;

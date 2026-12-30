@@ -1,6 +1,10 @@
 # Terrain, water and lighting
 
+Make a lake, float a cube and check how the surface responds to light. Start with a writable 3D scene and an [active camera](/docs/guides/editor/cameras-lighting). Save a copy before changing terrain fidelity.
+
 ## Make a lake
+
+![A spring near the rim feeds a basin. Water depth runs vertically from the local ground to the surface.](/images/guides/lake.svg "A spring adds water over time. The Water brush sets the depth at the painted cells.")
 
 1. Stop Play in a writable 3D scene. In **Scene Explorer**, select **Environment**. Open **Properties → Terrain editor → Create terrain**. The square covers 32 metres centered at the world origin. It works independently of **Enable custom environment**.
 2. Choose **Lower**, radius 7 m and amount 2 m. Click the center of the map. The ground slopes down into a basin. The map runs left to right along +X and top to bottom along +Z. Hover for height, depth and inflow.
@@ -20,6 +24,8 @@ Turn on **Splash particles** and drop a cube into the lake in Play. Fast changes
 Turn on **Ray-traced reflections** and place a bright anchored cube just above the lake. Look across the water at a low angle. One reflected ray per water pixel tests nearby scene geometry out to 200 m. The shader uses up to 88 triangle or bounding-box records in draw order. Meshes over 24 triangles or exceeding the remaining budget use boxes. Terrain is excluded. Hits use object color, ambient light and sun. HDR panorama lighting and reflection probes supply additional light. This is a bounded single-bounce effect with no hardware ray-tracing requirement. Disable it or reduce subdivisions if frames slow down.
 
 ## Float a cube
+
+Use a separate flat test scene for this comparison. If the cube stays fixed, check Anchored. If it lands on the bottom, hover over its starting cell to verify depth and check the weight and buoyancy settings.
 
 For a simple test, use a flat terrain. Paint a 2 m deep lake with a 12 m radius. Add a unit Cube at [0, 3, 0]. Leave **Anchored** off and **Can collide** on. Set **Weight (t)** to 0.45 and **Buoyancy** to 1. Press Play. The box drops into the water, displaces it, sends out waves and floats. Increase weight above 1 to sink it. Move an anchored box through the surface to make a wake.
 

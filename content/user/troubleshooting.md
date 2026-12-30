@@ -12,15 +12,27 @@ Use [Installation](/docs/getting-started/installation) for actual release assets
 | Teardown never runs | Lua/JS/Luau use `OnStop`; `Stop` is not a lifecycle callback. External SDKs register `on_stop`. |
 | Latest edit appears ignored | Save source in the external editor. A failed reload preserves the old good instance; inspect Console and restart Play. |
 | Toolchain unavailable | Install the interpreter/compiler for that language, restart Rustic after PATH changes, check Project Manager Settings. |
-| Object path fails | Use unique sibling names and the correct hierarchy from `Game.scene.List`. Check that the object exists in the Play snapshot. |
+| Object path fails | Use unique sibling names and the correct hierarchy in the editor. `Game.scene.List()` returns IDs. Check that the object exists in the Play snapshot. |
 | Getter ignores a write | Check [runtime mutation timing](/docs/guides/scripting#when-mutations-take-effect). JavaScript and external SDK simple getters use callback snapshots. |
-| Collision callback is silent | The primitive simulator does not dispatch collision/touch callbacks. Use implemented physics queries instead. |
+| Collision callback is silent | Enable **Can touch** on both primitives and [subscribe to contacts](/docs/api/physics-actions/contacts). Check the next Update after contact. |
 
 Inspect the first source error rather than flooding Console with per-frame logging. External sessions have callback deadlines and source/response bounds; unbounded loops can disable an instance. [Language guides](/docs/guides/scripting#language-specific-guides) show valid syntax and complete registration.
 
 ## Input, cameras and physics
 
-Hover/click embedded Play before using held WASD/arrows/Shift. Other keys, press/release edges, named actions and separate-window forwarding are not implemented by the current editor bridge. If a game view is blank, verify an active camera, its local +Z orientation, priority and object placement. For falling-through errors, anchor the floor and enable **Can collide** on both primitive bodies. Imported meshes require primitive proxies; consult [physics limits](/docs/guides/physics#current-limits).
+### Black screen or blank viewport
+
+Stop Play. Select the camera in the scene hierarchy, enable **Active** and check priority if several cameras are active. Frame the Player in the editor and choose **Align to editor view** on the camera. Start Play again. If the editor itself is blank, check Project Manager **Diagnostics** for graphics errors before changing the scene.
+
+### Character not moving or keyboard input not working
+
+1. Start [the movement example](/docs/tutorials/first-game). If the startup message is missing, check [script errors](#script-errors).
+2. Resume if paused. Click inside embedded Play and hold **D**. The cube should move while the key is down.
+3. If it stays still, check that the controller belongs to Player and reads `rustic.key("KeyD").held` in `FixedUpdate`. Embedded Play supplies held WASD, arrows and Shift. See [input modes](/docs/scripting/lua/input) before testing other keys.
+
+### Objects fall through the floor
+
+For falling-through errors, anchor the floor and enable **Can collide** on both primitive bodies. Imported meshes require primitive proxies; consult [physics limits](/docs/guides/physics#current-limits).
 
 ## Files, saving and reopening
 
