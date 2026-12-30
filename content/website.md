@@ -6,13 +6,10 @@ This repository contains the documentation website you are reading: the welcomin
 
 ## Topics
 
-- [Languages and framework](/docs/open-source/docs/languages-and-framework)
-- [Prerequisites](/docs/open-source/docs/prerequisites)
-- [Fork and run your own version](/docs/open-source/docs/fork-and-run-your-own-version)
-- [Source map and good starting points](/docs/open-source/docs/source-map-and-good-starting-points)
+- [Run the site locally](/docs/open-source/docs/local-setup)
 - [Main scripts and workflows](/docs/open-source/docs/main-scripts-and-workflows)
-- [Publish your own documentation site](/docs/open-source/docs/publish-your-own-documentation-site)
-- [Diagnose common setup failures](/docs/open-source/docs/diagnose-common-setup-failures)
+- [Validate a change](/docs/open-source/docs/validation)
+- [Publish a fork](/docs/open-source/docs/development/cloudflare-pages-deployment#publish-a-fork)
 
 ## Contributor guide chapters
 

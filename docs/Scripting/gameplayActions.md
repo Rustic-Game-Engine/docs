@@ -59,5 +59,5 @@ physics queries, audio voices, and synchronous interpolation use engine services
 - [Query physics colliders](/docs/guides/gameplay-actions/physics-queries)
 - [Apply physics forces](/docs/guides/gameplay-actions/physics-forces)
 - [Play and fade audio](/docs/guides/gameplay-actions/audio)
-- [Validate gameplay services](/docs/guides/gameplay-actions/validation)
+- [Validate gameplay services](/docs/open-source/engine/validation)
 - [Extend gameplay services](/docs/guides/gameplay-actions/extension)

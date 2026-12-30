@@ -2,10 +2,8 @@
 
 [Back to PHP](/docs/scripting/php).
 
-The embedded Play viewport forwards held WASD, arrows, Shift and controller buttons such as `GamepadSouth`. Other keys,
-press/release events, named actions, and separate runtime-window input are not wired
-in this build. Collision callbacks and cross-language event emit/subscribe are not
-exposed by these external SDKs. Coordinate through shared engine state.
+Click inside embedded Play and hold **W** to test keyboard focus. Check [input by mode](/docs/scripting/lua/input) before relying on press and release events.
+For contact notifications, register [Physics subscriptions](/docs/api/physics-actions/contacts) and enable **Can touch** on both primitives. Use [Events](/docs/api/events) to communicate between behaviors.
 
 Each instance runs in its own process with a safe environment allowlist and a
 temporary working directory. Sources and responses are limited to 1 MiB; callbacks

@@ -36,8 +36,7 @@ behavior. Module imports, DOM queries, events, fetches, storage, and layout APIs
 not available.
 
 Canonical callbacks are `OnCreate`, `Start`, `FixedUpdate`, `Update`, `OnEnable`,
-`OnDisable`, `OnDestroy` and `OnStop`; snake-case spellings remain compatible. Collision callbacks are not
-currently bound by the embedded Web/JavaScript adapter. Only methods actually present
+`OnDisable`, `OnDestroy` and `OnStop`; snake-case spellings remain compatible. Register [Physics subscriptions](/docs/api/physics-actions/contacts) for collision events. Defining a lifecycle callback alone does not subscribe. Only methods actually present
 on `globalThis.behavior` run.
 
 Link the sample to the active scene as a scene startup script. The viewport

@@ -36,3 +36,5 @@ The checked-in editor provides scene saving and opens the project’s default sc
 4. For an existing project not in the list, use **Import…**, browse to the project location and click **Import project**. Importing registers an existing project; it does not import a model asset.
 
 If edits are read-only, check for another editor instance holding the project lock or an unsupported future scene format. Preserve your project and inspect Diagnostics before attempting recovery. See [Troubleshooting](/docs/troubleshooting).
+
+Continue with [Editor workflow](/docs/editor/overview) to locate the scene, assets and properties panels.

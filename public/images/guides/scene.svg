@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 256" role="img" aria-labelledby="title desc">
+  <title id="title">FirstScene object hierarchy</title>
+  <desc id="desc">Player, Floor, Box and Camera are siblings. The movement script is a component attached only to Player.</desc>
+  <rect width="560" height="256" fill="#fbf7ef"/>
+  <path d="M33 50V215H67M33 83H67M33 127H67M33 171H67M171 83H238" stroke="#885532" stroke-width="2" fill="none"/>
+  <path d="M227 77L238 83L227 89" stroke="#885532" stroke-width="2" fill="none"/>
+  <rect x="245" y="63" width="292" height="40" rx="4" fill="#f4dcbe"/>
+  <g font-family="sans-serif" font-size="21" fill="#292521">
+    <text x="21" y="36" font-weight="bold">Scene</text>
+    <text x="80" y="90" font-weight="bold">Player</text><text x="260" y="90">Lua movement component</text>
+    <text x="80" y="134">Floor</text><text x="245" y="134">Anchored</text>
+    <text x="80" y="178">Box</text><text x="245" y="178">Falls under gravity</text>
+    <text x="80" y="222">Camera</text><text x="245" y="222">Frames all three objects</text>
+  </g>
+</svg>

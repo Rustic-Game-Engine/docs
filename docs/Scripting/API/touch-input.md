@@ -108,8 +108,7 @@ from scripts using `Events.emit`.
   emulate a finger. No pinch, swipe or long-press gesture recognizer is included.
 - Input is bounded to 64 active pointers and 1024 queued events. Queue overflow
   cancels active contacts rather than leaving them held.
-- Collision contact callbacks remain unavailable. `CanTouch` controls picking;
-  it does not enable solid collision response or `OnCollisionEnter` callbacks.
+- `CanTouch` gates picking and [collision subscriptions](/docs/api/physics-actions/contacts). Enable it on both bodies for contacts. Use `CanCollide` for solid response.
 
 If nothing happens, verify **Play** is running, the game view is visible, the
 camera can see the primitive, CanTouch is enabled, and the script is attached and

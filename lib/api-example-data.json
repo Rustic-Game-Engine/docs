@@ -2530,7 +2530,7 @@
   "entity-foundations": [
     {
       "title": "Tags.add",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Attach to a live object. Adding enemy again leaves the tag set unchanged.",
       "examples": {
         "Lua 5.4": "Tags.add(rustic.entity_id(), \"enemy\")",
         "JavaScript": "Tags.add(rustic.entity_id(), \"enemy\");",
@@ -2546,7 +2546,7 @@
     },
     {
       "title": "Tags.remove",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "The setup line tags the owner so the removal has a visible effect on the next lookup.",
       "examples": {
         "Lua 5.4": "Tags.add(rustic.entity_id(), \"enemy\")\nTags.remove(rustic.entity_id(), \"enemy\")",
         "JavaScript": "Tags.add(rustic.entity_id(), \"enemy\");\nTags.remove(rustic.entity_id(), \"enemy\");",
@@ -2562,23 +2562,23 @@
     },
     {
       "title": "Tags.find_all",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Tag an object enemy first. The query returns its ID alongside any other matching IDs.",
       "examples": {
-        "Lua 5.4": "Tags.add(rustic.entity_id(), \"enemy\")\nTags.find_all(\"enemy\")",
-        "JavaScript": "Tags.add(rustic.entity_id(), \"enemy\");\nTags.find_all(\"enemy\");",
-        "Python": "Tags.add(rustic.entity_id(), \"enemy\")\nTags.find_all(\"enemy\")",
-        "C++": "Tags::add(rustic.entity_id(), \"enemy\");\nTags::find_all(\"enemy\");",
-        "C#": "Tags.add(rustic.entity_id(), \"enemy\");\nTags.find_all(\"enemy\");",
-        "Luau": "Tags.add(rustic.entity_id(), \"enemy\")\nTags.find_all(\"enemy\")",
-        "C": "Tags.add(rustic.entity_id(), \"enemy\");\nTags.find_all(\"enemy\");",
-        "Java": "Tags.add(rustic.entity_id(), \"enemy\");\nTags.find_all(\"enemy\");",
-        "PHP": "Tags::add($rustic->entity_id(), \"enemy\");\nTags::find_all(\"enemy\");",
-        "HTML / inline JS": "Tags.add(rustic.entity_id(), \"enemy\");\nTags.find_all(\"enemy\");"
+        "Lua 5.4": "local ids = Tags.find_all(\"enemy\")",
+        "JavaScript": "const ids = Tags.find_all(\"enemy\");",
+        "Python": "ids = Tags.find_all(\"enemy\")",
+        "C++": "auto ids = Tags::find_all(\"enemy\");",
+        "C#": "var ids = Tags.find_all(\"enemy\");",
+        "Luau": "local ids = Tags.find_all(\"enemy\")",
+        "C": "RusticList ids = Tags.find_all(\"enemy\");",
+        "Java": "var ids = Tags.find_all(\"enemy\");",
+        "PHP": "$ids = Tags::find_all(\"enemy\");",
+        "HTML / inline JS": "const ids = Tags.find_all(\"enemy\");"
       }
     },
     {
       "title": "Groups.create",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Create enemies once before adding members. Creating it again returns false.",
       "examples": {
         "Lua 5.4": "Groups.create(\"enemies\")",
         "JavaScript": "Groups.create(\"enemies\");",
@@ -2594,7 +2594,7 @@
     },
     {
       "title": "Groups.add",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "The first line creates enemies. The second adds the owner as a member.",
       "examples": {
         "Lua 5.4": "Groups.create(\"enemies\")\nGroups.add(\"enemies\", rustic.entity_id())",
         "JavaScript": "Groups.create(\"enemies\");\nGroups.add(\"enemies\", rustic.entity_id());",
@@ -2610,23 +2610,23 @@
     },
     {
       "title": "Groups.get_members",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Create enemies first. An existing group with no members returns an empty list.",
       "examples": {
-        "Lua 5.4": "Groups.create(\"enemies\")\nGroups.get_members(\"enemies\")",
-        "JavaScript": "Groups.create(\"enemies\");\nGroups.get_members(\"enemies\");",
-        "Python": "Groups.create(\"enemies\")\nGroups.get_members(\"enemies\")",
-        "C++": "Groups::create(\"enemies\");\nGroups::get_members(\"enemies\");",
-        "C#": "Groups.create(\"enemies\");\nGroups.get_members(\"enemies\");",
-        "Luau": "Groups.create(\"enemies\")\nGroups.get_members(\"enemies\")",
-        "C": "Groups.create(\"enemies\");\nGroups.get_members(\"enemies\");",
-        "Java": "Groups.create(\"enemies\");\nGroups.get_members(\"enemies\");",
-        "PHP": "Groups::create(\"enemies\");\nGroups::get_members(\"enemies\");",
-        "HTML / inline JS": "Groups.create(\"enemies\");\nGroups.get_members(\"enemies\");"
+        "Lua 5.4": "local ids = Groups.get_members(\"enemies\")",
+        "JavaScript": "const ids = Groups.get_members(\"enemies\");",
+        "Python": "ids = Groups.get_members(\"enemies\")",
+        "C++": "auto ids = Groups::get_members(\"enemies\");",
+        "C#": "var ids = Groups.get_members(\"enemies\");",
+        "Luau": "local ids = Groups.get_members(\"enemies\")",
+        "C": "RusticList ids = Groups.get_members(\"enemies\");",
+        "Java": "var ids = Groups.get_members(\"enemies\");",
+        "PHP": "$ids = Groups::get_members(\"enemies\");",
+        "HTML / inline JS": "const ids = Groups.get_members(\"enemies\");"
       }
     },
     {
       "title": "Hierarchy.set_parent",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Run on a child. Passing no parent detaches it while preserving its world transform.",
       "examples": {
         "Lua 5.4": "Hierarchy.set_parent(rustic.entity_id(), nil, true)",
         "JavaScript": "Hierarchy.set_parent(rustic.entity_id(), null, true);",
@@ -2642,7 +2642,7 @@
     },
     {
       "title": "Hierarchy.get_children",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Use an object with a child and grandchild. Only the direct child appears in the result.",
       "examples": {
         "Lua 5.4": "Hierarchy.get_children(rustic.entity_id())",
         "JavaScript": "Hierarchy.get_children(rustic.entity_id());",
@@ -2658,7 +2658,7 @@
     },
     {
       "title": "Hierarchy.detach",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Start with a parented object. The child keeps its world transform when detached.",
       "examples": {
         "Lua 5.4": "Hierarchy.detach(rustic.entity_id(), true)",
         "JavaScript": "Hierarchy.detach(rustic.entity_id(), true);",
@@ -2674,7 +2674,7 @@
     },
     {
       "title": "Entity.destroy",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Use a disposable object. This removes the owner and its children immediately.",
       "examples": {
         "Lua 5.4": "Entity.destroy(rustic.entity_id())",
         "JavaScript": "Entity.destroy(rustic.entity_id());",
@@ -2690,7 +2690,7 @@
     },
     {
       "title": "Entity.destroy_after",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Start Play with the clock running. The owner disappears after one scaled second.",
       "examples": {
         "Lua 5.4": "Entity.destroy_after(rustic.entity_id(), 1)",
         "JavaScript": "Entity.destroy_after(rustic.entity_id(), 1);",
@@ -2706,7 +2706,7 @@
     },
     {
       "title": "Entity.is_valid",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "The owner should be valid during Start. Use a cached ID to check again after another object is removed.",
       "examples": {
         "Lua 5.4": "Entity.is_valid(rustic.entity_id())",
         "JavaScript": "Entity.is_valid(rustic.entity_id());",
@@ -2722,7 +2722,7 @@
     },
     {
       "title": "Components.has",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Check for the exact schema name rustic.transform on the owner.",
       "examples": {
         "Lua 5.4": "Components.has(rustic.entity_id(), \"rustic.transform\")",
         "JavaScript": "Components.has(rustic.entity_id(), \"rustic.transform\");",
@@ -2738,7 +2738,7 @@
     },
     {
       "title": "Components.get_all",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "The list contains schema names and script IDs for this owner.",
       "examples": {
         "Lua 5.4": "Components.get_all(rustic.entity_id())",
         "JavaScript": "Components.get_all(rustic.entity_id());",
@@ -2754,7 +2754,7 @@
     },
     {
       "title": "Components.find_in_children",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Compare the returned IDs with descendants carrying rustic.transform.",
       "examples": {
         "Lua 5.4": "Components.find_in_children(rustic.entity_id(), \"rustic.transform\")",
         "JavaScript": "Components.find_in_children(rustic.entity_id(), \"rustic.transform\");",
@@ -2770,23 +2770,23 @@
     },
     {
       "title": "World.find_by_tag",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Give one object the enemy tag before querying. This returns the same IDs as Tags.find_all.",
       "examples": {
-        "Lua 5.4": "Tags.add(rustic.entity_id(), \"enemy\")\nWorld.find_by_tag(\"enemy\")",
-        "JavaScript": "Tags.add(rustic.entity_id(), \"enemy\");\nWorld.find_by_tag(\"enemy\");",
-        "Python": "Tags.add(rustic.entity_id(), \"enemy\")\nWorld.find_by_tag(\"enemy\")",
-        "C++": "Tags::add(rustic.entity_id(), \"enemy\");\nWorld::find_by_tag(\"enemy\");",
-        "C#": "Tags.add(rustic.entity_id(), \"enemy\");\nWorld.find_by_tag(\"enemy\");",
-        "Luau": "Tags.add(rustic.entity_id(), \"enemy\")\nWorld.find_by_tag(\"enemy\")",
-        "C": "Tags.add(rustic.entity_id(), \"enemy\");\nWorld.find_by_tag(\"enemy\");",
-        "Java": "Tags.add(rustic.entity_id(), \"enemy\");\nWorld.find_by_tag(\"enemy\");",
-        "PHP": "Tags::add($rustic->entity_id(), \"enemy\");\nWorld::find_by_tag(\"enemy\");",
-        "HTML / inline JS": "Tags.add(rustic.entity_id(), \"enemy\");\nWorld.find_by_tag(\"enemy\");"
+        "Lua 5.4": "local ids = World.find_by_tag(\"enemy\")",
+        "JavaScript": "const ids = World.find_by_tag(\"enemy\");",
+        "Python": "ids = World.find_by_tag(\"enemy\")",
+        "C++": "auto ids = World::find_by_tag(\"enemy\");",
+        "C#": "var ids = World.find_by_tag(\"enemy\");",
+        "Luau": "local ids = World.find_by_tag(\"enemy\")",
+        "C": "RusticList ids = World.find_by_tag(\"enemy\");",
+        "Java": "var ids = World.find_by_tag(\"enemy\");",
+        "PHP": "$ids = World::find_by_tag(\"enemy\");",
+        "HTML / inline JS": "const ids = World.find_by_tag(\"enemy\");"
       }
     },
     {
       "title": "World.find_in_radius",
-      "note": "Use a live component owner. Lists return stable IDs or component schema names; see the function reference for exact returns. Destroy examples end this owner’s lifetime.",
+      "note": "Place an object near the origin and another more than five units away. Compare the returned IDs.",
       "examples": {
         "Lua 5.4": "World.find_in_radius({0, 0, 0}, 5)",
         "JavaScript": "World.find_in_radius([0, 0, 0], 5);",

@@ -21,8 +21,7 @@ remain inactive. Other names, including `Space`, `Escape`, `Digit1`, and functio
 keys, are not forwarded in embedded Play. The packaged desktop game sends the focused window's physical key names,
 including `KeyW`, `Space`, `Digit1`, and `ShiftRight`. Use `rustic.key(name).held`
 for movement in `FixedUpdate` and read `pressed`, `released`, and
-`rustic.key_events()` in `Update`. Focus loss releases held keys. Editor-launched
-New Window has no keyboard bridge.
+`rustic.key_events()` in `Update`. Focus loss releases held keys. In **New Window** and **Standalone**, focus the native runtime window. It receives its own key events independently of the editor viewport.
 
 ### Mouse buttons and wheel
 

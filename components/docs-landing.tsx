@@ -7,9 +7,9 @@ export function DocsLanding() {
       <div className="breadcrumbs">RUSTIC / DOCUMENTATION</div>
       <section className="intro" id="welcome" aria-labelledby="welcome-title">
         <div className="release-stamp"><span /> WELCOME TO RUSTIC</div>
-        <h1 id="welcome-title">Your next game<br />starts <em>here.</em></h1>
-        <p className="lede">Welcome to the Rustic Engine docs. Find your footing, bring a scene to life, and build something of your own—with guides and a reference to help along the way.</p>
-        <div className="intro-actions"><Link className="primary-action" href="/docs/engine">Explore the engine <ArrowRight size={17} /></Link><Link className="secondary-action" href="/docs/api/overview">Read the API reference <BookOpen size={17} /></Link></div>
+        <h1 id="welcome-title">Rustic Engine<br />documentation</h1>
+        <p className="lede">Rustic is a native 2D and 3D editor and runtime. Start with the Windows pre-alpha installer or check which features your build supports.</p>
+        <div className="intro-actions"><Link className="primary-action" href="/docs/getting-started/installation">Install Rustic <ArrowRight size={17} /></Link><Link className="secondary-action" href="/docs/api/overview">Read the API reference <BookOpen size={17} /></Link></div>
       </section>
       <section className="path-section" id="choose-your-path" aria-labelledby="path-title">
         <div className="section-heading"><div><span className="section-number">01</span><h2 id="path-title">Choose your path</h2></div><p>Start making a game with the engine, or explore the source repositories to build and contribute your own version.</p></div>
@@ -21,13 +21,13 @@ export function DocsLanding() {
       <section className="browse-section" id="start-building" aria-labelledby="building-title">
         <div className="section-heading"><div><span className="section-number">02</span><h2 id="building-title">Start building</h2></div><p>A few good places to begin, whether this is your first script or your next contribution.</p></div>
         <div className="link-grid">
-          <Link href="/docs/tutorials/first-game"><BookOpen size={24} /><span><strong>Your first playable scene</strong><small>Create a behavior, attach it, and try it in Play.</small></span><ArrowRight size={18} /></Link>
-          <Link href="/docs/scripting/lua"><Code2 size={24} /><span><strong>Choose a scripting language</strong><small>Start with Lua, or explore the other language guides.</small></span><ArrowRight size={18} /></Link>
+          <Link href="/docs/tutorials/first-game"><BookOpen size={24} /><span><strong>Your first playable scene</strong><small>Move a cube with WASD and test gravity.</small></span><ArrowRight size={18} /></Link>
+          <Link href="/docs/scripting/lua"><Code2 size={24} /><span><strong>Start with Lua</strong><small>Attach a behavior and read keyboard input.</small></span><ArrowRight size={18} /></Link>
           <Link href="/docs/open-source/docs/documentation"><Globe size={24} /><span><strong>Contribute a guide</strong><small>Find the sources and make your page easy to discover.</small></span><ArrowRight size={18} /></Link>
           <Link href="/docs/search"><Search size={24} /><span><strong>Find what you need</strong><small>Search engine APIs, guides, and scripting examples.</small></span><ArrowRight size={18} /></Link>
         </div>
       </section>
-      <footer className="page-footer"><span>Rustic Engine · Built in Rust. Made for your ideas.</span><Link href="https://github.com/Rustic-Game-Engine">Explore all repositories <ArrowRight size={14} /></Link></footer>
+      <footer className="page-footer"><span>Rustic Engine · Documentation</span><Link href="https://github.com/Rustic-Game-Engine">Explore all repositories <ArrowRight size={14} /></Link></footer>
     </main>
     <aside className="on-page"><p>ON THIS PAGE</p><a href="#welcome">Welcome</a><a href="#choose-your-path">Choose your path</a><a href="#start-building">Start building</a></aside>
   </>;

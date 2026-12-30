@@ -37,6 +37,4 @@ deterministic movement; use `Update(dt)` for frame-rate work.
 `OnStart` is **not** a Lua callback name. A script with `OnStart` can load successfully
 while its startup function never runs; rename it to `Start`.
 
-The engine-wide callback model also defines `OnCollisionEnter`,
-`OnCollisionStay`, and `OnCollisionExit`. The current embedded Lua adapter does not
-yet bind those three names, so do not rely on them in Lua code in this release.
+Register [Physics subscriptions](/docs/api/physics-actions/contacts) for collision events. Defining a lifecycle callback alone does not subscribe.

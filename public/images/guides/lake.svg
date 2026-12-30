@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 285" role="img" aria-labelledby="title desc">
+  <title id="title">Water depth in a painted basin</title>
+  <desc id="desc">A spring near the rim feeds a basin. The water depth is measured vertically from the local ground surface.</desc>
+  <rect width="600" height="285" fill="#fbf7ef"/>
+  <path fill="#dac6a9" d="M0 95H80Q125 95 163 156T287 217H354Q433 217 490 132T600 95V285H0Z"/>
+  <path fill="#a8d5e0" d="M163 156H472Q420 217 354 217H287Q201 217 163 156Z"/>
+  <path stroke="#87552c" stroke-width="3" fill="none" d="M0 95H80Q125 95 163 156T287 217H354Q433 217 490 132T600 95"/>
+  <path stroke="#206079" stroke-width="3" fill="none" d="M163 156H472M96 81Q136 80 174 143L154 134M174 143L172 122M330 158V215M322 167L330 158L338 167M322 206L330 215L338 206"/>
+  <circle cx="96" cy="81" r="7" fill="#206079"/>
+  <g font-family="sans-serif" font-size="21" fill="#292521">
+    <text x="26" y="55">Spring</text><text x="207" y="121">Water surface</text>
+    <text x="243" y="193">Depth</text><text x="226" y="255">Local ground</text>
+  </g>
+</svg>

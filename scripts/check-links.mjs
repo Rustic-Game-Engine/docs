@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { load } from "./load-lib.mjs";
 
 async function files(dir) {
   return (await Promise.all((await readdir(dir, { withFileTypes: true })).map((entry) => {
@@ -25,6 +26,19 @@ for (const [file, { html }] of pages) {
     if (!resolved && !all.includes(target)) errors.add(`${file}: missing route ${href}`);
     else if (hash && resolved && !pages.get(resolved).ids.has(decodeURIComponent(hash))) errors.add(`${file}: missing fragment ${href}`);
   }
+}
+// Only follow anchor elements. Metadata links and sitemap entries do not
+// establish that a reader can navigate to an article from the home page.
+const { allDocs } = load("docs-catalog.ts");
+const reachable = new Set(["out/index.html"]);
+for (const file of reachable) {
+  const html = pages.get(file)?.html ?? "";
+  for (const [, route] of html.matchAll(/<a\b[^>]*?\shref="(\/docs[^?#"]*)/g)) {
+    reachable.add(`out${route}.html`);
+  }
+}
+for (const { slug } of allDocs) {
+  if (!reachable.has(`out/docs/${slug}.html`)) errors.add(`Unreachable article: ${slug}`);
 }
 if (errors.size) { console.error([...errors].join("\n")); process.exitCode = 1; }
 else console.log(`Export links and fragments pass: ${htmlFiles.length} HTML pages.`);

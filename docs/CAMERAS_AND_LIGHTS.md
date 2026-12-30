@@ -8,4 +8,4 @@ Use **+ Add > Camera** or **+ Add > Light** in the hierarchy. Select the object 
 - [Light](/docs/guides/cameras-and-lights/light)
 - [Move and scale handles](/docs/guides/cameras-and-lights/move-and-scale-handles)
 - [Scene selection outline](/docs/guides/cameras-and-lights/scene-selection-outline)
-- [Verification](/docs/guides/cameras-and-lights/verification)
+- [Verification](/docs/open-source/engine/verification)

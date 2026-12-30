@@ -111,7 +111,7 @@ across callbacks. An empty query returns an empty list, never a fake entity.
   qualification or a guarantee of exported-game packaging.
 - Dynamic component attachment/activation, prefabs, pooling, scene streaming,
   navigation, advanced physics/rendering and DOM UI are separate unfinished work.
-  See the [expansion status](/docs/guides/scripting-expansion-status). Existing
+  See the [expansion status](/docs/open-source/engine/scripting-expansion-status). Existing
   [events](/docs/api/events) and [timers](/docs/api/timer) remain the callback tools.
 
 ## Example

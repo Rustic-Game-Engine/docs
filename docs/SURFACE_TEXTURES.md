@@ -2,6 +2,24 @@
 
 Surface maps work on built-in primitives and imported mesh objects in the 3D editor and native Play renderer. Every map is optional. PNG, JPEG, TGA and Radiance HDR (`.hdr`) files are supported. A surface HDR map is sampled using the object's UVs; select **Sky** under **Environment** in **Scene Explorer** to set a panoramic sky.
 
+## Keep object color independent
+
+Set **Color** on the parent primitive or imported mesh. Material color factors and imported material tints no longer replace or multiply this color. The old Base Color map and preset patterns provide relief. Use a **Texture** child for a colored image. Existing projects relying on material tints need to set the parent color or add an image overlay. Lighting, emission and reflections still affect the final pixels.
+
+Select a Material child and open **PBR material**. Enable **PBR lighting for scalar overrides**, enable the Roughness and Metallic overrides, and compare roughness 0.15 and 0.85 under a bright light. A low value gives tighter highlights.
+
+## Attach displacement
+
+Select the parent, click **Properties → Add Displacement Map**, then browse for a grayscale Height image on the new child. Set **Displacement** to 0.1. Values above midgray push vertices outward. This child overrides the material height slot and scale while retaining the parent's UV controls. Use a subdivided mesh for detail. Displacement does not change collision geometry.
+
+## Choose a built-in texture
+
+Select a primitive or imported mesh in **Scene Explorer**. In **Properties → Texture preset**, choose **Brick** to see staggered brickwork on the object. Save the scene to keep the choice. Undo and redo work in edit mode. Each object has its own setting, including separate instances of the same asset.
+
+The 20 options are Plastic, Wood, Brick, Concrete, Marble, Granite, Slate, Sand, Grass, Snow, Asphalt, Metal, Gold, Copper, Rust, Rubber, Leather, Fabric, Tile and Checkerboard. **Plastic** is the neutral default for new objects and older scenes. No image files are required.
+
+The preset stays on the mesh or primitive when you add a Material child. Select the parent to change the preset, even after adding maps. Choosing a preset preserves custom maps and Texture children. A Base Color map replaces the pattern, and an opaque Texture image can cover it. To see the pattern, clear the Base Color map and increase the Texture child's transparency. Use angled lighting to reveal relief. Imported meshes need usable UVs to show the pattern. Stop Play and open a writable scene if the dropdown is disabled.
+
 ## Add a Material for PBR maps
 
 1. Select a primitive or imported mesh in **Scene Explorer**.
@@ -28,14 +46,6 @@ URL downloads support PNG, JPEG, TGA and Radiance HDR and are limited to 32 MiB.
 
 Downloaded images and local images from outside the project are copied to `assets/textures`. The scene references the local copy and renders offline. To update an image after the original URL changes, import it again. Keep `assets` with the project when moving or distributing it.
 
-## Choose a built-in texture
-
-Select a primitive or imported mesh in **Scene Explorer**. In **Properties → Texture preset**, choose **Brick** to see staggered brickwork on the object. Save the scene to keep the choice. Undo and redo work in edit mode. Each object has its own setting, including separate instances of the same asset.
-
-The 20 options are Plastic, Wood, Brick, Concrete, Marble, Granite, Slate, Sand, Grass, Snow, Asphalt, Metal, Gold, Copper, Rust, Rubber, Leather, Fabric, Tile and Checkerboard. **Plastic** is the neutral default for new objects and older scenes. No image files are required.
-
-The preset stays on the mesh or primitive when you add a Material child. Select the parent to change the preset, even after adding maps. Choosing a preset preserves custom maps and Texture children. A Base Color map replaces the pattern, and an opaque Texture image can cover it. To see the pattern, clear the Base Color map and increase the Texture child's transparency. Set the object's color to white for an untinted result. Imported meshes need usable UVs to show the pattern. Stop Play and open a writable scene if the dropdown is disabled.
-
 ## Drop files onto an object
 
 Drag supported files from Explorer or the operating system onto a visible mesh surface, a Scene Explorer row, or an individual map row. Dropping onto a mesh or primitive creates or updates its Material child and selects it. Dropping onto a Material child updates its map slots. Each drop validates the supplied files before making an undoable scene edit. Editing is disabled during Play and for read-only scenes.
@@ -46,7 +56,7 @@ Names containing `normal`, `rough`, `metal`, `occlusion` or `_ao`, `height` or `
 
 | Map | Input and effect |
 | --- | --- |
-| Base Color (Albedo) | RGB surface color, multiplied by the object's material color. Set the object color to white for an untinted image. |
+| Base Color (Albedo) | Legacy slot. Luminance differences supply relief on objects. Terrain uses RGB. |
 | Normal | Tangent-space RGB normal, OpenGL/+Y convention. |
 | Roughness | Red: black is smooth, white is rough. |
 | Metallic | Red: black is dielectric, white is metallic. |
@@ -86,33 +96,8 @@ For a smoother surface, select its **Material** child, open **PBR material**, en
 
 ## Editable mesh and texture APIs
 
-In a scene with an active camera and a light, add a cube in view and enable **Anchored**. Copy an image to `assets/stone.png`. In **Programming**, create a JavaScript **Object Component Script**. Paste this code, save, select the cube and attach the script with **+ Add Component**. Press **Play**. The cube becomes a textured quad with two repeats on each axis.
-
-```javascript
-globalThis.behavior = {
-  Start() {
-    rustic.EditAttribute("DoubleSided", true);
-    rustic.setEditableMesh({
-      positions: [[-1,-1,0], [1,-1,0], [1,1,0], [-1,1,0]],
-      tex_coords: [[0,1], [1,1], [1,0], [0,0]],
-      indices: [0,1,2, 0,2,3]
-    });
-    const surface = rustic.getEditableMeshTextures();
-    surface.maps.BaseColor = "assets/stone.png";
-    surface.uv_scale = [2, 2];
-    rustic.setEditableMeshTextures(surface);
-    rustic.EditAttribute("Reflection", 0.35);
-  }
-};
-```
-
-To reshape an existing object, read a copy with `const mesh = rustic.getEditableMesh()`, change a coordinate such as `mesh.positions[0][1] += 0.2`, then call `rustic.setEditableMesh(mesh)`. Clear `mesh.normals` to `[]` to regenerate smooth normals. Use separate vertices at sharp edges or UV seams.
-
-- Supply 3 to 65,536 finite local positions and 1 to 131,072 triangles. Each triangle uses three zero-based indices. Supply one normal and one UV per vertex or omit either array. Missing UVs default to zero. Invalid layouts leave the old mesh intact.
-- Imported parts are combined in source coordinates. Writing replaces this instance with static geometry and box collision bounds. Skinning, node poses and separate part materials do not carry over. The source asset stays unchanged.
-- Texture reads return the target's direct settings. A write replaces those settings. Use project-relative paths and delete a key such as `delete surface.maps.Normal` to clear a slot. Child maps take precedence. For a child override, target that child with its scene path.
-- The shared attribute API uses JSON strings for `EditableMesh` and `EditableMeshTextures` and a number for `Reflection`. For example, in a Lua component's `Start` function, use `rustic.EditAttribute("EditableMeshTextures", '{"maps":{"BaseColor":"assets/stone.png"}}')`. Changes apply during Play. Check the Console for malformed geometry, invalid map names or missing files. Large meshes can exceed a script runtime's memory or execution budget.
+Use script or agent tools to change geometry and texture data. See [Edit meshes and textures](/docs/guides/editor/surface-textures/mesh-editing).
 
 ## Agent tools
 
-Agents can use `texture_inspect`, `texture_update` and `texture_create_child` for maps, or `environment_update` for an HDR sky. Invoke `rustic-textures` or call `texture_guide` for current instructions. See [Author HDR/PBR textures](AGENT_TEXTURES.md) for setup and complete examples.
+See [Edit meshes and textures](/docs/guides/editor/surface-textures/mesh-editing).

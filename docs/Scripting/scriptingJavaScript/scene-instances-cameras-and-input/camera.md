@@ -2,11 +2,11 @@
 
 [Back to Scene, instances, cameras, and input](/docs/scripting/javascript/scene-instances-cameras-and-input).
 
-Use these calls inside a JavaScript lifecycle callback.
+Create a Camera under Room. Run this in Start to select it once when Play begins.
 
 ```javascript
 const camera = Game.scene.Find("Room.Camera");
-Game.setCurrentCamera(camera);
+if (camera !== undefined) Game.setCurrentCamera(camera);
 ```
 
-See [Current camera](/docs/api/camera) for selection behavior.
+If the lookup fails, this leaves the previous view alone. See [Current camera](/docs/api/camera) for selection behavior.

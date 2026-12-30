@@ -3,7 +3,7 @@
 [Back to Python](/docs/scripting/python).
 
 1. Install Python 3 on PATH. Restart the editor after changing PATH.
-   Check the Project Manager’s **Settings** language tools and the editor **Console** for discovery errors. Contributors with a source checkout can optionally run `cargo xtask doctor` from `Engine/`.
+   Run `python --version` (or `python3 --version`) and confirm a 3.x version. Check the same interpreter in Project Manager **Settings**. If Python starts but cannot import `rustic`, regenerate the Programming Workspace and run the behavior through Play. A terminal outside the project may lack the generated module.
 2. Open your game project and scene. Select a **Part** object for this movement example.
 3. Use **Programming > Object Component Script** and select Python.
    Save the asset, then attach it to the selected object using
@@ -14,5 +14,3 @@
    Play viewport and hold **W**. The owner moves along positive Z at one unit per
    second. The Console shows **Behavior started** once. Stop Play to restore the
    authored scene. Attach to an object with a transform to see movement.
-
-See [Complete behavior](/docs/scripting/python/complete-behavior) for the source to paste after attaching the script.

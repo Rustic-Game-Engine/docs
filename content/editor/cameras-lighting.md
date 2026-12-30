@@ -27,7 +27,7 @@ Expected result: Play uses the active scene camera rather than the authoring cam
 3. Set **Light color** and **Intensity**; adjust **Range** for point/spot lights and **Cone half-angle (degrees)** for spot lights.
 4. Position/rotate the entity. Directional and spot lights shine along local **+Z**. Save and inspect Play.
 
-Expected result: geometry responds to the light configuration. Intensity 0 turns a light off. The current renderer supports up to 32 scene lights and does not implement shadow casting yet.
+Expected result: geometry responds to the light configuration. Intensity 0 turns a light off. For shadows, enable **Cast Shadows** on the [light](/docs/guides/cameras-and-lights/light) and check the [material](/docs/guides/editor/surface-textures#reflection-and-shadows).
 
 
 
