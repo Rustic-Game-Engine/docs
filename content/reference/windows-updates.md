@@ -5,11 +5,16 @@ Check update eligibility, restart safely and recover a queued update.
 ## Automatic Windows updates
 
 Windows builds that include the automatic updater check GitHub Releases when
-Project Manager or the editor starts, then every two minutes while Rustic is open,
+Project Manager or the editor starts, then every seven minutes while Rustic is open,
 including while a downloaded update is waiting for the apps to close. A newer release
 replaces the waiting update after verification. Older installations need one
 manual upgrade to an installer containing this feature.
 There is no account or Rust toolchain setup step.
+
+On launch, a small **Checking for updates…** window appears before Project
+Manager or the editor opens. It closes after at most four seconds, even offline.
+Slow checks and downloads continue in the background. If another Rustic window
+already has the updater running, both windows share that worker.
 
 Newer Windows x64 releases, including the project's pre-alpha releases, download
 in the background. The updater verifies the installer's size and SHA-256 against
@@ -56,7 +61,7 @@ to compare releases.
 
 For download, checksum, API rate-limit or Setup failures, inspect
 `%LOCALAPPDATA%\Rustic Game Engine\updates\<installation-key>\update.log` and
-`update-setup.log` in the same folder. Failed checks retry every two minutes while
+`update-setup.log` in the same folder. Failed checks retry every seven minutes while
 Rustic is open or on a later launch. While waiting, `update.log` lists remaining Rustic
 process names and IDs once a minute. Retries reuse downloaded installers after
 rechecking their size and checksum. If an update is waiting, close all Rustic processes;
